@@ -65,6 +65,23 @@ Semantic colours (`--success`, `--warning`, `--destructive`) are deliberately
 *darker* than their swatch counterparts, because they are printed as text on
 paper. The swatch tokens are only ever used as fills.
 
+**No Tailwind palette colours.** The product does not use `emerald-600`,
+`blue-500` or any other stock Tailwind shade. Status families map to semantic
+tokens instead:
+
+| Tailwind family | Token |
+| --- | --- |
+| `emerald`, `green`, `teal`, `lime` | `success` |
+| `amber`, `yellow`, `orange` | `warning` |
+| `red`, `rose` | `destructive` |
+| `blue`, `sky`, `cyan`, `indigo` | `info` |
+| `violet`, `purple`, `fuchsia` | `poster-lavender` |
+| `pink` | `poster-pink` |
+
+`lib/colors.ts` collapses the app's seventeen `SemanticColor` names onto the six
+swatches plus `warning`, so an avatar or a legend chip can never invent a hue
+that is not on the poster.
+
 **Dark mode is the ink stock, not a tinted grey.** Background becomes `#0A0A0A`
 and sodium becomes the "paper" that type and rules are printed in. A theme
 preset changes only two things: the ground (`--sodium`) and the stamp
@@ -168,6 +185,20 @@ A segmented strip inside a hairline frame; the active segment is a solid ink
 block. The `line` variant drops the frame and marks the active segment with a 2px
 underline instead, for tabs sitting directly on a section header.
 
+### Charts
+
+Charts are inside the system, not beside it. VChart ships its own `light` /
+`dark` palettes, so `lib/chart-theme.ts` registers `poster-light` and
+`poster-dark`: the categorical series order mirrors `--chart-1..5`, axis ink is
+a hairline rule rather than a shadow, and labels use the same two typefaces as
+everything else. `useChartTheme()` returns the registered theme name and every
+`<VChart spec={{ theme }}>` takes it from there — never the string `'light'`.
+
+The spec is deliberately minimal. An unknown key is ignored by VChart, so a
+version bump degrades to "charts look like VChart again" rather than to a broken
+chart, and `registerPosterChartThemes` falls back to the built-in theme if VChart
+rejects the spec.
+
 ### Overlays
 
 Dialogs and popovers are stamped plates: paper fill, 2px ink frame, no shadow, no
@@ -193,6 +224,8 @@ is acceptable — a poster does not need to move to be read.
 | `src/styles/theme.css` | Primitives, semantic tokens for light and dark, radius pinned to zero, type scale, Tailwind `@theme` bridge |
 | `src/styles/index.css` | Surfaces, rules, `.t-*` scale, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-figure`, `.poster-plate` |
 | `src/styles/theme-presets.css` | Preset axis (ground + stamp), font axis, radius axis, density scale, content width |
+| `src/lib/chart-theme.ts` | VChart `poster-light` / `poster-dark` themes |
+| `src/lib/colors.ts` | The single mapping from semantic colour names to swatches |
 | `src/components/ui/*` | Primitives rebuilt to the language |
 
 ### Adding a surface or a rule

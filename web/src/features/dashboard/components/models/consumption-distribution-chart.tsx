@@ -1,3 +1,20 @@
+import { VChart } from '@visactor/react-vchart'
+import { AreaChart, BarChart3, WalletCards } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+
+import { IconBadge } from '@/components/ui/icon-badge'
+import { useThemeCustomization } from '@/context/theme-customization-provider'
+import { useTheme } from '@/context/theme-provider'
+import {
+  CONSUMPTION_DISTRIBUTION_CHART_OPTIONS,
+  DEFAULT_TIME_GRANULARITY,
+} from '@/features/dashboard/constants'
+import { processChartData } from '@/features/dashboard/lib'
+import type {
+  ConsumptionDistributionChartType,
+  QuotaDataItem,
+} from '@/features/dashboard/types'
 /*
 Copyright (C) 2023-2026 QuantumNous
 
@@ -16,23 +33,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { VChart } from '@visactor/react-vchart'
-import { AreaChart, BarChart3, WalletCards } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-
-import { IconBadge } from '@/components/ui/icon-badge'
-import { useThemeCustomization } from '@/context/theme-customization-provider'
-import { useTheme } from '@/context/theme-provider'
 import {
-  CONSUMPTION_DISTRIBUTION_CHART_OPTIONS,
-  DEFAULT_TIME_GRANULARITY,
-} from '@/features/dashboard/constants'
-import { processChartData } from '@/features/dashboard/lib'
-import type {
-  ConsumptionDistributionChartType,
-  QuotaDataItem,
-} from '@/features/dashboard/types'
+  POSTER_CHART_THEME,
+  registerPosterChartThemes,
+} from '@/lib/chart-theme'
 import { useThemeRadiusPx } from '@/lib/theme-radius'
 import type { TimeGranularity } from '@/lib/time'
 import { VCHART_OPTION } from '@/lib/vchart'
@@ -70,6 +74,8 @@ export function ConsumptionDistributionChart(
     props.defaultChartType ?? 'bar'
   )
   const [themeReady, setThemeReady] = useState(false)
+  // Name of the registered poster theme; passed to every <VChart spec>.
+  const [chartTheme, setChartTheme] = useState<string>(POSTER_CHART_THEME.light)
   const themeManagerRef = useRef<
     (typeof import('@visactor/vchart'))['ThemeManager'] | null
   >(null)
@@ -91,7 +97,12 @@ export function ConsumptionDistributionChart(
 
       const ThemeManager = await themeManagerPromise
       themeManagerRef.current = ThemeManager
-      ThemeManager.setCurrentTheme(resolvedTheme === 'dark' ? 'dark' : 'light')
+      setChartTheme(
+        registerPosterChartThemes(
+          ThemeManager,
+          resolvedTheme === 'dark' ? 'dark' : 'light'
+        )
+      )
       setThemeReady(true)
     }
 
@@ -160,7 +171,7 @@ export function ConsumptionDistributionChart(
             key={chartKey}
             spec={{
               ...spec,
-              theme: resolvedTheme === 'dark' ? 'dark' : 'light',
+              theme: chartTheme,
               background: 'transparent',
             }}
             option={VCHART_OPTION}

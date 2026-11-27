@@ -19,11 +19,20 @@ For commercial licensing, please contact support@quantumnous.com
 import { useEffect, useRef, useState } from 'react'
 
 import { useTheme } from '@/context/theme-provider'
+import {
+  registerPosterChartThemes,
+  type PosterChartMode,
+} from '@/lib/chart-theme'
 
 /**
- * Lazy-load VChart's `ThemeManager` and switch its theme to follow the
- * resolved app theme (light / dark). Returns flags consumers can use to
- * defer chart rendering until the theme is ready.
+ * Lazy-load VChart's `ThemeManager`, register the Sodium poster themes and make
+ * the one matching the resolved app theme current. Returns the theme name to
+ * pass to `<VChart spec={{ theme }}>`, plus flags so consumers can defer chart
+ * rendering until the theme is ready.
+ *
+ * The name matters: charts previously wrote `resolvedTheme === 'dark' ? 'dark'
+ * : 'light'` inline, which pointed VChart at its own palette and put every
+ * chart outside the design system.
  */
 let themeManagerPromise: Promise<
   (typeof import('@visactor/vchart'))['ThemeManager']
@@ -32,6 +41,9 @@ let themeManagerPromise: Promise<
 export function useChartTheme() {
   const { resolvedTheme } = useTheme()
   const [themeReady, setThemeReady] = useState(false)
+  const [chartTheme, setChartTheme] = useState<string>(
+    resolvedTheme === 'dark' ? 'dark' : 'light'
+  )
   const themeRef = useRef<
     (typeof import('@visactor/vchart'))['ThemeManager'] | null
   >(null)
@@ -48,7 +60,8 @@ export function useChartTheme() {
       const ThemeManager = await themeManagerPromise
       if (cancelled) return
       themeRef.current = ThemeManager
-      ThemeManager.setCurrentTheme(resolvedTheme === 'dark' ? 'dark' : 'light')
+      const mode: PosterChartMode = resolvedTheme === 'dark' ? 'dark' : 'light'
+      setChartTheme(registerPosterChartThemes(ThemeManager, mode))
       setThemeReady(true)
     }
     updateTheme()
@@ -57,5 +70,5 @@ export function useChartTheme() {
     }
   }, [resolvedTheme])
 
-  return { resolvedTheme, themeReady }
+  return { resolvedTheme, themeReady, chartTheme }
 }

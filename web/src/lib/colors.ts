@@ -36,23 +36,25 @@ export type SemanticColor =
   | 'slate'
 
 export const colorToBgClass: Record<SemanticColor, string> = {
-  blue: 'bg-blue-500',
-  green: 'bg-green-500',
-  cyan: 'bg-cyan-500',
-  purple: 'bg-purple-500',
-  pink: 'bg-pink-500',
-  red: 'bg-red-500',
-  orange: 'bg-orange-500',
-  amber: 'bg-amber-500',
-  yellow: 'bg-yellow-500',
-  lime: 'bg-lime-500',
-  'light-green': 'bg-green-400',
-  teal: 'bg-teal-500',
-  'light-blue': 'bg-sky-400',
-  indigo: 'bg-indigo-500',
-  violet: 'bg-violet-500',
-  grey: 'bg-gray-400',
-  slate: 'bg-slate-500',
+  // 17 semantic names collapse onto the six poster swatches plus the three
+  // signal tokens. Anything beyond that would be inventing colours.
+  blue: 'bg-poster-blue',
+  green: 'bg-poster-green',
+  cyan: 'bg-poster-mint',
+  purple: 'bg-poster-lavender',
+  pink: 'bg-poster-pink',
+  red: 'bg-poster-coral',
+  orange: 'bg-warning',
+  amber: 'bg-warning',
+  yellow: 'bg-warning',
+  lime: 'bg-poster-green',
+  'light-green': 'bg-poster-mint',
+  teal: 'bg-poster-green',
+  'light-blue': 'bg-poster-blue',
+  indigo: 'bg-poster-blue',
+  violet: 'bg-poster-lavender',
+  grey: 'bg-muted-foreground',
+  slate: 'bg-muted-foreground',
 }
 
 export const avatarColorMap: Record<SemanticColor, string> = {
