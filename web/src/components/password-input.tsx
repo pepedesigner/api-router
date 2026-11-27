@@ -43,7 +43,7 @@ export function PasswordInput({
   const visibilityLabel = showPassword ? t('Hide password') : t('Show password')
 
   return (
-    <div className={cn('relative rounded-md', className)}>
+    <div className={cn('relative rounded-none', className)}>
       <Input
         type={showPassword ? 'text' : 'password'}
         ref={ref}
@@ -55,7 +55,7 @@ export function PasswordInput({
         size='icon'
         variant='ghost'
         disabled={disabled}
-        className='text-muted-foreground absolute end-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-md'
+        className='text-muted-foreground absolute end-1 top-1/2 h-6 w-6 -translate-y-1/2 rounded-none'
         onClick={() => setShowPassword((prev) => !prev)}
         aria-label={visibilityLabel}
       >

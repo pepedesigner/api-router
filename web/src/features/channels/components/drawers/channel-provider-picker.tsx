@@ -288,7 +288,7 @@ export function ChannelProviderPicker(props: ChannelProviderPickerProps) {
                   }
                   disabled={props.disabled}
                   onSelect={() => props.onSelect(option.target)}
-                  className='data-selected:border-primary/50 data-selected:bg-primary/5 min-h-24 flex-col items-stretch justify-between gap-2.5 rounded-lg border p-3 md:min-h-32 [&>svg]:hidden'
+                  className='data-selected:border-primary/50 data-selected:bg-primary/5 min-h-24 flex-col items-stretch justify-between gap-2.5 rounded-none border p-3 md:min-h-32 [&>svg]:hidden'
                 >
                   {option.target.kind === 'builtin' &&
                     option.target.type === CHANNEL_TYPE_ADVANCED_CUSTOM && (
@@ -356,7 +356,7 @@ export function ChannelProviderPicker(props: ChannelProviderPickerProps) {
                           ? 'default'
                           : 'secondary'
                       }
-                      className='shrink-0 rounded-md px-1.5 py-0 text-[10px] font-normal'
+                      className='shrink-0 rounded-none px-1.5 py-0 text-[10px] font-normal'
                     >
                       {option.id === currentProviderId && t('Current')}
                       {option.id !== currentProviderId &&
@@ -413,7 +413,7 @@ export function ChannelProviderPicker(props: ChannelProviderPickerProps) {
                   onSelect={() =>
                     props.onSelect({ kind: 'builtin', type: customType })
                   }
-                  className='data-selected:border-primary/50 data-selected:bg-primary/5 min-h-24 gap-2.5 rounded-lg border p-3 md:min-h-32 [&>svg]:hidden'
+                  className='data-selected:border-primary/50 data-selected:bg-primary/5 min-h-24 gap-2.5 rounded-none border p-3 md:min-h-32 [&>svg]:hidden'
                 >
                   <span className='shrink-0'>
                     <ChannelTypeLogo type={customType} size={20} />

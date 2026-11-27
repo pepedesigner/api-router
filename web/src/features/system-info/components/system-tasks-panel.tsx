@@ -56,11 +56,11 @@ export function SystemTasksPanel() {
   const hasActiveTasks = activeTasks.length > 0
 
   return (
-    <section className='bg-card overflow-hidden rounded-lg border shadow-xs'>
+    <section className='bg-card overflow-hidden rounded-none border'>
       <div className='flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5'>
         <div className='min-w-0'>
           <div className='flex items-center gap-2'>
-            <span className='bg-muted text-muted-foreground inline-flex size-7 items-center justify-center rounded-md'>
+            <span className='bg-muted text-muted-foreground inline-flex size-7 items-center justify-center rounded-none'>
               <ListChecks className='size-4' aria-hidden='true' />
             </span>
             <div className='min-w-0'>
@@ -80,7 +80,7 @@ export function SystemTasksPanel() {
           >
             <span
               className={cn(
-                'size-1.5 rounded-full',
+                'size-1.5 rounded-none',
                 hasActiveTasks ? 'bg-emerald-500' : 'bg-muted-foreground/40'
               )}
               aria-hidden='true'
@@ -112,10 +112,10 @@ export function SystemTasksPanel() {
       <div aria-busy={tasksQuery.isFetching}>
         {loading && (
           <div className='space-y-2 p-4 sm:p-5'>
-            <Skeleton className='h-9 w-full rounded-md' />
-            <Skeleton className='h-9 w-full rounded-md' />
-            <Skeleton className='h-9 w-full rounded-md' />
-            <Skeleton className='h-9 w-full rounded-md' />
+            <Skeleton className='h-9 w-full rounded-none' />
+            <Skeleton className='h-9 w-full rounded-none' />
+            <Skeleton className='h-9 w-full rounded-none' />
+            <Skeleton className='h-9 w-full rounded-none' />
           </div>
         )}
         {!loading && tasksQuery.isError && (
@@ -147,7 +147,7 @@ export function SystemTasksPanel() {
               {activeTasks.length > 0 ? (
                 <SystemTasksTable tasks={activeTasks} />
               ) : (
-                <div className='text-muted-foreground rounded-md border border-dashed px-4 py-6 text-center text-sm'>
+                <div className='text-muted-foreground rounded-none border border-dashed px-4 py-6 text-center text-sm'>
                   {t('No active system tasks.')}
                 </div>
               )}

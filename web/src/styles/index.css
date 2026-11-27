@@ -19,6 +19,11 @@ For commercial licensing, please contact support@quantumnous.com
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
+/* Poster faces: Inter Tight for structure, JetBrains Mono for every numeral,
+ * quota and token count. Self-hosted so the grid metrics never shift on a
+ * cold cache. */
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/public-sans';
 /* Editorial serif (Lora) backing the `serif` font axis and the Anthropic
  * preset's default typography. See `--font-serif` in theme.css for the
@@ -115,6 +120,35 @@ For commercial licensing, please contact support@quantumnous.com
      * (defined in theme.css, swapped by `[data-theme-font='...']` blocks
      * in theme-presets.css). Defaults to the browser's sans-serif. */
     font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+  }
+
+  /* Poster focus contract: a hard 3px outline, never a soft ring. It must be
+   * unmistakable against both the sodium ground and the ink ground. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  /* Headings carry the tight tracking of the display face. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   /* Keep sticky headers stable while primitives lock body scrolling. */
@@ -744,4 +778,366 @@ For commercial licensing, please contact support@quantumnous.com
   .auto-group-flow-border {
     display: none;
   }
+}
+
+/* ==========================================================================
+ * POSTER PRIMITIVES
+ *
+ * The vocabulary below is the shared language for every surface in the
+ * product. It is intentionally small: three surfaces, two typefaces, hairline
+ * rules, flat swatches, stepped motion. Pages compose these classes instead of
+ * inventing local styling, which is what keeps the system coherent.
+ * ========================================================================== */
+
+/* --- Surfaces ------------------------------------------------------------
+ * A surface is a change of stock. It does not just repaint the background —
+ * it remaps the semantic tokens for everything inside it, so a component
+ * dropped onto paper, sodium or ink needs no local overrides to stay legible.
+ * Nesting is expected: an ink hero inside a sodium page, a paper plate inside
+ * the ink hero. */
+[data-surface] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+[data-surface='sodium'] {
+  --bg: var(--sodium);
+  --fg: var(--ink);
+  --rule-color: var(--ink);
+
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --muted-foreground: color-mix(in srgb, var(--ink) 68%, var(--sodium));
+  --border: var(--ink);
+  --input: var(--ink);
+}
+
+[data-surface='paper'] {
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --rule-color: var(--ink);
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --muted-foreground: color-mix(in srgb, var(--ink) 62%, var(--paper));
+  --border: var(--ink);
+  --input: var(--ink);
+}
+
+[data-surface='ink'] {
+  --bg: var(--ink);
+  --fg: var(--sodium);
+  --rule-color: var(--sodium);
+
+  /* Inverted stock: sodium becomes the "paper" that type and rules are
+   * printed in. */
+  --background: var(--ink);
+  --foreground: var(--sodium);
+  --card: #131313;
+  --card-foreground: var(--sodium);
+  --popover: #171717;
+  --popover-foreground: var(--sodium);
+  --muted: #1e1c1e;
+  --muted-foreground: color-mix(in srgb, var(--sodium) 66%, var(--ink));
+  --accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
+  --accent-foreground: var(--sodium);
+  --secondary: #1d1d1d;
+  --secondary-foreground: var(--sodium);
+  --primary: var(--sodium);
+  --primary-foreground: var(--ink);
+  --border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+  --input: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+}
+
+/* --- Rules ---------------------------------------------------------------
+ * The primary structural device. Use a rule before reaching for a shadow:
+ * the poster language has no elevation, only lines. */
+.rule-t {
+  border-top: 1px solid var(--border);
+}
+.rule-b {
+  border-bottom: 1px solid var(--border);
+}
+.rule-l {
+  border-left: 1px solid var(--border);
+}
+.rule-r {
+  border-right: 1px solid var(--border);
+}
+.rule-all {
+  border: 1px solid var(--border);
+}
+.rule-t-strong {
+  border-top: 2px solid var(--border);
+}
+.rule-b-strong {
+  border-bottom: 2px solid var(--border);
+}
+.rule-strong {
+  border: 2px solid var(--border);
+}
+
+/* Optional soft divider for dense interiors where full ink would shout. */
+.rule-soft {
+  border-color: color-mix(in srgb, var(--border) 18%, transparent);
+}
+
+/* --- Type scale ----------------------------------------------------------
+ * Every size is clamped so the sheet reflows rather than breaking. */
+.t-micro {
+  font-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'zero' 1;
+}
+
+.t-small {
+  font-size: clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.t-body {
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  max-width: 64ch;
+}
+
+.t-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.95rem + 0.95vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1rem + 2vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.t-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Overline label — the "(Section)" convention of the poster grid. */
+.t-overline {
+  font-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data face: all numerals are tabular so columns align. */
+.t-mono,
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'zero' 1;
+}
+
+/* --- Grid ----------------------------------------------------------------
+ * 12 columns with a hard gutter, so content snaps like a specimen sheet. */
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--poster-cols, 4), minmax(0, 1fr));
+  column-gap: var(--poster-gutter);
+}
+
+@media (min-width: 768px) {
+  .poster-grid {
+    --poster-cols: 8;
+  }
+}
+
+@media (min-width: 1024px) {
+  .poster-grid {
+    --poster-cols: 12;
+  }
+}
+
+/* --- Status swatch -------------------------------------------------------
+ * Square, outlined in ink, paired with a text label — never a lone colour dot
+ * and never a rounded pill. */
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-square {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+
+.status-square[data-status='ok'] {
+  background-color: var(--poster-mint);
+}
+.status-square[data-status='warn'] {
+  background-color: var(--sodium);
+}
+.status-square[data-status='err'] {
+  background-color: var(--poster-coral);
+}
+.status-square[data-status='off'] {
+  background-color: transparent;
+}
+
+/* --- Stepped motion ------------------------------------------------------
+ * Transitions run on steps() so motion registers like a plate impression
+ * instead of an eased app animation. Suppressed under reduced-motion. */
+.poster-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.poster-wipe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--poster-blue);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster-wipe:hover::before,
+  .poster-wipe:focus-visible::before {
+    transform: scaleX(1);
+    transition: transform 220ms steps(6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-wipe:hover::before,
+  .poster-wipe:focus-visible::before {
+    transform: scaleX(1);
+  }
+}
+
+/* Thin underline that draws in from the left on hover. */
+.poster-underline {
+  position: relative;
+}
+
+.poster-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poster-underline:hover::after,
+  .poster-underline:focus-visible::after {
+    transform: scaleX(1);
+    transition: transform 180ms steps(6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-underline:hover::after,
+  .poster-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* --- Print table ---------------------------------------------------------
+ * Hairline rows, a double-weight header rule, right-aligned numerals and a
+ * flat sodium hover tint. This is the reference table for the whole app. */
+.poster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-table caption {
+  text-align: left;
+  padding-bottom: 8px;
+}
+
+.poster-table thead th {
+  padding: 12px 8px;
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.poster-table tbody td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.poster-table .is-num {
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.poster-table tbody tr:hover td {
+  background-color: color-mix(in srgb, var(--sodium) 25%, transparent);
+}
+
+/* --- Big figure ---------------------------------------------------------
+ * The poster's "numbers" layer: a huge tabular numeral with a micro caption
+ * underneath. Used for balances, request counts and model totals. */
+.poster-figure {
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 1.1rem + 2.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'zero' 1;
+}
+
+/* --- Plate --------------------------------------------------------------
+ * A framed paper panel: 1px ink rule, no radius, no shadow. */
+.poster-plate {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
 }

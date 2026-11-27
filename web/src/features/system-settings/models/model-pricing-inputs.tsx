@@ -87,7 +87,7 @@ export function PriceLane(props: {
     <SettingsControlGroup
       className={cn(
         'space-y-3',
-        props.compact && 'space-y-2 rounded-lg bg-transparent p-3',
+        props.compact && 'space-y-2 rounded-none bg-transparent p-3',
         effectiveDisabled && 'opacity-75'
       )}
       data-disabled={effectiveDisabled || undefined}

@@ -26,56 +26,55 @@ For commercial licensing, please contact support@quantumnous.com
 export const THEME_PRESETS = [
   {
     value: 'default',
-    name: 'Default',
-    swatches: ['oklch(0.72 0.18 250)', 'oklch(0.7 0.12 280)'],
+    name: 'Sodium',
+    // The house stock: pink ground, ink stamp.
+    swatches: ['#F3ACF0', '#0A0A0A'],
   },
   {
-    // Inspired by Anthropic's official brand language: warm cream canvas
-    // (#faf9f5) paired with clay/coral (#d97757) as the single accent.
-    // Swatches preview the canvas → accent gradient that defines the system.
     value: 'anthropic',
-    name: 'Anthropic',
-    swatches: ['oklch(0.984 0.005 95)', 'oklch(0.685 0.142 38)'],
+    name: 'Cream',
+    // Warm cream stock with a single clay stamp.
+    swatches: ['#FAF9F5', '#D97757'],
   },
   {
     value: 'simple-large',
-    name: 'Simple Large-font',
-    swatches: ['oklch(0.15 0 0)', 'oklch(0.99 0 0)'],
+    name: 'Paper Large-font',
+    swatches: ['#F5F5F4', '#2563EB'],
   },
   {
     value: 'underground',
-    name: 'Underground',
-    swatches: ['oklch(0.5315 0.0694 156.19)', 'oklch(0.5748 0.0862 336.52)'],
+    name: 'Sage',
+    swatches: ['#C9D3BF', '#6D4AA8'],
   },
   {
     value: 'rose-garden',
-    name: 'Rose Garden',
-    swatches: ['oklch(0.5827 0.2418 12.23)', 'oklch(0.8131 0.1129 5.67)'],
+    name: 'Rose',
+    swatches: ['#F7C5D0', '#B23A6A'],
   },
   {
     value: 'lake-view',
-    name: 'Lake View',
-    swatches: ['oklch(0.765 0.177 163.22)', 'oklch(0.551 0.0899 200.52)'],
+    name: 'Mint',
+    swatches: ['#BFE6DA', '#0E7C6B'],
   },
   {
     value: 'sunset-glow',
-    name: 'Sunset Glow',
-    swatches: ['oklch(0.5591 0.1882 25.33)', 'oklch(0.7938 0.1248 42.42)'],
+    name: 'Apricot',
+    swatches: ['#FFD2B0', '#C2410C'],
   },
   {
     value: 'forest-whisper',
-    name: 'Forest Whisper',
-    swatches: ['oklch(0.5276 0.1072 182.22)', 'oklch(0.5236 0.0505 250.18)'],
+    name: 'Forest',
+    swatches: ['#CFE3D4', '#1F6B4A'],
   },
   {
     value: 'ocean-breeze',
-    name: 'Ocean Breeze',
-    swatches: ['oklch(0.5461 0.2152 262.88)', 'oklch(0.5854 0.2041 277.12)'],
+    name: 'Ocean',
+    swatches: ['#C3D9F7', '#1D4ED8'],
   },
   {
     value: 'lavender-dream',
-    name: 'Lavender Dream',
-    swatches: ['oklch(0.5709 0.1808 306.89)', 'oklch(0.811 0.0589 201.14)'],
+    name: 'Lavender',
+    swatches: ['#DCD0FA', '#6D28D9'],
   },
 ] as const
 

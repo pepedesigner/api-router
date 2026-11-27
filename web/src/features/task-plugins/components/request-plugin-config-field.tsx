@@ -168,7 +168,7 @@ export function RequestPluginConfigField(props: RequestPluginConfigFieldProps) {
               key={option}
               value={option}
               size='sm'
-              className='data-pressed:border-primary/40 data-pressed:bg-primary/10 data-pressed:text-primary rounded-full px-3'
+              className='data-pressed:border-primary/40 data-pressed:bg-primary/10 data-pressed:text-primary rounded-none px-3'
             >
               {resolveLocalizedText(
                 field.items?.enumTitles?.[index],
@@ -525,7 +525,7 @@ export function RequestPluginConfigField(props: RequestPluginConfigFieldProps) {
       {multilineExample && (
         <div className='space-y-1'>
           <span className='text-muted-foreground text-xs'>{t('Example')}</span>
-          <pre className='bg-muted/40 max-h-40 overflow-auto rounded-md p-2 font-mono text-xs break-all whitespace-pre-wrap'>
+          <pre className='bg-muted/40 max-h-40 overflow-auto rounded-none p-2 font-mono text-xs break-all whitespace-pre-wrap'>
             {exampleText}
           </pre>
         </div>

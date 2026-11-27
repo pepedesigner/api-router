@@ -16,17 +16,40 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+
+/* ==========================================================================
+ * POSTER DESIGN SYSTEM — "Sodium"
+ *
+ * A Swiss / international-poster visual language:
+ *
+ *   · Three surfaces only — sodium (pink ground), paper (white panel),
+ *     ink (black). Everything is one of those three.
+ *   · Zero corner radius. Ever. A rectangle is a rectangle.
+ *   · Rules do the work: 1px ink hairlines separate, 2px ink rules frame.
+ *   · Two faces: Inter Tight for structure, JetBrains Mono for data.
+ *   · Tabular numerals so columns of numbers line up like a specimen sheet.
+ *   · Accent colours are flat swatches (blue / pink / lavender / green /
+ *     coral / mint), never gradients, never tinted shadows.
+ *   · Motion is stepped (steps()), never eased, so it reads as print
+ *     registration rather than a phone app.
+ * ========================================================================== */
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --font-sans: var(--font-ui-sans);
+  /* Poster structural face. Inter Tight's narrow apertures hold up at the
+   * clamped display sizes used by the .t-h1 / .t-h2 scale. */
+  --font-display:
+    'Inter Tight Variable', 'Inter Tight', var(--font-ui-sans), sans-serif;
   --font-public-sans: 'Public Sans Variable', 'Public Sans', sans-serif;
-  /* Editorial serif token — the body face used by the `serif` font axis
-   * and by presets that opt in (currently Anthropic). Lora carries only
-   * Latin glyphs, so the stack walks through CJK serifs (Noto / Source Han
-   * / Songti / SimSun) before the generic `serif` fallback. Without these
-   * explicit CJK fonts the browser's generic-serif pick on Windows is
-   * non-deterministic at small sizes and often appears sans-like. */
+  /* Data face. Every numeral in the product is table-figured and set in this
+   * stack so counters, quotas and token counts align across rows. */
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+  /* Editorial serif token — retained so the `serif` font axis and any preset
+   * that opts in keep resolving to a real CJK-capable serif stack. */
   --font-serif:
     'Lora Variable', 'Lora', 'Source Serif Pro', 'Source Serif 4',
     'Noto Serif SC', 'Noto Serif TC', 'Noto Serif JP', 'Noto Serif KR',
@@ -40,6 +63,17 @@ For commercial licensing, please contact support@quantumnous.com
   --font-manrope:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+
+  /* --- Poster primitives, exposed as Tailwind utilities ------------------ */
+  --color-sodium: var(--sodium);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-poster-blue: var(--poster-blue);
+  --color-poster-pink: var(--poster-pink);
+  --color-poster-green: var(--poster-green);
+  --color-poster-lavender: var(--poster-lavender);
+  --color-poster-coral: var(--poster-coral);
+  --color-poster-mint: var(--poster-mint);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -85,6 +119,9 @@ For commercial licensing, please contact support@quantumnous.com
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  /* Radius scale collapses to zero. Every `rounded-{sm,md,lg,xl,2xl,3xl,4xl}`
+   * in the codebase resolves to a right angle in one place, which is how the
+   * poster language stays consistent without touching hundreds of files. */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -92,159 +129,175 @@ For commercial licensing, please contact support@quantumnous.com
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Type scale — clamped, tight tracking, balanced wrapping. Mirrors the
+   * `.t-*` utility classes defined in index.css. */
+  --text-micro: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --text-micro--line-height: 1.25;
+  --text-lead: clamp(1.25rem, 0.95rem + 0.95vw, 1.625rem);
+  --text-lead--line-height: 1.22;
+  --text-display: clamp(2.25rem, 1.3rem + 3.4vw, 4rem);
+  --text-display--line-height: 1.05;
 }
 
 :root {
-  --radius: 1rem;
-  --app-header-height: 3rem;
+  /* --- Poster primitives ------------------------------------------------ */
+  --sodium: #f3acf0;
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --poster-blue: #2370e8;
+  --poster-pink: #d873b3;
+  --poster-green: #2ba676;
+  --poster-lavender: #a98bf7;
+  --poster-coral: #ff5a5a;
+  --poster-mint: #22c98a;
+
+  /* --- Grid & rhythm ---------------------------------------------------- */
+  --poster-gutter: 16px;
+  --poster-margin: 24px;
+
+  /* Geometry: the whole radius scale is pinned to zero. */
+  --radius: 0rem;
+  --app-header-height: 3.5rem;
   /* Static build-channel fallback consumed when JS hasn't booted yet. */
   --app-rev: '2k6e8r7p';
-  /* Auto starts with the browser font, including before JS applies the
-   * saved preference. Explicit Sans selects Public Sans in theme-presets.css. */
-  --font-ui-sans: sans-serif;
+  /* Inter Tight carries the poster structure; explicit Sans swaps it out. */
+  --font-ui-sans:
+    'Inter Tight Variable', 'Inter Tight', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   --font-body: var(--font-ui-sans);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.692 0.141 243.716);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0 0);
-  --secondary-foreground: oklch(0.42 0.16 250);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.49 0 0);
-  --accent: color-mix(in oklch, var(--primary) 12%, var(--background));
-  --accent-foreground: oklch(0.145 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.596 0.145 163.225);
-  --success-foreground: oklch(0.985 0 0);
-  --warning: oklch(0.681 0.162 75.834);
-  --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.588 0.158 241.966);
-  --info-foreground: oklch(0.985 0 0);
-  --neutral: oklch(0.708 0 0);
-  --neutral-foreground: oklch(0.145 0 0);
-  --border: oklch(0.93 0 0);
-  --input: oklch(0.93 0 0);
-  --ring: oklch(0.708 0.16 249.003);
-  --chart-1: oklch(0.72 0.18 250);
-  --chart-2: oklch(0.65 0.15 200);
-  --chart-3: oklch(0.7 0.12 280);
-  --chart-4: oklch(0.68 0.19 325);
-  --chart-5: oklch(0.68 0.16 155);
-  --overview-accent-1: oklch(0.72 0.18 250);
-  --overview-accent-2: oklch(0.65 0.15 200);
-  --overview-accent-3: oklch(0.7 0.12 280);
-  --sidebar: color-mix(in oklch, var(--foreground) 0.5%, var(--background));
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.64 0.197 253.892);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: color-mix(in oklch, var(--primary) 12%, var(--background));
-  --sidebar-accent-foreground: oklch(0.579 0.196 255.909);
-  --sidebar-border: oklch(0.93 0 0);
-  --sidebar-ring: oklch(0.58 0.2 250);
-  --skeleton-base: oklch(0.97 0 0);
-  --skeleton-highlight: oklch(0.985 0 0);
-  --table-row: var(--background);
-  --table-header: color-mix(
-    in oklch,
-    var(--foreground) 1.5%,
-    var(--background)
-  );
-  --table-header-hover: color-mix(
-    in oklch,
-    var(--foreground) 3%,
-    var(--background)
-  );
-  /* Disabled rows: kept subtle so they read as "quiet", not as a colored
-     alert state. */
-  --table-disabled: color-mix(
-    in oklch,
-    var(--foreground) 3%,
-    var(--background)
-  );
-  --table-disabled-hover: color-mix(
-    in oklch,
-    var(--foreground) 4.5%,
-    var(--background)
-  );
-  --table-disabled-border: color-mix(
-    in oklch,
-    var(--foreground) 16%,
-    var(--background)
-  );
+
+  /* --- Surface: sodium (the default ground) ------------------------------ */
+  --background: var(--sodium);
+  --foreground: var(--ink);
+  /* Panels are paper stock pinned onto the pink ground. */
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+
+  /* The primary action is a solid ink block. */
+  --primary: var(--ink);
+  --primary-foreground: var(--sodium);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+
+  --muted: color-mix(in srgb, var(--paper) 55%, var(--sodium));
+  --muted-foreground: color-mix(in srgb, var(--ink) 68%, var(--sodium));
+  --accent: color-mix(in srgb, var(--sodium) 42%, var(--paper));
+  --accent-foreground: var(--ink);
+
+  /* Signal colours read as ink-on-paper first, swatch second. */
+  --destructive: #c4342b;
+  --destructive-foreground: var(--paper);
+  --success: #17724f;
+  --success-foreground: var(--paper);
+  --warning: #8a5b00;
+  --warning-foreground: var(--paper);
+  --info: #1b5fc4;
+  --info-foreground: var(--paper);
+  --neutral: #6b6560;
+  --neutral-foreground: var(--paper);
+
+  /* Every border in the product is an ink hairline. */
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--poster-blue);
+
+  --chart-1: var(--poster-blue);
+  --chart-2: var(--poster-pink);
+  --chart-3: var(--poster-lavender);
+  --chart-4: var(--poster-green);
+  --chart-5: var(--poster-coral);
+  --overview-accent-1: var(--poster-blue);
+  --overview-accent-2: var(--poster-lavender);
+  --overview-accent-3: var(--poster-mint);
+
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--sodium);
+  --sidebar-accent: color-mix(in srgb, var(--sodium) 42%, var(--paper));
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--ink);
+  --sidebar-ring: var(--poster-blue);
+
+  --skeleton-base: color-mix(in srgb, var(--paper) 45%, var(--sodium));
+  --skeleton-highlight: color-mix(in srgb, var(--paper) 80%, var(--sodium));
+
+  /* Tables: paper rows, sodium-tinted header, flat hover tint. */
+  --table-row: var(--paper);
+  --table-header: color-mix(in srgb, var(--sodium) 22%, var(--paper));
+  --table-header-hover: color-mix(in srgb, var(--sodium) 36%, var(--paper));
+  --table-disabled: color-mix(in srgb, var(--ink) 4%, var(--paper));
+  --table-disabled-hover: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  --table-disabled-border: color-mix(in srgb, var(--ink) 32%, var(--paper));
 }
 
 .dark {
   /* Native controls follow the theme; Dark Reader also reads this to detect
      the built-in dark theme. */
   color-scheme: dark;
-  /* OpenAI-like dark mode with a crisp charcoal canvas. */
-  --background: oklch(0.235 0 0);
-  --foreground: oklch(0.965 0 0);
-  --card: oklch(0.285 0 0);
-  --card-foreground: oklch(0.965 0 0);
-  --popover: oklch(0.305 0 0);
-  --popover-foreground: oklch(0.965 0 0);
-  --primary: oklch(0.54 0.142 248.516);
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.335 0 0);
-  --secondary-foreground: oklch(0.9 0.05 250);
-  --muted: oklch(0.305 0 0);
-  --muted-foreground: oklch(0.78 0 0);
-  --accent: color-mix(in oklch, var(--primary) 20%, var(--background));
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --success: oklch(0.696 0.17 162.48);
-  --success-foreground: oklch(0.145 0 0);
-  --warning: oklch(0.769 0.188 70.08);
-  --warning-foreground: oklch(0.145 0 0);
-  --info: oklch(0.613 0.14 239.919);
-  --info-foreground: oklch(0.145 0 0);
-  --neutral: oklch(0.76 0 0);
-  --neutral-foreground: oklch(0.155 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 17%);
-  --ring: oklch(0.554 0.148 250.726);
-  --chart-1: oklch(0.76 0.14 250);
-  --chart-2: oklch(0.76 0.13 200);
-  --chart-3: oklch(0.76 0.13 285);
-  --chart-4: oklch(0.75 0.16 325);
-  --chart-5: oklch(0.76 0.14 155);
-  --sidebar: oklch(0.225 0 0);
-  --sidebar-foreground: oklch(0.95 0 0);
-  --sidebar-primary: oklch(0.588 0.123 246.488);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: color-mix(in oklch, var(--primary) 20%, var(--background));
-  --sidebar-accent-foreground: oklch(0.9 0.05 250);
-  --sidebar-border: oklch(1 0 0 / 11%);
-  --sidebar-ring: oklch(0.7 0.17 250);
-  --skeleton-base: oklch(0.335 0 0);
-  --skeleton-highlight: oklch(0.44 0 0);
-  --table-row: var(--background);
-  --table-header: color-mix(in oklch, var(--foreground) 6%, var(--background));
-  --table-header-hover: color-mix(
-    in oklch,
-    var(--foreground) 9%,
-    var(--background)
-  );
-  --table-disabled: color-mix(
-    in oklch,
-    var(--foreground) 7%,
-    var(--background)
-  );
-  --table-disabled-hover: color-mix(
-    in oklch,
-    var(--foreground) 9.5%,
-    var(--background)
-  );
-  --table-disabled-border: color-mix(
-    in oklch,
-    var(--foreground) 24%,
-    var(--background)
-  );
+  /* Surface: ink — the poster inverted. Sodium becomes the ink surface's
+     "paper": type, rules and swatch outlines are all set in it. */
+  --background: var(--ink);
+  --foreground: var(--sodium);
+
+  --card: #121212;
+  --card-foreground: var(--sodium);
+  --popover: #171717;
+  --popover-foreground: var(--sodium);
+
+  --primary: var(--sodium);
+  --primary-foreground: var(--ink);
+  --secondary: #1d1d1d;
+  --secondary-foreground: var(--sodium);
+
+  --muted: #1f1d1f;
+  --muted-foreground: color-mix(in srgb, var(--sodium) 66%, var(--ink));
+  --accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
+  --accent-foreground: var(--sodium);
+
+  --destructive: #ff6b5e;
+  --destructive-foreground: var(--ink);
+  --success: var(--poster-mint);
+  --success-foreground: var(--ink);
+  --warning: #f5c451;
+  --warning-foreground: var(--ink);
+  --info: #61a5ff;
+  --info-foreground: var(--ink);
+  --neutral: #9a939a;
+  --neutral-foreground: var(--ink);
+
+  --border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+  --input: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+  --ring: var(--poster-blue);
+
+  --chart-1: #5ea0ff;
+  --chart-2: #f0a2d6;
+  --chart-3: var(--poster-lavender);
+  --chart-4: var(--poster-mint);
+  --chart-5: var(--poster-coral);
+  --overview-accent-1: #5ea0ff;
+  --overview-accent-2: var(--poster-lavender);
+  --overview-accent-3: var(--poster-mint);
+
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: var(--sodium);
+  --sidebar-primary: var(--sodium);
+  --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
+  --sidebar-accent-foreground: var(--sodium);
+  --sidebar-border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+  --sidebar-ring: var(--poster-blue);
+
+  --skeleton-base: #1a181a;
+  --skeleton-highlight: #2a262a;
+
+  --table-row: var(--card);
+  --table-header: #1b191b;
+  --table-header-hover: #252225;
+  --table-disabled: color-mix(in srgb, var(--sodium) 5%, var(--ink));
+  --table-disabled-hover: color-mix(in srgb, var(--sodium) 9%, var(--ink));
+  --table-disabled-border: color-mix(in srgb, var(--sodium) 34%, var(--ink));
 }

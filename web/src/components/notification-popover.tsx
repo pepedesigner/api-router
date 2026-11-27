@@ -130,7 +130,7 @@ function AnnouncementDot({ type }: { type?: string }) {
   return (
     <span
       className={cn(
-        'mt-1.5 inline-block size-2 shrink-0 rounded-full',
+        'mt-1.5 inline-block size-2 shrink-0 rounded-none',
         getAnnouncementColorClass(type)
       )}
     />

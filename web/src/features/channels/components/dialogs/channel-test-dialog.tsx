@@ -1127,7 +1127,7 @@ function ChannelTestDialogContent({
             <div className='space-y-3'>
               <DataTableView
                 table={table}
-                containerClassName='rounded-md'
+                containerClassName='rounded-none'
                 containerProps={{
                   role: 'region',
                   'aria-label': t('Channel models'),
@@ -1340,7 +1340,7 @@ function FailureDetailsSheet({
         side={isMobile ? 'bottom' : 'right'}
         className={
           isMobile
-            ? sideDrawerContentClassName('h-auto max-h-[85dvh] rounded-t-xl')
+            ? sideDrawerContentClassName('h-auto max-h-[85dvh] rounded-none')
             : sideDrawerContentClassName('sm:max-w-lg')
         }
       >
@@ -1371,7 +1371,7 @@ function FailureDetailsSheet({
                 <div className='text-muted-foreground text-xs font-medium'>
                   {t('Details')}
                 </div>
-                <pre className='bg-muted/30 text-muted-foreground m-0 max-w-full rounded-md border p-3 text-xs leading-relaxed wrap-break-word whitespace-pre-wrap'>
+                <pre className='bg-muted/30 text-muted-foreground m-0 max-w-full rounded-none border p-3 text-xs leading-relaxed wrap-break-word whitespace-pre-wrap'>
                   {details.details}
                 </pre>
               </section>

@@ -28,8 +28,8 @@ export type ControlsProps = ComponentProps<typeof ControlsPrimitive>
 export const Controls = ({ className, ...props }: ControlsProps) => (
   <ControlsPrimitive
     className={cn(
-      'bg-card gap-px overflow-hidden rounded-md border p-1 shadow-none!',
-      '[&>button]:hover:bg-secondary! [&>button]:rounded-md [&>button]:border-none! [&>button]:bg-transparent!',
+      'bg-card gap-px overflow-hidden rounded-none border p-1 shadow-none!',
+      '[&>button]:hover:bg-secondary! [&>button]:rounded-none [&>button]:border-none! [&>button]:bg-transparent!',
       className
     )}
     {...props}

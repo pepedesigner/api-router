@@ -37,7 +37,7 @@ export const TaskItemFile = ({
 }: TaskItemFileProps) => (
   <div
     className={cn(
-      'bg-secondary text-foreground inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs',
+      'bg-secondary text-foreground inline-flex items-center gap-1 rounded-none border px-1.5 py-0.5 text-xs',
       className
     )}
     {...props}

@@ -105,23 +105,21 @@ export function Stats(_props: StatsProps) {
   ]
 
   return (
-    <div className='border-border/40 bg-muted/10 relative z-10 border-y'>
-      <div className='mx-auto max-w-6xl px-6 py-10 md:py-12'>
-        <div className='grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12'>
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className='flex flex-col items-center text-center'
-            >
-              <span className='text-2xl font-bold tracking-tight md:text-3xl'>
-                <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
-              </span>
-              <span className='text-muted-foreground mt-1.5 text-xs'>
-                {s.label}
-              </span>
-            </div>
-          ))}
-        </div>
+    <div className='border-border relative z-10 border-y-2'>
+      <div className='mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-4'>
+        {stats.map((s) => (
+          <div
+            key={s.label}
+            className='border-border flex flex-col gap-2 border-b px-6 py-8 even:border-l md:border-b-0 md:py-10 md:even:border-l-0 md:[&:nth-child(n+2)]:border-l'
+          >
+            <span className='poster-figure'>
+              <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
+            </span>
+            <span className='text-muted-foreground text-[0.8125rem] font-medium'>
+              {s.label}
+            </span>
+          </div>
+        ))}
       </div>
     </div>
   )

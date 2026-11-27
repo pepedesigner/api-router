@@ -459,7 +459,7 @@ function InstanceEditorDialog(props: RequestPluginInstanceEditorProps) {
                 onChange={setDraft}
               />
             ) : (
-              <p className='text-muted-foreground rounded-xl border p-4 text-sm'>
+              <p className='text-muted-foreground rounded-none border p-4 text-sm'>
                 {t(
                   'This plugin is disabled or not installed, so the instance does not run. It keeps its settings.'
                 )}
@@ -487,7 +487,7 @@ function InstanceEditorDialog(props: RequestPluginInstanceEditorProps) {
               onValueChange={setScope}
             />
             {followsPlugin && (
-              <div className='space-y-2 rounded-xl border p-3'>
+              <div className='space-y-2 rounded-none border p-3'>
                 {scopeChanged && (
                   <p className='text-sm font-medium'>
                     {t(

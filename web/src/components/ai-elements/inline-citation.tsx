@@ -161,7 +161,7 @@ export const InlineCitationCarouselHeader = ({
 }: InlineCitationCarouselHeaderProps) => (
   <div
     className={cn(
-      'bg-secondary flex items-center justify-between gap-2 rounded-t-md p-2',
+      'bg-secondary flex items-center justify-between gap-2 rounded-none p-2',
       className
     )}
     {...props}

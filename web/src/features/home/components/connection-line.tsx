@@ -33,7 +33,7 @@ export function ConnectionLine({ direction = 'left' }: ConnectionLineProps) {
 
   return (
     <div className='hidden lg:block'>
-      <div className={cn('h-[2px] w-24 bg-gradient-to-r', gradientClass)} />
+      <div className={cn('h-px w-24 bg-border', gradientClass)} />
     </div>
   )
 }

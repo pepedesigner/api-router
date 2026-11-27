@@ -495,7 +495,7 @@ export function PasskeySection(props: PasskeySectionProps) {
                       </dd>
                     </div>
                   </dl>
-                  <div className='bg-muted space-y-2 rounded-lg p-3 break-all'>
+                  <div className='bg-muted space-y-2 rounded-none p-3 break-all'>
                     <p>
                       {t('Current site: {{origin}}', {
                         origin: currentOrigin,

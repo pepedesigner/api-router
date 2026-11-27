@@ -295,7 +295,7 @@ export function PaymentMethodsVisualEditor({
       </div>
 
       {filteredMethods.length === 0 ? (
-        <div className='text-muted-foreground rounded-lg border border-dashed p-8 text-center text-sm'>
+        <div className='text-muted-foreground rounded-none border border-dashed p-8 text-center text-sm'>
           {searchText
             ? t('No payment methods match your search')
             : t(
@@ -303,7 +303,7 @@ export function PaymentMethodsVisualEditor({
               )}
         </div>
       ) : (
-        <div className='rounded-md border'>
+        <div className='rounded-none border'>
           {/* Desktop table view */}
           <StaticDataTable
             className='hidden rounded-none border-0 md:block'

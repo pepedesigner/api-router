@@ -22,6 +22,14 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+/**
+ * Print table.
+ *
+ * The reference data surface for the whole product: a 2px rule under the
+ * header, 1px hairlines between rows, tabular numerals, and a flat sodium tint
+ * on hover. No zebra striping, no borders around the table itself — the sheet
+ * it sits on supplies the frame.
+ */
 function Table({
   className,
   withContainer = true,
@@ -31,8 +39,8 @@ function Table({
     <table
       data-slot='table'
       className={cn(
-        'w-full caption-bottom text-sm tabular-nums [font-family:var(--font-body)] [&_td]:text-sm [&_td]:font-medium [&_th]:text-sm [&_:is(th,td)_*]:[font-family:inherit] [&_:is(th,td)_*]:[font-size:inherit] [&_:is(th,td)_*]:[font-weight:inherit]',
-        '[&_[data-table-text=secondary]]:text-xs [&_[data-table-text=secondary]]:font-normal',
+        'w-full caption-bottom border-collapse text-sm tabular-nums [font-family:var(--font-body)] [&_td]:text-sm [&_td]:font-normal [&_th]:text-sm [&_:is(th,td)_*]:[font-family:inherit] [&_:is(th,td)_*]:[font-size:inherit] [&_:is(th,td)_*]:[font-weight:inherit]',
+        '[&_[data-table-text=secondary]]:text-xs [&_[data-table-text=secondary]]:font-normal [&_[data-table-text=secondary]]:text-muted-foreground',
         className
       )}
       {...props}
@@ -55,7 +63,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
   return (
     <thead
       data-slot='table-header'
-      className={cn('[&_tr]:border-b', className)}
+      className={cn('[&_tr]:border-b-2 [&_tr]:border-border', className)}
       {...props}
     />
   )
@@ -65,7 +73,7 @@ function TableBody({ className, ...props }: React.ComponentProps<'tbody'>) {
   return (
     <tbody
       data-slot='table-body'
-      className={cn('[&>tr]:h-15 [&_tr:last-child]:border-0', className)}
+      className={cn('[&>tr]:h-12 [&_tr:last-child]:border-b-0', className)}
       {...props}
     />
   )
@@ -76,7 +84,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
     <tfoot
       data-slot='table-footer'
       className={cn(
-        'bg-muted/50 border-t font-medium [&>tr]:last:border-b-0',
+        'bg-muted border-t-2 border-border font-medium [&>tr]:last:border-b-0',
         className
       )}
       {...props}
@@ -89,7 +97,7 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     <tr
       data-slot='table-row'
       className={cn(
-        'group data-[state=selected]:bg-muted border-b transition-colors hover:[background-color:color-mix(in_oklch,var(--muted)_50%,var(--background))] has-aria-expanded:[background-color:color-mix(in_oklch,var(--muted)_50%,var(--background))]',
+        'group border-b border-border transition-colors hover:[background-color:color-mix(in_srgb,var(--sodium)_25%,transparent)] data-[state=selected]:bg-muted has-aria-expanded:[background-color:color-mix(in_srgb,var(--sodium)_25%,transparent)]',
         className
       )}
       {...props}
@@ -102,7 +110,7 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot='table-head'
       className={cn(
-        'text-foreground h-10 px-2 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0',
+        'text-foreground h-9 px-2 text-left align-bottom text-[0.6875rem] font-semibold tracking-[0.07em] uppercase whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:tracking-normal',
         className
       )}
       {...props}
@@ -115,7 +123,7 @@ function TableCell({ className, ...props }: React.ComponentProps<'td'>) {
     <td
       data-slot='table-cell'
       className={cn(
-        'p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
+        'px-2 py-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
         className
       )}
       {...props}
@@ -130,7 +138,7 @@ function TableCaption({
   return (
     <caption
       data-slot='table-caption'
-      className={cn('text-muted-foreground mt-4 text-sm', className)}
+      className={cn('text-muted-foreground mt-3 text-left text-xs', className)}
       {...props}
     />
   )

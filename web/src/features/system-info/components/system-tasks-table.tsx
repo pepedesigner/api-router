@@ -130,7 +130,7 @@ export function SystemTasksTable(props: SystemTasksTableProps) {
                 >
                   <span
                     className={cn(
-                      'size-1.5 rounded-full',
+                      'size-1.5 rounded-none',
                       STATUS_DOT_CLASS_NAME[task.status]
                     )}
                     aria-hidden='true'

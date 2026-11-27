@@ -234,7 +234,7 @@ export function TierPriceFields(props: TierPriceFieldsProps) {
       <div className='space-y-2'>
         <div className='flex items-center justify-between gap-3'>
           <Label className='text-sm font-semibold'>{t('Token prices')}</Label>
-          <span className='bg-muted text-muted-foreground rounded-md px-2 py-1 text-xs'>
+          <span className='bg-muted text-muted-foreground rounded-none px-2 py-1 text-xs'>
             {props.currency.symbol}/{t('1M token')}
           </span>
         </div>

@@ -25,7 +25,10 @@ export function Header({ className, children, ...props }: HeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 h-[var(--app-header-height,3rem)] w-full shrink-0 bg-transparent',
+        // Poster top bar: a fixed band on the ground, closed by an ink
+        // hairline. Three zones — brand / nav / actions — never a floating
+        // glass strip.
+        'sticky top-0 z-40 h-[var(--app-header-height,3.5rem)] w-full shrink-0 border-b border-border bg-background',
         className
       )}
       {...props}

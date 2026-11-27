@@ -57,7 +57,7 @@ function RankBadge(props: { rank: number }) {
   return (
     <span
       className={cn(
-        'inline-flex size-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold tabular-nums',
+        'inline-flex size-7 shrink-0 items-center justify-center rounded-none font-mono text-xs font-bold tabular-nums',
         palette
       )}
     >
@@ -80,7 +80,7 @@ function GrowthChip(props: { value: number }) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums',
+        'inline-flex items-center gap-0.5 rounded-none px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums',
         palette
       )}
     >
@@ -113,7 +113,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
 
   if (apps.length === 0) {
     return (
-      <div className='text-muted-foreground rounded-lg border p-6 text-center text-sm'>
+      <div className='text-muted-foreground rounded-none border p-6 text-center text-sm'>
         {t('No app usage data available for this model.')}
       </div>
     )
@@ -124,7 +124,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
   return (
     <div className='flex flex-col gap-4'>
       <div className='grid grid-cols-1 gap-2 sm:grid-cols-3'>
-        <div className='bg-muted/20 rounded-lg border p-3'>
+        <div className='bg-muted/20 rounded-none border p-3'>
           <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
             {t('Tracked apps')}
           </div>
@@ -135,7 +135,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
             {t('Top integrations using this model')}
           </p>
         </div>
-        <div className='bg-muted/20 rounded-lg border p-3'>
+        <div className='bg-muted/20 rounded-none border p-3'>
           <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
             {t('Monthly tokens')}
           </div>
@@ -146,7 +146,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
             {t('Aggregated across the apps below')}
           </p>
         </div>
-        <div className='bg-muted/20 rounded-lg border p-3'>
+        <div className='bg-muted/20 rounded-none border p-3'>
           <div className='text-muted-foreground text-[10px] font-medium tracking-wider uppercase'>
             {t('#1 by usage')}
           </div>
@@ -161,7 +161,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
       </div>
 
       <StaticDataTable
-        className='rounded-lg'
+        className='rounded-none'
         tableClassName='text-sm'
         headerRowClassName={tableStyles.compactHeaderRow}
         data={apps}
@@ -181,7 +181,7 @@ export function ModelDetailsApps(props: { model: PricingModel }) {
             cellClassName: tableStyles.compactCell,
             cell: (app) => (
               <div className='flex items-center gap-3'>
-                <span className='bg-muted text-muted-foreground inline-flex size-7 shrink-0 items-center justify-center rounded-md font-bold'>
+                <span className='bg-muted text-muted-foreground inline-flex size-7 shrink-0 items-center justify-center rounded-none font-bold'>
                   {app.initial}
                 </span>
                 <div className='min-w-0'>

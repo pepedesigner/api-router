@@ -98,7 +98,7 @@ export function TimingMetricsCell(props: TimingMetricsCellProps) {
             <span
               aria-hidden
               className={cn(
-                'size-1.5 shrink-0 rounded-full',
+                'size-1.5 shrink-0 rounded-none',
                 dotColorMap[firstTokenVariant]
               )}
             />
@@ -116,7 +116,7 @@ export function TimingMetricsCell(props: TimingMetricsCellProps) {
           <span
             aria-hidden
             className={cn(
-              'size-1.5 shrink-0 rounded-full',
+              'size-1.5 shrink-0 rounded-none',
               dotColorMap[totalTimeVariant]
             )}
           />
@@ -140,7 +140,7 @@ export function TimingMetricsCell(props: TimingMetricsCellProps) {
       <span
         aria-hidden
         className={cn(
-          'flex w-1 shrink-0 flex-col overflow-hidden rounded-full',
+          'flex w-1 shrink-0 flex-col overflow-hidden rounded-none',
           !showFirstToken && barColorMap[totalTimeVariant]
         )}
       >

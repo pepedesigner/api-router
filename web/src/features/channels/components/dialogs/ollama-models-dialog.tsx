@@ -506,7 +506,7 @@ export function OllamaModelsDialog({
               </Button>
             </div>
 
-            <div className='overflow-hidden rounded-md border'>
+            <div className='overflow-hidden rounded-none border'>
               <div className='max-h-[420px] overflow-y-auto'>
                 {filteredModels.length === 0 ? (
                   <div className='text-muted-foreground p-6 text-center text-sm'>

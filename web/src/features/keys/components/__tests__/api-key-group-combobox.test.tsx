@@ -126,7 +126,7 @@ describe('API key group combobox Auto effect', () => {
     expect(triggerRatio).toHaveClass(
       'relative',
       'overflow-visible',
-      'rounded-md',
+      'rounded-none',
       'h-5',
       'min-w-12'
     )
@@ -165,7 +165,7 @@ describe('API key group combobox Auto effect', () => {
     expect(defaultRatio).toHaveClass(
       'h-5',
       'min-w-12',
-      'rounded-full',
+      'rounded-none',
       'tabular-nums',
       'border-muted-foreground/30'
     )

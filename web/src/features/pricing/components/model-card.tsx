@@ -274,7 +274,7 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
       <CardHeader className='flex flex-row items-start gap-3'>
         <div
           aria-hidden
-          className='bg-muted/50 flex size-10 shrink-0 items-center justify-center rounded-lg'
+          className='bg-muted/50 flex size-10 shrink-0 items-center justify-center rounded-none'
         >
           {modelIcon || (
             <span className='text-muted-foreground text-sm font-bold'>

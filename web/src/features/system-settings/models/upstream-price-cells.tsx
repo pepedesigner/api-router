@@ -117,7 +117,7 @@ function highlightExprDiff(expr: string, base: unknown) {
     ) : (
       <mark
         key={word.index}
-        className='rounded-sm bg-amber-500/25 text-inherit'
+        className='rounded-none bg-amber-500/25 text-inherit'
       >
         {word[0]}
       </mark>
@@ -192,7 +192,7 @@ export function SyncSourcePriceCell(props: {
   return (
     <div
       className={cn(
-        'flex min-h-10 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-md px-2 py-1 -mx-2',
+        'flex min-h-10 min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded-none px-2 py-1 -mx-2',
         context.selectedSources[model] === props.source && 'bg-primary/8'
       )}
     >

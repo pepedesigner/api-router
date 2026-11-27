@@ -46,7 +46,7 @@ export function ApiInfoItemComponent(props: ApiInfoItemProps) {
       <div className='flex min-w-0 flex-1 items-center gap-2 sm:gap-3'>
         <span
           className={cn(
-            'inline-block size-2 shrink-0 rounded-full',
+            'inline-block size-2 shrink-0 rounded-none',
             getBgColorClass(item.color)
           )}
         />

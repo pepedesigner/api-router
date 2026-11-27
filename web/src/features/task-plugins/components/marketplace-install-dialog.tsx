@@ -225,7 +225,7 @@ function MarketplaceInstallContent(
   const sourcePreview = sourceQuery.data ? (
     <JavaScriptViewer
       value={sourceQuery.data.text}
-      className='bg-muted/30 h-[min(22rem,35vh)] min-w-0 overflow-hidden rounded-lg border text-xs'
+      className='bg-muted/30 h-[min(22rem,35vh)] min-w-0 overflow-hidden rounded-none border text-xs'
     />
   ) : null
 

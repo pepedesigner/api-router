@@ -156,7 +156,7 @@ function CustomProviderIcon(props: { iconUrl?: string }) {
     <img
       src={props.iconUrl}
       alt=''
-      className='h-4 w-4 rounded-sm object-contain'
+      className='h-4 w-4 rounded-none object-contain'
       onError={(e) => {
         e.currentTarget.style.display = 'none'
       }}
@@ -406,7 +406,7 @@ export function UserBindingDialog(props: Props) {
                   {displayedBindings.map((binding) => (
                     <div
                       key={binding.key}
-                      className={`flex items-center justify-between rounded-md border px-3 py-2.5 ${
+                      className={`flex items-center justify-between rounded-none border px-3 py-2.5 ${
                         !binding.isBound ? 'opacity-50' : ''
                       }`}
                     >

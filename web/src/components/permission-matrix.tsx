@@ -73,7 +73,7 @@ export function PermissionMatrix(props: PermissionMatrixProps) {
   const idPrefix = useId()
   if (!('groups' in props)) {
     return (
-      <div className='divide-y rounded-md border'>
+      <div className='divide-y rounded-none border'>
         {props.resources.map((resource) => (
           <PermissionResourceRow
             key={resource.resource}
@@ -89,7 +89,7 @@ export function PermissionMatrix(props: PermissionMatrixProps) {
     )
   }
   return (
-    <div className='divide-y rounded-md border'>
+    <div className='divide-y rounded-none border'>
       {props.groups.map((group) => {
         const label = t(group.labelKey)
         const cells = group.resources.flatMap((resource) =>

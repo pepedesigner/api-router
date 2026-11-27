@@ -352,7 +352,7 @@ export function DynamicPricingBreakdown({
       <section className={cn('min-w-0', !compact && 'py-4')}>
         {!compact && (
           <div className='mb-3 flex items-center gap-2'>
-            <span className='inline-flex size-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 shadow-sm dark:bg-amber-500/20 dark:text-amber-300'>
+            <span className='inline-flex size-6 items-center justify-center rounded-none bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'>
               <TagIcon className='size-3.5' />
             </span>
             <div>
@@ -471,7 +471,7 @@ export function DynamicPricingBreakdown({
     <section className={cn('min-w-0', !compact && 'py-3 sm:py-4')}>
       {!compact && !usageSchema && (
         <div className='mb-3 flex items-start gap-2 sm:mb-4'>
-          <span className='mt-0.5 inline-flex size-6 items-center justify-center rounded-lg bg-amber-100 text-amber-700 shadow-sm dark:bg-amber-500/20 dark:text-amber-300'>
+          <span className='mt-0.5 inline-flex size-6 items-center justify-center rounded-none bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'>
             <TagIcon className='size-3.5' />
           </span>
           <div>
@@ -523,7 +523,7 @@ export function DynamicPricingBreakdown({
                 <div
                   key={`tier-mobile-${rowKey}`}
                   className={cn(
-                    'rounded-md border p-2',
+                    'rounded-none border p-2',
                     isMatched && 'border-emerald-500/40 bg-emerald-500/10'
                   )}
                 >
@@ -735,7 +735,7 @@ export function DynamicPricingBreakdown({
                 <li
                   key={`group-${rowKey}`}
                   className={cn(
-                    'bg-muted/50 flex items-center justify-between gap-3 rounded-md border border-transparent px-3 py-2',
+                    'bg-muted/50 flex items-center justify-between gap-3 rounded-none border border-transparent px-3 py-2',
                     isMatched && 'border-emerald-500/40 bg-emerald-500/10'
                   )}
                 >
