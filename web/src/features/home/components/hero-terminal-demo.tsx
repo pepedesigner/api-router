@@ -44,29 +44,27 @@ const ACCENT_CLASSES: Record<
     badge: string
   }
 > = {
+  // Protocol accents stay inside the poster swatch set: mint, amber, blue and
+  // lavender. No Tailwind palette colours leak in.
   emerald: {
-    activeText: 'text-emerald-600 dark:text-emerald-400',
-    activeBorder: 'border-emerald-500 dark:border-emerald-400',
-    badge:
-      'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-400',
+    activeText: 'text-[var(--poster-green)]',
+    activeBorder: 'border-[var(--poster-green)]',
+    badge: 'bg-[var(--poster-mint)]/20 text-[var(--poster-green)]',
   },
   amber: {
-    activeText: 'text-amber-600 dark:text-amber-400',
-    activeBorder: 'border-amber-500 dark:border-amber-400',
-    badge:
-      'bg-amber-500/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400',
+    activeText: 'text-warning',
+    activeBorder: 'border-warning',
+    badge: 'bg-warning/10 text-warning',
   },
   blue: {
-    activeText: 'text-blue-600 dark:text-blue-400',
-    activeBorder: 'border-blue-500 dark:border-blue-400',
-    badge:
-      'bg-blue-500/10 text-blue-600 dark:bg-blue-400/10 dark:text-blue-400',
+    activeText: 'text-info',
+    activeBorder: 'border-info',
+    badge: 'bg-info/10 text-info',
   },
   violet: {
-    activeText: 'text-violet-600 dark:text-violet-400',
-    activeBorder: 'border-violet-500 dark:border-violet-400',
-    badge:
-      'bg-violet-500/10 text-violet-600 dark:bg-violet-400/10 dark:text-violet-400',
+    activeText: 'text-[var(--poster-lavender)]',
+    activeBorder: 'border-[var(--poster-lavender)]',
+    badge: 'bg-[var(--poster-lavender)]/15 text-[var(--poster-lavender)]',
   },
 }
 
@@ -241,7 +239,10 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
             )
           })}
           <div className='ml-auto flex items-center gap-2 pr-2 sm:pr-3'>
-            <span className='inline-block size-1.5 rounded-none bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.45)]' />
+            <span
+              aria-hidden
+              className='ring-border inline-block size-2 bg-[var(--poster-mint)] ring-1'
+            />
             <span className='text-foreground/40 font-mono text-[10px] tracking-wider uppercase'>
               200 ok
             </span>
@@ -504,7 +505,7 @@ function CodeLine(props: { children: ReactNode; indent?: number }) {
 
 function Command(props: { children: ReactNode }) {
   return (
-    <span className='font-medium text-emerald-600 dark:text-emerald-400'>
+    <span className='font-medium text-[var(--poster-green)]'>
       {props.children}
     </span>
   )

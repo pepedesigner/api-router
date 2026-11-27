@@ -100,7 +100,7 @@ function UnifiedTableView<TData>({
   const tableSizing = getTableSizing(props)
 
   return (
-    <div className={props.tableContainerClassName}>
+    <div className={cn('bg-card', props.tableContainerClassName)}>
       <Table className={props.tableClassName} style={tableSizing.style}>
         {tableSizing.colgroup}
         <DataTableHeader
@@ -132,7 +132,8 @@ function SplitHeaderTableView<TData>({
   return (
     <div
       className={cn(
-        'flex h-full min-h-0 flex-col',
+        // Fixed-height lists print on paper too.
+        'bg-card flex h-full min-h-0 flex-col',
         props.tableContainerClassName
       )}
     >

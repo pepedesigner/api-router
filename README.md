@@ -24,6 +24,24 @@ rebuilt from the ground up** on a new design system: *Sodium*, a Swiss /
 international-poster language. See [DESIGN.md](./DESIGN.md) for the full
 specification.
 
+## Screenshots
+
+The marketing sheet and the operator console share one language: a coloured
+ground, paper plates, ink hairlines, and two typefaces.
+
+| | |
+| --- | --- |
+| ![Landing page](./docs/images/landing.png) | ![API keys](./docs/images/console-keys.png) |
+| **Landing** — the ground is a colour, the rules carry the structure | **API keys** — a print table: 2px header rule, hairline rows, tabular numerals |
+
+Dark mode is not a tinted grey — it is the inverted stock, where sodium becomes
+the "paper" that type and rules are printed in.
+
+| | |
+| --- | --- |
+| ![Landing, dark](./docs/images/landing-dark.png) | ![API keys, dark](./docs/images/console-keys-dark.png) |
+| **Landing, ink stock** | **Console, ink stock** |
+
 <table>
 <tr><td width="50%">
 
@@ -106,7 +124,7 @@ SQLite database across container replacements.
 
 ### Run from source
 
-Requires Go 1.22+ and [Bun](https://bun.sh) 1.1+.
+Requires Go 1.26+ (see `go.mod`) and [Bun](https://bun.sh) 1.1+.
 
 ```bash
 # 1. Backend — SQLite by default, listens on :3000
