@@ -1081,44 +1081,6 @@ For commercial licensing, please contact support@quantumnous.com
   }
 }
 
-/* --- Print table ---------------------------------------------------------
- * Hairline rows, a double-weight header rule, right-aligned numerals and a
- * flat sodium hover tint. This is the reference table for the whole app. */
-.poster-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.poster-table caption {
-  text-align: left;
-  padding-bottom: 8px;
-}
-
-.poster-table thead th {
-  padding: 12px 8px;
-  border-bottom: 2px solid var(--border);
-  font-weight: 600;
-  text-align: left;
-  vertical-align: bottom;
-  white-space: nowrap;
-}
-
-.poster-table tbody td {
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-
-.poster-table .is-num {
-  text-align: right;
-  font-family: var(--font-mono);
-}
-
-.poster-table tbody tr:hover td {
-  background-color: color-mix(in srgb, var(--sodium) 25%, transparent);
-}
-
 /* --- Big figure ---------------------------------------------------------
  * The poster's "numbers" layer: a huge tabular numeral with a micro caption
  * underneath. Used for balances, request counts and model totals. */

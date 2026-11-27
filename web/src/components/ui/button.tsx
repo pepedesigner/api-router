@@ -27,7 +27,7 @@ const buttonVariants = cva(
     // Poster button: a right-angled plate of solid ink, no shadow, no glow.
     // The hover signal is a hard-edged blue stamp that wipes in from the left
     // (see .poster-wipe in styles/index.css) rather than a colour fade.
-    'group/button relative inline-flex shrink-0 items-center justify-center gap-1.5 overflow-hidden border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors outline-none select-none',
+    'group/button relative inline-flex shrink-0 items-center justify-center gap-1.5 overflow-hidden border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors select-none',
     'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'active:not-aria-[haspopup]:translate-y-px',
     'disabled:pointer-events-none disabled:opacity-45',

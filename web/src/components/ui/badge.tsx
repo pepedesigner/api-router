@@ -33,7 +33,7 @@ const badgeVariants = cva(
   [
     'group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-none border px-1.5 py-0.5 text-[0.6875rem] leading-none font-medium whitespace-nowrap',
     'font-variant-numeric-tabular [font-variant-numeric:tabular-nums]',
-    'transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-invalid:border-destructive',
     '[&>svg]:pointer-events-none [&>svg]:size-3!',
   ].join(' '),

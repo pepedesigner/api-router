@@ -836,7 +836,7 @@ export function AdvancedCustomEditorDialog({
                   render={
                     <button
                       type='button'
-                      className='hover:bg-muted/50 focus-visible:ring-ring/50 flex min-h-11 w-full items-center gap-3 rounded-none px-3 py-2 text-left outline-none focus-visible:ring-3'
+                      className='hover:bg-muted/50 focus-visible:ring-ring/50 flex min-h-11 w-full items-center gap-3 rounded-none px-3 py-2 text-left focus-visible:ring-3'
                     />
                   }
                 >

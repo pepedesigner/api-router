@@ -33,7 +33,7 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot='scroll-area-viewport'
-        className='focus-visible:outline-ring size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:outline-1 focus-visible:outline-3 focus-visible:outline-offset-1'
+        className='focus-visible:outline-ring size-full rounded-[inherit] transition-[color,box-shadow] focus-visible:outline-1 focus-visible:outline-3 focus-visible:outline-offset-1'
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

@@ -82,7 +82,7 @@ translucency, no glass. A floating element is a plate with an ink frame.
 | `.rule-t` / `.rule-b` / `.rule-l` / `.rule-r` | single 1px ink hairline |
 | `.rule-strong` | 2px ink border |
 | `.rule-t-strong` / `.rule-b-strong` | single 2px ink rule |
-| `.poster-plate` | 1px ink border + paper fill (the default card) |
+| `.poster-plate` | 1px ink border + paper fill (a bare plate, when a card is too heavy) |
 
 Structural convention: **1px separates, 2px frames.** Table headers get 2px
 under them; rows get 1px between them; section boundaries get 2px.
@@ -150,9 +150,11 @@ never communicated by colour alone — pair a swatch with a label.
 
 ### Tables
 
-The reference data surface. 2px rule under the header, 1px hairlines between rows,
-uppercase 11px header labels, right-aligned tabular numerals, and a flat sodium
-wash on row hover. No zebra striping, no outer frame — the sheet supplies it.
+One implementation only: the `Table` primitive in `components/ui/table.tsx`, which
+every list page composes. 2px rule under the header, 1px hairlines between rows,
+uppercase 11px header labels, right-aligned tabular numerals, a flat sodium wash
+on row hover, and a paper container. No zebra striping, no outer frame — the sheet
+supplies it. Pinned columns are paper with a 1px inner rule, never a shadow.
 
 ### Inputs
 
@@ -189,7 +191,7 @@ is acceptable — a poster does not need to move to be read.
 | Path | Contents |
 | --- | --- |
 | `src/styles/theme.css` | Primitives, semantic tokens for light and dark, radius pinned to zero, type scale, Tailwind `@theme` bridge |
-| `src/styles/index.css` | Surfaces, rules, `.t-*` scale, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-table`, `.poster-figure`, `.poster-plate` |
+| `src/styles/index.css` | Surfaces, rules, `.t-*` scale, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-figure`, `.poster-plate` |
 | `src/styles/theme-presets.css` | Preset axis (ground + stamp), font axis, radius axis, density scale, content width |
 | `src/components/ui/*` | Primitives rebuilt to the language |
 

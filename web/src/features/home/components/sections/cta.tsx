@@ -45,7 +45,7 @@ export function CTA(props: CTAProps) {
       <AnimateInView className='mx-auto max-w-6xl'>
         <div className='poster-grid'>
           <p className='t-overline col-span-4 md:col-span-8 lg:col-span-3'>
-            (Start)
+            ({t('Start')})
           </p>
           <div className='col-span-4 mt-4 md:col-span-8 lg:col-span-8 lg:col-start-5 lg:mt-0'>
             <h2 className='t-h2'>
