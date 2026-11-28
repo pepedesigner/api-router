@@ -264,7 +264,45 @@ phone animation.
 Every one of these is disabled under `prefers-reduced-motion: reduce`. Stillness
 is acceptable — a poster does not need to move to be read.
 
-## 9. Where it lives
+## 9. The mark
+
+The logo is a printed stamp, not an illustration: a square tile, a **P** cut out
+of it, and the accent in the stem.
+
+```
+┌─────────────┐   plate   #141312  (ink)
+│▓▓│░░░░░░░░░ │   letter  #FBFAF8  (paper, negative space)
+│▓▓│░░┌─────┐░│   stem    #C9168C  (the one accent)
+│▓▓│░░└─────┘░│
+│▓▓│░░░░░░░░░ │
+│▓▓└─────────┘
+│▓▓
+└─────────────┘
+```
+
+| Property | Value |
+| --- | --- |
+| Grid | 24 × 24, tile covers `x 3–22`, `y 3–21` |
+| Plate | `M6 3H19V13H10V21H6Z` |
+| Counter | `M12 5H17V11H12Z`, subtracted (`fill-rule: evenodd`) |
+| Stem | `rect x=6 y=3 w=4 h=18` |
+| Plate fill | `currentColor` — inverts on ink surfaces |
+| Letter fill | `var(--background)` — the surface shows through the stencil |
+| Stem fill | `var(--sodium)` — the single accent; every preset reprints it |
+
+**Why a cut-out and not a letterform.** A drawn `P` needs one stroke weight, and
+the weight that reads at 160px collapses the counter to a dot at 16px — the glyph
+turns into a flag. Cutting the letter out of the plate inverts the problem: the
+counter is a hole, so it never fills in, and the tile gives the mark the same
+square footprint as every other element in the system.
+
+**One asset, three formats.** `web/public/brand/peperouter-icon.svg` is the only
+editable file; `logo.png` (512), `favicon.ico` (16/32/48) and
+`apple-touch-icon.png` (180) are rasterised from it, and `<PeperouterMark>`
+(`src/components/brand/peperouter-mark.tsx`) renders the same geometry inline so
+the in-app mark follows the theme.
+
+## 10. Where it lives
 
 | Path | Contents |
 | --- | --- |
@@ -274,6 +312,8 @@ is acceptable — a poster does not need to move to be read.
 | `src/lib/chart-theme.ts` | VChart `poster-light` / `poster-dark` themes |
 | `src/lib/colors.ts` | The single mapping from semantic colour names to swatches, and the neutral return for hashed identity chips |
 | `src/components/ui/*` | Primitives rebuilt to the language |
+| `src/components/brand/peperouter-mark.tsx` | The mark as inline SVG, themed via `currentColor` + `var(--sodium)` |
+| `public/brand/peperouter-icon.svg` | The mark as a file — source for `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
 
 ### Adding a surface or a rule
 

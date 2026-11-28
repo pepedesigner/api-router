@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🥤 Peperouter
+<img src="./docs/images/mark.png" width="88" alt="The Peperouter mark: an ink tile with a stencilled P and a magenta stem">
+
+# Peperouter
 
 **An AI gateway for models, applications and agents — redrawn as a Swiss poster.**
 
@@ -83,6 +85,28 @@ tabular, so columns of quotas line up like a specimen sheet.
 
 </td></tr>
 </table>
+
+### The mark
+
+<p align="center"><img src="./docs/images/mark.png" width="56" alt="The Peperouter mark"></p>
+
+The logo is built the way a printer would build it: a square ink tile, a **P**
+stencilled out of it, and the magenta stem that keeps the counter open even at
+16px in a browser tab.
+
+- **Cut, not drawn.** The letter is negative space inside the plate, so it never
+  needs a stroke weight that only works at one size — it is legible from a 16px
+  favicon up to the sign-in screen.
+- **Self-inverting.** The plate is `currentColor` and the letter is the surface
+  colour, so on an ink footer or in dark mode the same mark reprints itself
+  without a second asset.
+- **One accent.** The stem is the only place in the product where the brand
+  colour is used structurally; every accent preset reprints the mark in its own
+  hue.
+
+It ships as one source of truth, `web/public/brand/peperouter-icon.svg`, with
+rasterised `logo.png`, `favicon.ico` and `apple-touch-icon.png` beside it, and as
+the `<PeperouterMark>` React component for in-app use.
 
 ## Capabilities
 

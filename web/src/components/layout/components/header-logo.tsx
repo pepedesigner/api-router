@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { PeperouterMark } from '@/components/brand/peperouter-mark'
+import { DEFAULT_LOGO } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface HeaderLogoProps {
@@ -37,6 +39,12 @@ export function HeaderLogo({
   logoLoaded,
   className,
 }: HeaderLogoProps) {
+  /* The house mark is vector: no image request, no opacity dance, crisp at any
+   * density. A configured logo keeps the <img> path. */
+  if (src === DEFAULT_LOGO) {
+    return <PeperouterMark size={24} className={cn('size-6', className)} />
+  }
+
   return (
     <img
       src={src}

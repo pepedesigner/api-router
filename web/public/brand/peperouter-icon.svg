@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Peperouter">
+  <rect width="24" height="24" fill="#141312"/>
+  <path d="M6 3H19V13H10V21H6Z M12 5H17V11H12Z" fill="#FBFAF8" fill-rule="evenodd"/>
+  <rect x="6" y="3" width="4" height="18" fill="#C9168C"/>
+</svg>

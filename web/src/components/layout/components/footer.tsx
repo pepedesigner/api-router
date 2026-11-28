@@ -21,6 +21,8 @@ import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
+import { PeperouterMark } from '@/components/brand/peperouter-mark'
+import { DEFAULT_LOGO, DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { cn } from '@/lib/utils'
 
@@ -158,8 +160,11 @@ export function Footer(props: FooterProps) {
     demoSiteEnabled,
   } = useSystemConfig()
 
-  const displayLogo = systemLogo || props.logo || '/logo.png'
-  const displayName = systemName || props.name || 'New API'
+  const displayLogo = systemLogo || props.logo || DEFAULT_LOGO
+  const displayName = systemName || props.name || DEFAULT_SYSTEM_NAME
+  /* The house mark is a vector and inverts on ink stock; a configured logo is
+   * whatever the operator uploaded, so it keeps its own colours. */
+  const usingHouseMark = displayLogo === DEFAULT_LOGO
   const isDemoSiteMode = Boolean(demoSiteEnabled)
   const currentYear = new Date().getFullYear()
 
@@ -260,11 +265,15 @@ export function Footer(props: FooterProps) {
           {/* Brand column */}
           <div className='shrink-0'>
             <Link to='/' className='group flex items-center gap-2.5'>
-              <img
-                src={displayLogo}
-                alt={displayName}
-                className='border-border size-7 rounded-none border object-contain'
-              />
+              {usingHouseMark ? (
+                <PeperouterMark size={28} title={displayName} />
+              ) : (
+                <img
+                  src={displayLogo}
+                  alt={displayName}
+                  className='border-border size-7 rounded-none border object-contain'
+                />
+              )}
               <span className='text-sm font-semibold tracking-tight'>
                 {displayName}
               </span>
