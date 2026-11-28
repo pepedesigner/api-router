@@ -20,16 +20,21 @@ For commercial licensing, please contact support@quantumnous.com
 /* ==========================================================================
  * POSTER DESIGN SYSTEM — "Sodium"
  *
- * A Swiss / international-poster visual language:
+ * A Swiss / international-poster visual language, printed in two stocks:
  *
- *   · Three surfaces only — sodium (pink ground), paper (white panel),
- *     ink (black). Everything is one of those three.
+ *   · Paper and ink. The page is warm paper, panels are brighter paper,
+ *     type and rules are ink. There is no coloured background anywhere —
+ *     a saturated ground is a poster trick that stops working the moment it
+ *     has to hold a table.
+ *   · One accent. A single stamp colour (deep magenta by default) marks
+ *     focus, the current item, links and the hover stamp. Colour that means
+ *     nothing is removed; every preset only changes this one swatch.
+ *   · Two line weights. A hairline separates rows, inputs and panel edges;
+ *     an ink rule frames section breaks and table heads. Never both.
  *   · Zero corner radius. Ever. A rectangle is a rectangle.
- *   · Rules do the work: 1px ink hairlines separate, 2px ink rules frame.
  *   · Two faces: Inter Tight for structure, JetBrains Mono for data.
  *   · Tabular numerals so columns of numbers line up like a specimen sheet.
- *   · Accent colours are flat swatches (blue / pink / lavender / green /
- *     coral / mint), never gradients, never tinted shadows.
+ *   · Charts are the one place the full six-swatch set is allowed.
  *   · Motion is stepped (steps()), never eased, so it reads as print
  *     registration rather than a phone app.
  * ========================================================================== */
@@ -100,6 +105,9 @@ For commercial licensing, please contact support@quantumnous.com
   --color-neutral: var(--neutral);
   --color-neutral-foreground: var(--neutral-foreground);
   --color-border: var(--border);
+  /* The ink rule: the second, structural line weight. Exposed so a table head
+   * or a section break can ask for `border-rule` instead of the hairline. */
+  --color-rule: var(--rule);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
@@ -142,9 +150,20 @@ For commercial licensing, please contact support@quantumnous.com
 
 :root {
   /* --- Poster primitives ------------------------------------------------ */
-  --sodium: #f3acf0;
-  --ink: #0a0a0a;
-  --paper: #ffffff;
+  /* Three stocks: paper (the page), raised paper (a panel pinned on it) and
+   * ink (type, rules, the inverted plate). The coloured ground is gone —
+   * colour is now a stamp, not a surface. */
+  --paper: #fbfaf8;
+  --paper-raised: #ffffff;
+  --ink: #141312;
+  --ink-ground: #12110f;
+  --ink-raised: #1a1917;
+
+  /* The one accent. It appears where the product needs a marker — focus,
+   * current item, the hover stamp, links, chart 1 — and nowhere else. */
+  --sodium: #c9168c;
+
+  /* Data swatches. Charts are the one place that may use the full set. */
   --poster-blue: #2370e8;
   --poster-pink: #d873b3;
   --poster-green: #2ba676;
@@ -167,42 +186,46 @@ For commercial licensing, please contact support@quantumnous.com
     'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   --font-body: var(--font-ui-sans);
 
-  /* --- Surface: sodium (the default ground) ------------------------------ */
-  --background: var(--sodium);
+  /* --- Surface: paper (the default stock) -------------------------------- */
+  --background: var(--paper);
   --foreground: var(--ink);
-  /* Panels are paper stock pinned onto the pink ground. */
-  --card: var(--paper);
+  /* Panels are a brighter sheet pinned onto the page. */
+  --card: var(--paper-raised);
   --card-foreground: var(--ink);
-  --popover: var(--paper);
+  --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
 
   /* The primary action is a solid ink block. */
   --primary: var(--ink);
-  --primary-foreground: var(--sodium);
-  --secondary: var(--paper);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-raised);
   --secondary-foreground: var(--ink);
 
-  --muted: color-mix(in srgb, var(--paper) 55%, var(--sodium));
-  --muted-foreground: color-mix(in srgb, var(--ink) 68%, var(--sodium));
-  --accent: color-mix(in srgb, var(--sodium) 42%, var(--paper));
+  --muted: #f4f1ec;
+  --muted-foreground: #6d6862;
+  --accent: #f0ece5;
   --accent-foreground: var(--ink);
 
   /* Signal colours read as ink-on-paper first, swatch second. */
   --destructive: #c4342b;
-  --destructive-foreground: var(--paper);
+  --destructive-foreground: var(--paper-raised);
   --success: #17724f;
-  --success-foreground: var(--paper);
+  --success-foreground: var(--paper-raised);
   --warning: #8a5b00;
-  --warning-foreground: var(--paper);
+  --warning-foreground: var(--paper-raised);
   --info: #1b5fc4;
-  --info-foreground: var(--paper);
+  --info-foreground: var(--paper-raised);
   --neutral: #6b6560;
-  --neutral-foreground: var(--paper);
+  --neutral-foreground: var(--paper-raised);
 
-  /* Every border in the product is an ink hairline. */
-  --border: var(--ink);
-  --input: var(--ink);
-  --ring: var(--poster-blue);
+  /* Two line weights only. A hairline separates (rows, inputs, panel edges);
+   * the ink rule frames (section breaks, table heads). Softening the
+   * everywhere-border from ink to hairline is what stops the UI reading as a
+   * wireframe. */
+  --border: #e2ddd4;
+  --rule: var(--ink);
+  --input: #cec8bc;
+  --ring: var(--sodium);
 
   --chart-1: var(--poster-blue);
   --chart-2: var(--poster-pink);
@@ -213,65 +236,70 @@ For commercial licensing, please contact support@quantumnous.com
   --overview-accent-2: var(--poster-lavender);
   --overview-accent-3: var(--poster-mint);
 
-  --sidebar: var(--paper);
+  --sidebar: #f6f3ee;
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--sodium);
-  --sidebar-accent: color-mix(in srgb, var(--sodium) 42%, var(--paper));
+  /* The current item is where the accent earns its keep: one block of stamp
+   * colour per screen, everything else ink on paper. */
+  --sidebar-primary: var(--sodium);
+  --sidebar-primary-foreground: var(--paper-raised);
+  --sidebar-accent: #ebe6df;
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--ink);
-  --sidebar-ring: var(--poster-blue);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--sodium);
 
-  --skeleton-base: color-mix(in srgb, var(--paper) 45%, var(--sodium));
-  --skeleton-highlight: color-mix(in srgb, var(--paper) 80%, var(--sodium));
+  --skeleton-base: #efeae3;
+  --skeleton-highlight: #f8f5f0;
 
-  /* Tables: paper rows, sodium-tinted header, flat hover tint. */
-  --table-row: var(--paper);
-  --table-header: color-mix(in srgb, var(--sodium) 22%, var(--paper));
-  --table-header-hover: color-mix(in srgb, var(--sodium) 36%, var(--paper));
-  --table-disabled: color-mix(in srgb, var(--ink) 4%, var(--paper));
-  --table-disabled-hover: color-mix(in srgb, var(--ink) 7%, var(--paper));
-  --table-disabled-border: color-mix(in srgb, var(--ink) 32%, var(--paper));
+  /* Tables: raised-paper rows, warm grey head, flat neutral hover. */
+  --table-row: var(--paper-raised);
+  --table-header: #f6f3ee;
+  --table-header-hover: #ede8e0;
+  --table-disabled: color-mix(in srgb, var(--ink) 4%, var(--paper-raised));
+  --table-disabled-hover: color-mix(in srgb, var(--ink) 7%, var(--paper-raised));
+  --table-disabled-border: var(--border);
+  --row-hover: color-mix(in srgb, var(--ink) 4%, var(--paper-raised));
 }
 
 .dark {
   /* Native controls follow the theme; Dark Reader also reads this to detect
      the built-in dark theme. */
   color-scheme: dark;
-  /* Surface: ink — the poster inverted. Sodium becomes the ink surface's
-     "paper": type, rules and swatch outlines are all set in it. */
-  --background: var(--ink);
-  --foreground: var(--sodium);
+  /* Surface: ink — the same sheet printed in reverse. Paper becomes type,
+     ink becomes the stock, and the accent lifts so it still reads. */
+  --sodium: #ff64b4;
+  --background: var(--ink-ground);
+  --foreground: #f5f2ec;
 
-  --card: #121212;
-  --card-foreground: var(--sodium);
-  --popover: #171717;
-  --popover-foreground: var(--sodium);
+  --card: var(--ink-raised);
+  --card-foreground: #f5f2ec;
+  --popover: #211f1c;
+  --popover-foreground: #f5f2ec;
 
-  --primary: var(--sodium);
-  --primary-foreground: var(--ink);
-  --secondary: #1d1d1d;
-  --secondary-foreground: var(--sodium);
+  --primary: #f5f2ec;
+  --primary-foreground: var(--ink-ground);
+  --secondary: #232120;
+  --secondary-foreground: #f5f2ec;
 
-  --muted: #1f1d1f;
-  --muted-foreground: color-mix(in srgb, var(--sodium) 66%, var(--ink));
-  --accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
-  --accent-foreground: var(--sodium);
+  --muted: #201e1b;
+  --muted-foreground: #a6a096;
+  --accent: #272420;
+  --accent-foreground: #f5f2ec;
 
-  --destructive: #ff6b5e;
-  --destructive-foreground: var(--ink);
-  --success: var(--poster-mint);
-  --success-foreground: var(--ink);
-  --warning: #f5c451;
-  --warning-foreground: var(--ink);
-  --info: #61a5ff;
-  --info-foreground: var(--ink);
-  --neutral: #9a939a;
-  --neutral-foreground: var(--ink);
+  --destructive: #ff7a6e;
+  --destructive-foreground: var(--ink-ground);
+  --success: #4ad39b;
+  --success-foreground: var(--ink-ground);
+  --warning: #f0b849;
+  --warning-foreground: var(--ink-ground);
+  --info: #6fa8ff;
+  --info-foreground: var(--ink-ground);
+  --neutral: #9a948b;
+  --neutral-foreground: var(--ink-ground);
 
-  --border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
-  --input: color-mix(in srgb, var(--sodium) 42%, var(--ink));
-  --ring: var(--poster-blue);
+  --border: #2f2b26;
+  --rule: #6f6a61;
+  --input: #443e36;
+  --ring: var(--sodium);
 
   --chart-1: #5ea0ff;
   --chart-2: #f0a2d6;
@@ -282,22 +310,23 @@ For commercial licensing, please contact support@quantumnous.com
   --overview-accent-2: var(--poster-lavender);
   --overview-accent-3: var(--poster-mint);
 
-  --sidebar: #0f0f0f;
-  --sidebar-foreground: var(--sodium);
+  --sidebar: #171614;
+  --sidebar-foreground: #f5f2ec;
   --sidebar-primary: var(--sodium);
-  --sidebar-primary-foreground: var(--ink);
-  --sidebar-accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
-  --sidebar-accent-foreground: var(--sodium);
-  --sidebar-border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
-  --sidebar-ring: var(--poster-blue);
+  --sidebar-primary-foreground: var(--ink-ground);
+  --sidebar-accent: #242220;
+  --sidebar-accent-foreground: #f5f2ec;
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--sodium);
 
-  --skeleton-base: #1a181a;
-  --skeleton-highlight: #2a262a;
+  --skeleton-base: #232120;
+  --skeleton-highlight: #302c27;
 
   --table-row: var(--card);
-  --table-header: #1b191b;
-  --table-header-hover: #252225;
-  --table-disabled: color-mix(in srgb, var(--sodium) 5%, var(--ink));
-  --table-disabled-hover: color-mix(in srgb, var(--sodium) 9%, var(--ink));
-  --table-disabled-border: color-mix(in srgb, var(--sodium) 34%, var(--ink));
+  --table-header: #201e1b;
+  --table-header-hover: #272420;
+  --table-disabled: color-mix(in srgb, #f5f2ec 4%, var(--ink-ground));
+  --table-disabled-hover: color-mix(in srgb, #f5f2ec 7%, var(--ink-ground));
+  --table-disabled-border: #3a352f;
+  --row-hover: color-mix(in srgb, #f5f2ec 6%, var(--card));
 }

@@ -55,13 +55,13 @@ import { useLogsViewScope, type LogsViewAccess } from './usage-logs-provider'
 const route = getRouteApi('/_authenticated/usage-logs/$section')
 
 const logTypeRowTint: Record<number, string> = {
-  [LOG_TYPE_ENUM.ERROR]: 'bg-destructive/40 dark:bg-destructive/20',
-  [LOG_TYPE_ENUM.REFUND]: 'bg-info/30 dark:bg-info/15',
+  [LOG_TYPE_ENUM.ERROR]: 'bg-destructive/8 dark:bg-destructive/18',
+  [LOG_TYPE_ENUM.REFUND]: 'bg-info/8 dark:bg-info/16',
 }
 
 // Warning tint for logs where a quota conversion saturated (admin-only marker).
 // Takes precedence over the per-type tint since it flags a billing anomaly.
-const quotaSaturationRowTint = 'bg-warning/60 dark:bg-warning/25'
+const quotaSaturationRowTint = 'bg-warning/12 dark:bg-warning/20'
 
 function getColumnVisibilityStorageKey(
   logCategory: LogCategory,

@@ -26,21 +26,22 @@ specification.
 
 ## Screenshots
 
-The marketing sheet and the operator console share one language: a coloured
-ground, paper plates, ink hairlines, and two typefaces.
+The marketing sheet and the operator console share one language: warm paper,
+ink type, hairline rules, one accent stamp, and two typefaces.
 
 | | |
 | --- | --- |
 | ![Landing page](./docs/images/landing.png) | ![API keys](./docs/images/console-keys.png) |
-| **Landing** — the ground is a colour, the rules carry the structure | **API keys** — a print table: 2px header rule, hairline rows, tabular numerals |
+| **Landing** — paper stock, one accent, the rules carry the structure | **API keys** — a print table: 2px header rule, hairline rows, tabular numerals |
 
 | |
 | --- |
 | ![Console dashboard](./docs/images/console-dashboard.png) |
-| **Dashboard** — quota, spend and request volume as flat swatches; the charts use the same six-colour stamp as the rest of the product |
+| **Dashboard** — quota, spend and request volume as flat plates; the charts are the one place the six-swatch palette is allowed |
 
-Dark mode is not a tinted grey — it is the inverted stock, where sodium becomes
-the "paper" that type and rules are printed in.
+Dark mode is not a tinted grey — it is the inverted stock: the same sheet
+printed in reverse, where paper becomes the type and the accent lifts so it
+still reads.
 
 | | |
 | --- | --- |
@@ -55,15 +56,17 @@ the "paper" that type and rules are printed in.
 <table>
 <tr><td width="50%">
 
-**The ground is a colour, not a void.**
-Sodium pink carries the page; white paper plates carry the content; ink carries
-rules, type and the site footer.
+**Paper, not a colour wash.**
+The page is warm paper, panels are brighter paper, type and rules are ink. A
+saturated ground photographs well and fails the moment it has to hold a table
+of log rows, so colour is a stamp, not a surface.
 
 </td><td width="50%">
 
 **Rules instead of shadows.**
-There is no elevation anywhere in the product. A 1px ink hairline separates, a
-2px ink rule frames. If a thing looks detached, it is the wrong design.
+There is no elevation anywhere in the product. A 1px hairline separates rows,
+inputs and panel edges; a 2px ink rule frames a table head or a section break.
+If a thing looks detached, it is the wrong design.
 
 </td></tr>
 <tr><td>
@@ -191,14 +194,15 @@ bun run test       # vitest
 
 | File | Responsibility |
 | --- | --- |
-| `web/src/styles/theme.css` | Poster primitives (sodium, ink, paper, the six accent swatches), the semantic token layer for light *and* dark, the type scale, and the radius scale pinned to zero |
+| `web/src/styles/theme.css` | Poster primitives (paper, ink, the accent stamp, the six data swatches), the semantic token layer for light *and* dark, the type scale, and the radius scale pinned to zero |
 | `web/src/styles/index.css` | The component vocabulary: surfaces, rules, `.t-*` type classes, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-table`, `.poster-plate` |
-| `web/src/styles/theme-presets.css` | The preset axis — each preset is a different paper stock plus an ink stamp, nothing else |
+| `web/src/styles/theme-presets.css` | The preset axis — each preset is one accent stamp on the same paper, nothing else |
 | `web/src/components/ui/*` | Primitives rewritten to the language: square buttons with a stepped wipe, ruled cards, stamp badges, print tables, segmented tabs |
 
-**Surfaces are stock changes.** Add `data-surface="sodium" | "paper" | "ink"` to
+**Surfaces are stock changes.** Add `data-surface="paper" | "ink" | "sodium"` to
 any element and it remaps the semantic tokens for its whole subtree — colours,
 borders, muted text — so a component dropped onto ink needs no local overrides.
+`sodium` is the accent plate: the one surface that is a colour.
 
 **Motion is stepped.** Transitions use `steps()`, never eased curves, so motion
 reads as print registration. Everything is suppressed under

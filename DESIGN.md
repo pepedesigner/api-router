@@ -1,7 +1,8 @@
 # The Sodium design system
 
 > A Swiss / international-poster language for a dense operator console.
-> Ground colour, ink rules, two typefaces, zero radius, flat swatches.
+> Two stocks — paper and ink — one accent stamp, two line weights, two
+> typefaces, zero radius.
 
 This document is the contract. If a change makes the interface less like a
 printed sheet and more like a dashboard, it is the wrong change, regardless of
@@ -16,24 +17,33 @@ model names, timestamps. Most admin UIs handle that by minimising everything
 into grey cards on grey — which makes dense data harder to read, not easier,
 because nothing establishes hierarchy except font weight.
 
-The poster answer is the opposite: commit to one strong ground, let ink rules do
-the dividing, and let typography and tabular numerals carry the hierarchy. A page
-then has an unmistakable top, middle and bottom, and a column of numbers can be
-scanned at a glance.
+The poster answer is the opposite: commit to one strong structure, let rules do
+the dividing, and let typography and tabular numerals carry the hierarchy. A
+page then has an unmistakable top, middle and bottom, and a column of numbers
+can be scanned at a glance.
 
-## 2. The three surfaces
+**The first version of this system printed the page on a saturated pink ground.**
+It photographed well and failed in use: a table of forty log rows set on hot
+pink is harder to read than the grey dashboard it replaced, every panel had to
+be tinted to sit on it, and the result read as a wireframe in a colour wash.
+A coloured ground is a poster trick that cannot hold data. The system keeps the
+poster's *structure* — the grid, the rules, the type, the flat swatches — and
+prints it on paper.
+
+## 2. The stocks
 
 Everything is printed on one of three stocks. Nothing else exists.
 
 | Surface | Colour | Role |
 | --- | --- | --- |
-| `sodium` | `#F3ACF0` pink | The page ground. The colour you see behind everything. |
-| `paper` | `#FFFFFF` white | Panels, plates, cards, tables, inputs, popovers. |
-| `ink` | `#0A0A0A` black | The footer, the closing call-to-action, the active nav block, primary buttons. |
+| page (paper) | `#FBFAF8` warm white | The ground of every page, marketing and console alike. |
+| panel (raised paper) | `#FFFFFF` white | Cards, plates, tables, inputs, popovers — pinned onto the page. |
+| ink | `#141312` | Type and rules; the footer, the closing call-to-action, primary buttons. |
+| stamp | `#C9168C` | The one accent. A plate, a focus ring, the current nav item. |
 
 ```html
 <section data-surface="ink">
-  <h2>Sodium type on ink</h2>
+  <h2>Paper type on ink</h2>
   <div data-surface="paper">A paper plate nested inside the ink plate</div>
 </section>
 ```
@@ -46,19 +56,27 @@ becomes legible without a single local override. This is why there are almost no
 
 ## 3. Colour
 
-Six flat swatches. No gradients, no tints, no glow, no opacity trickery beyond
-the hover wash defined below.
+Colour in this product means exactly one of three things:
+
+1. **State** — `--success`, `--warning`, `--destructive`, `--info`.
+2. **Data** — the six chart swatches, and nothing outside a chart.
+3. **The accent** — the stamp, used where the interface needs a marker.
+
+Everything else is ink, paper or grey. Identity chips (a channel id, a model tag,
+a group, a vendor) are neutral by rule: colour there was decoration, and five
+decorative hues in one table row is what "ugly" looked like.
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--sodium` | `#F3ACF0` | Ground |
-| `--ink` | `#0A0A0A` | Type, rules, primary blocks |
-| `--paper` | `#FFFFFF` | Panels |
-| `--poster-blue` | `#2370E8` | Focus outline, link accent, button hover stamp, chart 1 |
+| `--paper` | `#FBFAF8` | The page ground |
+| `--paper-raised` | `#FFFFFF` | Panels |
+| `--ink` | `#141312` | Type, rules, primary plates |
+| `--sodium` | `#C9168C` | The accent: focus ring, current nav item, hover stamp, links, chart 1 |
+| `--poster-blue` | `#2370E8` | Chart 1 |
 | `--poster-pink` | `#D873B3` | Chart 2 |
 | `--poster-lavender` | `#A98BF7` | Chart 3 |
 | `--poster-green` | `#2BA676` | Chart 4 |
-| `--poster-coral` | `#FF5A5A` | Error swatch |
+| `--poster-coral` | `#FF5A5A` | Chart 5 / error swatch |
 | `--poster-mint` | `#22C98A` | Success swatch |
 
 Semantic colours (`--success`, `--warning`, `--destructive`) are deliberately
@@ -78,28 +96,39 @@ tokens instead:
 | `violet`, `purple`, `fuchsia` | `poster-lavender` |
 | `pink` | `poster-pink` |
 
-`lib/colors.ts` collapses the app's seventeen `SemanticColor` names onto the six
-swatches plus `warning`, so an avatar or a legend chip can never invent a hue
-that is not on the poster.
+`lib/colors.ts` returns `grey` for every hashed identity chip, so an avatar,
+a tag or a legend can never invent a hue that is not on the sheet. User avatars
+are an ink plate with a paper initial — one plate, in every surface, in both
+themes.
 
-**Dark mode is the ink stock, not a tinted grey.** Background becomes `#0A0A0A`
-and sodium becomes the "paper" that type and rules are printed in. A theme
-preset changes only two things: the ground (`--sodium`) and the stamp
-(`--poster-blue`). Presets are ink colours on a different stock — never a
-different design.
+**Dark mode is the ink stock, not a tinted grey.** Background becomes `#12110F`,
+panels `#1A1917`, and paper becomes the type. The accent is lifted by mixing it
+towards white so it still reads on ink. A theme preset changes exactly one
+thing — the stamp. Presets are one accent colour on the same paper; they are
+never a different design.
 
 ## 4. Rules, not shadows
 
 There is no elevation anywhere in the product. No `box-shadow`, no blur, no
-translucency, no glass. A floating element is a plate with an ink frame.
+translucency, no glass. A floating element is a plate with a hairline frame.
+
+Two line weights, and only two:
+
+| Weight | Token | Meaning |
+| --- | --- | --- |
+| hairline 1px | `--border` (`#E2DDD4`) | separation — rows, inputs, panel edges |
+| ink rule 2px | `--rule` (`--ink`) | structure — a table head, a section break |
+
+A full-strength ink line around every box is what makes a UI read as a
+wireframe. Ink is spent on structure, the hairline does the repetition.
 
 | Class | Effect |
 | --- | --- |
-| `.rule-all` | 1px ink border on all sides |
-| `.rule-t` / `.rule-b` / `.rule-l` / `.rule-r` | single 1px ink hairline |
-| `.rule-strong` | 2px ink border |
+| `.rule-all` | 1px hairline on all sides |
+| `.rule-t` / `.rule-b` / `.rule-l` / `.rule-r` | single 1px hairline |
+| `.rule-strong` | 2px ink rule, all sides |
 | `.rule-t-strong` / `.rule-b-strong` | single 2px ink rule |
-| `.poster-plate` | 1px ink border + paper fill (a bare plate, when a card is too heavy) |
+| `.poster-plate` | 1px hairline + paper fill (a bare plate, when a card is too heavy) |
 
 Structural convention: **1px separates, 2px frames.** Table headers get 2px
 under them; rows get 1px between them; section boundaries get 2px.
@@ -228,9 +257,9 @@ is acceptable — a poster does not need to move to be read.
 | --- | --- |
 | `src/styles/theme.css` | Primitives, semantic tokens for light and dark, radius pinned to zero, type scale, Tailwind `@theme` bridge |
 | `src/styles/index.css` | Surfaces, rules, `.t-*` scale, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-figure`, `.poster-plate` |
-| `src/styles/theme-presets.css` | Preset axis (ground + stamp), font axis, radius axis, density scale, content width |
+| `src/styles/theme-presets.css` | Preset axis (the accent stamp only), font axis, radius axis, density scale, content width |
 | `src/lib/chart-theme.ts` | VChart `poster-light` / `poster-dark` themes |
-| `src/lib/colors.ts` | The single mapping from semantic colour names to swatches |
+| `src/lib/colors.ts` | The single mapping from semantic colour names to swatches, and the neutral return for hashed identity chips |
 | `src/components/ui/*` | Primitives rebuilt to the language |
 
 ### Adding a surface or a rule

@@ -20,23 +20,19 @@ import type { CSSProperties } from 'react'
 
 export type UserAvatarStyle = Pick<CSSProperties, 'backgroundColor' | 'color'>
 
-function hashString(value: string): number {
-  let hash = 0
-  for (let i = 0; i < value.length; i++) {
-    hash = (hash * 31 + value.charCodeAt(i)) >>> 0
-  }
-  return hash
-}
-
+/**
+ * User avatars are an ink plate with a paper initial — the same plate in the
+ * console header, the profile dropdown and a log row. They used to hash into a
+ * random HSL hue per name, which put a dozen unrelated colours into a single
+ * table and fought the one accent the system allows.
+ *
+ * The tokens are used instead of literals so the plate inverts on ink stock.
+ */
 export function getUserAvatarStyle(name: string): UserAvatarStyle {
-  const hash = hashString(name)
-  const hue = hash % 360
-  const saturation = 54 + (hash % 8)
-  const lightness = 52 + ((hash >> 4) % 8)
-
+  void name
   return {
-    backgroundColor: `hsl(${hue} ${saturation}% ${lightness}%)`,
-    color: 'white',
+    backgroundColor: 'var(--foreground)',
+    color: 'var(--background)',
   }
 }
 

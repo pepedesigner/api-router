@@ -46,7 +46,7 @@ export function Features(_props: FeaturesProps) {
         'Optimized network architecture ensures millisecond response times'
       ),
       span: 'md:col-span-2',
-      icon: <Zap className='text-info size-4' />,
+      icon: <Zap className='text-foreground size-4' />,
       visual: (
         <div className='mt-4 grid grid-cols-3 gap-2'>
           {['OpenAI', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Llama'].map(
@@ -70,7 +70,7 @@ export function Features(_props: FeaturesProps) {
         'Enterprise-grade security with comprehensive permission management'
       ),
       span: 'md:col-span-1',
-      icon: <Shield className='text-success size-4' />,
+      icon: <Shield className='text-foreground size-4' />,
       visual: (
         <div className='mt-4 flex items-center justify-center'>
           <div className='relative'>
@@ -102,7 +102,7 @@ export function Features(_props: FeaturesProps) {
       title: t('Global Coverage'),
       desc: t('Multi-region deployment for stable global access'),
       span: 'md:col-span-1',
-      icon: <Globe className='text-poster-lavender size-4' />,
+      icon: <Globe className='text-foreground size-4' />,
       visual: (
         <div className='mt-4 space-y-2'>
           {[t('Load Balancing'), t('Rate Limiting'), t('Cost Tracking')].map(
@@ -131,7 +131,7 @@ export function Features(_props: FeaturesProps) {
       title: t('Developer Friendly'),
       desc: t('Compatible API routes for common AI application workflows'),
       span: 'md:col-span-2',
-      icon: <Code className='text-warning size-4' />,
+      icon: <Code className='text-foreground size-4' />,
       visual: (
         <div className='mt-4 flex items-center gap-3'>
           <div className='flex gap-1.5'>
@@ -197,7 +197,7 @@ export function Features(_props: FeaturesProps) {
               key={f.id}
               delay={i * 100}
               animation='scale-in'
-              className={`bg-card group p-6 transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--sodium)_22%,var(--paper))] md:p-7 ${f.span}`}
+              className={`bg-card group hover:bg-muted p-6 transition-colors duration-200 md:p-7 ${f.span}`}
             >
               <div className='mb-3 flex items-center gap-3'>
                 <span className='border-border text-muted-foreground flex size-6 items-center justify-center border text-[0.625rem] font-semibold tabular-nums'>

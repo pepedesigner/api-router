@@ -17,81 +17,69 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 
-/* ==========================================================================
- * POSTER PRESETS
- *
- * The preset axis changes exactly two things: the coloured ground stock
- * (`--sodium`) and the ink-stamp accent (`--poster-blue`). Everything else —
- * the paper panels, the ink hairlines, the zero corner radius, the two
- * typefaces — is invariant, because that invariance is what makes the system
- * read as one printed object rather than a pile of themes.
- *
- * Mechanics: `--background` resolves to `var(--sodium)` and the derived
- * tokens in theme.css are all `color-mix(…, var(--sodium) …)`. So redefining
- * the ground here cascades through muted surfaces, table headers, hover tints
- * and the inverted dark ("ink") surface for free.
+/* ── The preset axis ──────────────────────────────────────────────────────
+ * The stock and the type are fixed: paper, ink, hairlines, two faces. A preset
+ * changes exactly one thing — the accent stamp. Everything that used to ride
+ * along with the preset (the page ground, the table tints, the chart series)
+ * belongs to the system or to the data layer, not to taste.
  *
  * Applying:
  *   <body data-theme-preset="rose-garden" data-theme-radius="none" />
+ *
+ * On ink stock the stamp is lifted automatically so it stays legible; that is
+ * why the shared rule sits here instead of being repeated per preset.
  * ========================================================================== */
+[data-theme-preset] {
+  --sodium: var(--preset-accent, #c9168c);
+}
 
-/* ── Rose Garden ───────────────────────────────────────────────────────── */
+.dark [data-theme-preset] {
+  --sodium: color-mix(in srgb, var(--preset-accent, #c9168c) 46%, #ffffff);
+}
+
+/* ── Sodium (the house stamp, also the default in theme.css) ────────────── */
 [data-theme-preset='rose-garden'] {
-  --sodium: #f7c5d0;
-  --poster-blue: #b23a6a;
+  --preset-accent: #b23a6a;
 }
 
-/* ── Anthropic ─────────────────────────────────────────────────────────── */
-/* Keeps its documented intent — a warm cream canvas with a single clay
- * accent — but now expressed in poster terms: cream stock, ink rules, clay
- * stamp. No primary-tinted surfaces; the stock does the colour work. */
+/* ── Clay ──────────────────────────────────────────────────────────────── */
 [data-theme-preset='anthropic'] {
-  --sodium: #faf9f5;
-  --poster-blue: #d97757;
+  --preset-accent: #b04a24;
 }
 
-/* ── Simple Large-font ─────────────────────────────────────────────────── */
-/* Paper stock: maximum contrast, zero chroma, larger type via the density
- * axis below. The default for readers who want the grid and nothing else. */
+/* ── Ink blue ──────────────────────────────────────────────────────────── */
 [data-theme-preset='simple-large'] {
-  --sodium: #f5f5f4;
-  --poster-blue: #2563eb;
+  --preset-accent: #1b5fc4;
 }
 
-/* ── Underground ───────────────────────────────────────────────────────── */
+/* ── Violet ────────────────────────────────────────────────────────────── */
 [data-theme-preset='underground'] {
-  --sodium: #c9d3bf;
-  --poster-blue: #6d4aa8;
+  --preset-accent: #6d4aa8;
 }
 
-/* ── Lake View ─────────────────────────────────────────────────────────── */
+/* ── Teal ──────────────────────────────────────────────────────────────── */
 [data-theme-preset='lake-view'] {
-  --sodium: #bfe6da;
-  --poster-blue: #0e7c6b;
+  --preset-accent: #0e7c6b;
 }
 
-/* ── Sunset Glow ───────────────────────────────────────────────────────── */
+/* ── Burnt orange ──────────────────────────────────────────────────────── */
 [data-theme-preset='sunset-glow'] {
-  --sodium: #ffd2b0;
-  --poster-blue: #c2410c;
+  --preset-accent: #c2410c;
 }
 
-/* ── Forest Whisper ────────────────────────────────────────────────────── */
+/* ── Forest green ──────────────────────────────────────────────────────── */
 [data-theme-preset='forest-whisper'] {
-  --sodium: #cfe3d4;
-  --poster-blue: #1f6b4a;
+  --preset-accent: #1f6b4a;
 }
 
-/* ── Ocean Breeze ──────────────────────────────────────────────────────── */
+/* ── Cobalt ────────────────────────────────────────────────────────────── */
 [data-theme-preset='ocean-breeze'] {
-  --sodium: #c3d9f7;
-  --poster-blue: #1d4ed8;
+  --preset-accent: #1d4ed8;
 }
 
-/* ── Lavender Dream ────────────────────────────────────────────────────── */
+/* ── Deep lavender ─────────────────────────────────────────────────────── */
 [data-theme-preset='lavender-dream'] {
-  --sodium: #dcd0fa;
-  --poster-blue: #6d28d9;
+  --preset-accent: #6d28d9;
 }
 
 /* ── Font axis ────────────────────────────────────────────────────────────

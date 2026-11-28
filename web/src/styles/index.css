@@ -125,8 +125,8 @@ For commercial licensing, please contact support@quantumnous.com
     overflow-wrap: break-word;
   }
 
-  /* Poster focus contract: a hard 3px outline, never a soft ring. It must be
-   * unmistakable against both the sodium ground and the ink ground. */
+  /* Poster focus contract: a hard 3px accent outline, never a soft ring. It
+   * must be unmistakable against paper, the accent plate and the ink ground. */
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 3px;
@@ -792,69 +792,76 @@ For commercial licensing, please contact support@quantumnous.com
 /* --- Surfaces ------------------------------------------------------------
  * A surface is a change of stock. It does not just repaint the background —
  * it remaps the semantic tokens for everything inside it, so a component
- * dropped onto paper, sodium or ink needs no local overrides to stay legible.
- * Nesting is expected: an ink hero inside a sodium page, a paper plate inside
- * the ink hero. */
+ * dropped onto paper, the accent plate or ink needs no local overrides to
+ * stay legible. Nesting is expected: an ink hero inside a paper page, a paper
+ * plate inside the ink hero. */
 [data-surface] {
   background-color: var(--bg);
   color: var(--fg);
 }
 
 [data-surface='sodium'] {
+  /* The accent plate. The only surface that is a colour, and it is small:
+   * a brand block, a callout, a stat. Type on it is paper. */
   --bg: var(--sodium);
-  --fg: var(--ink);
-  --rule-color: var(--ink);
+  --fg: var(--paper-raised);
+  --rule-color: color-mix(in srgb, var(--paper-raised) 55%, var(--sodium));
 
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
+  --foreground: var(--paper-raised);
+  --card: color-mix(in srgb, var(--paper-raised) 12%, var(--sodium));
+  --card-foreground: var(--paper-raised);
+  --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
-  --muted-foreground: color-mix(in srgb, var(--ink) 68%, var(--sodium));
-  --border: var(--ink);
-  --input: var(--ink);
+  --muted: color-mix(in srgb, var(--paper-raised) 18%, var(--sodium));
+  --muted-foreground: color-mix(in srgb, var(--paper-raised) 78%, var(--sodium));
+  --border: color-mix(in srgb, var(--paper-raised) 55%, var(--sodium));
+  --input: color-mix(in srgb, var(--paper-raised) 70%, var(--sodium));
 }
 
 [data-surface='paper'] {
   --bg: var(--paper);
   --fg: var(--ink);
-  --rule-color: var(--ink);
+  --rule-color: var(--rule);
 
   --background: var(--paper);
   --foreground: var(--ink);
-  --card: var(--paper);
+  --card: var(--paper-raised);
   --card-foreground: var(--ink);
-  --popover: var(--paper);
+  --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
-  --muted: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 4%, var(--paper));
   --muted-foreground: color-mix(in srgb, var(--ink) 62%, var(--paper));
-  --border: var(--ink);
-  --input: var(--ink);
+  --accent: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --accent-foreground: var(--ink);
+  --border: #e2ddd4;
+  --input: #cec8bc;
 }
 
 [data-surface='ink'] {
-  --bg: var(--ink);
-  --fg: var(--sodium);
-  --rule-color: var(--sodium);
+  --bg: var(--ink-ground);
+  --fg: #f5f2ec;
+  --rule-color: #6f6a61;
 
-  /* Inverted stock: sodium becomes the "paper" that type and rules are
-   * printed in. */
-  --background: var(--ink);
-  --foreground: var(--sodium);
-  --card: #131313;
-  --card-foreground: var(--sodium);
-  --popover: #171717;
-  --popover-foreground: var(--sodium);
-  --muted: #1e1c1e;
-  --muted-foreground: color-mix(in srgb, var(--sodium) 66%, var(--ink));
-  --accent: color-mix(in srgb, var(--sodium) 16%, var(--ink));
-  --accent-foreground: var(--sodium);
-  --secondary: #1d1d1d;
-  --secondary-foreground: var(--sodium);
-  --primary: var(--sodium);
-  --primary-foreground: var(--ink);
-  --border: color-mix(in srgb, var(--sodium) 42%, var(--ink));
-  --input: color-mix(in srgb, var(--sodium) 42%, var(--ink));
+  /* Inverted stock: paper becomes the type, ink becomes the ground. */
+  --sodium: #ff64b4;
+  --background: var(--ink-ground);
+  --foreground: #f5f2ec;
+  --card: var(--ink-raised);
+  --card-foreground: #f5f2ec;
+  --popover: #211f1c;
+  --popover-foreground: #f5f2ec;
+  --muted: #201e1b;
+  --muted-foreground: #a6a096;
+  --accent: #272420;
+  --accent-foreground: #f5f2ec;
+  --secondary: #232120;
+  --secondary-foreground: #f5f2ec;
+  --primary: #f5f2ec;
+  --primary-foreground: var(--ink-ground);
+  --border: #2f2b26;
+  --rule: #6f6a61;
+  --input: #443e36;
+  --ring: var(--sodium);
 }
 
 /* --- Rules ---------------------------------------------------------------
@@ -876,18 +883,18 @@ For commercial licensing, please contact support@quantumnous.com
   border: 1px solid var(--border);
 }
 .rule-t-strong {
-  border-top: 2px solid var(--border);
+  border-top: 2px solid var(--rule);
 }
 .rule-b-strong {
-  border-bottom: 2px solid var(--border);
+  border-bottom: 2px solid var(--rule);
 }
 .rule-strong {
-  border: 2px solid var(--border);
+  border: 2px solid var(--rule);
 }
 
 /* Optional soft divider for dense interiors where full ink would shout. */
 .rule-soft {
-  border-color: color-mix(in srgb, var(--border) 18%, transparent);
+  border-color: color-mix(in srgb, var(--border) 55%, transparent);
 }
 
 /* --- Type scale ----------------------------------------------------------
@@ -1006,7 +1013,7 @@ For commercial licensing, please contact support@quantumnous.com
   background-color: var(--poster-mint);
 }
 .status-square[data-status='warn'] {
-  background-color: var(--sodium);
+  background-color: var(--warning);
 }
 .status-square[data-status='err'] {
   background-color: var(--poster-coral);
@@ -1029,7 +1036,7 @@ For commercial licensing, please contact support@quantumnous.com
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--poster-blue);
+  background-color: var(--sodium);
   transform: scaleX(0);
   transform-origin: left center;
 }

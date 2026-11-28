@@ -44,27 +44,28 @@ const ACCENT_CLASSES: Record<
     badge: string
   }
 > = {
-  // Protocol accents stay inside the poster swatch set: mint, amber, blue and
-  // lavender. No Tailwind palette colours leak in.
+  // One accent, whatever protocol is selected. Four hues used to mark the four
+  // tabs, which made the first screen of the product a colour chart; the tab
+  // label already says which protocol it is, so the accent only marks "active".
   emerald: {
-    activeText: 'text-[var(--poster-green)]',
-    activeBorder: 'border-[var(--poster-green)]',
-    badge: 'bg-[var(--poster-mint)]/20 text-[var(--poster-green)]',
+    activeText: 'text-[var(--sodium)]',
+    activeBorder: 'border-[var(--sodium)]',
+    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
   },
   amber: {
-    activeText: 'text-warning',
-    activeBorder: 'border-warning',
-    badge: 'bg-warning/10 text-warning',
+    activeText: 'text-[var(--sodium)]',
+    activeBorder: 'border-[var(--sodium)]',
+    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
   },
   blue: {
-    activeText: 'text-info',
-    activeBorder: 'border-info',
-    badge: 'bg-info/10 text-info',
+    activeText: 'text-[var(--sodium)]',
+    activeBorder: 'border-[var(--sodium)]',
+    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
   },
   violet: {
-    activeText: 'text-[var(--poster-lavender)]',
-    activeBorder: 'border-[var(--poster-lavender)]',
-    badge: 'bg-[var(--poster-lavender)]/15 text-[var(--poster-lavender)]',
+    activeText: 'text-[var(--sodium)]',
+    activeBorder: 'border-[var(--sodium)]',
+    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
   },
 }
 
@@ -241,7 +242,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
           <div className='ml-auto flex items-center gap-2 pr-2 sm:pr-3'>
             <span
               aria-hidden
-              className='ring-border inline-block size-2 bg-[var(--poster-mint)] ring-1'
+              className='ring-border inline-block size-2 bg-[var(--sodium)] ring-1'
             />
             <span className='text-foreground/40 font-mono text-[10px] tracking-wider uppercase'>
               200 ok
@@ -503,33 +504,29 @@ function CodeLine(props: { children: ReactNode; indent?: number }) {
   )
 }
 
+/* Syntax highlighting with one highlight colour. The block used to print in
+ * four hues (green command, blue flags, amber strings, lavender numbers), which
+ * turned the hero into a colour chart; ink + muted + one accent is enough to
+ * read a request. */
 function Command(props: { children: ReactNode }) {
-  return (
-    <span className='font-medium text-[var(--poster-green)]'>
-      {props.children}
-    </span>
-  )
+  return <span className='text-foreground font-medium'>{props.children}</span>
 }
 
 function Flag(props: { children: ReactNode }) {
-  return <span className='text-info dark:text-info'>{props.children}</span>
+  return <span className='text-muted-foreground'>{props.children}</span>
 }
 
 function Key(props: { children: ReactNode }) {
-  return <span className='text-info dark:text-info'>{props.children}</span>
+  return <span className='text-muted-foreground'>{props.children}</span>
 }
 
 function StringText(props: { children: ReactNode }) {
-  return (
-    <span className='text-warning dark:text-warning'>{props.children}</span>
-  )
+  return <span className='text-foreground'>{props.children}</span>
 }
 
 function NumberText(props: { children: ReactNode }) {
   return (
-    <span className='text-poster-lavender dark:text-poster-lavender font-medium'>
-      {props.children}
-    </span>
+    <span className='font-medium text-[var(--sodium)]'>{props.children}</span>
   )
 }
 

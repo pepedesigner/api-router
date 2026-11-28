@@ -26,8 +26,8 @@ import { cn } from '@/lib/utils'
  * Print table.
  *
  * The reference data surface for the whole product: a 2px rule under the
- * header, 1px hairlines between rows, tabular numerals, and a flat sodium tint
- * on hover. No zebra striping, no borders around the table itself — the sheet
+ * header, 1px hairlines between rows, tabular numerals, and a flat neutral
+ * tint on hover. No zebra striping, no borders around the table itself — the sheet
  * it sits on supplies the frame.
  */
 function Table({
@@ -63,7 +63,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<'thead'>) {
   return (
     <thead
       data-slot='table-header'
-      className={cn('[&_tr]:border-b-2 [&_tr]:border-border', className)}
+      className={cn('[&_tr]:border-b-2 [&_tr]:border-rule', className)}
       {...props}
     />
   )
@@ -84,7 +84,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<'tfoot'>) {
     <tfoot
       data-slot='table-footer'
       className={cn(
-        'bg-muted border-t-2 border-border font-medium [&>tr]:last:border-b-0',
+        'bg-muted border-t-2 border-rule font-medium [&>tr]:last:border-b-0',
         className
       )}
       {...props}
@@ -97,7 +97,7 @@ function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
     <tr
       data-slot='table-row'
       className={cn(
-        'group border-b border-border transition-colors hover:[background-color:color-mix(in_srgb,var(--sodium)_25%,transparent)] data-[state=selected]:bg-muted has-aria-expanded:[background-color:color-mix(in_srgb,var(--sodium)_25%,transparent)]',
+        'group border-b border-border transition-colors hover:[background-color:var(--row-hover)] data-[state=selected]:bg-muted has-aria-expanded:[background-color:var(--row-hover)]',
         className
       )}
       {...props}

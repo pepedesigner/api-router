@@ -144,44 +144,16 @@ export function getAnnouncementColorClass(type?: string): string {
 }
 
 /**
- * Semantic colors for tags and badges
- */
-const TAG_COLORS = [
-  'amber',
-  'blue',
-  'cyan',
-  'green',
-  'grey',
-  'indigo',
-  'light-blue',
-  'lime',
-  'orange',
-  'pink',
-  'purple',
-  'red',
-  'teal',
-  'violet',
-  'yellow',
-] as const
-
-/**
- * Convert string to a stable semantic color
- * Used for model tags, group badges, user avatars, etc.
- * Same string always returns the same color
+ * Identity chips — a channel id, a model tag, a group, a vendor, a token name —
+ * are labels, not data. They used to hash into fifteen hues, which put four or
+ * five unrelated colours into a single table row and competed with the one
+ * accent the system allows. They are neutral now: a hairline chip with ink
+ * text. Colour in this product means state (success / warning / danger) or
+ * data (chart series), never "which string is this".
  *
- * @param str - Input string (model name, group name, username, etc.)
- * @returns Semantic color name from TAG_COLORS
- *
- * @example
- * stringToColor('gpt-4') // 'blue'
- * stringToColor('claude-3') // 'purple'
- * stringToColor('default') // 'green'
+ * The function is kept as the single funnel for those call sites, so a future
+ * system can reintroduce a hashed tint deliberately rather than by accident.
  */
-export function stringToColor(str: string): SemanticColor {
-  let sum = 0
-  for (let i = 0; i < str.length; i++) {
-    sum += str.charCodeAt(i)
-  }
-  const index = sum % TAG_COLORS.length
-  return TAG_COLORS[index]
+export function stringToColor(_str: string): SemanticColor {
+  return 'grey'
 }

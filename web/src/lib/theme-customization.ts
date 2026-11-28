@@ -23,58 +23,65 @@ For commercial licensing, please contact support@quantumnous.com
  * provider without breaking React Fast Refresh boundaries.
  */
 
+/**
+ * Presets only change the accent stamp. The stock (paper), the ink, the
+ * hairlines and the two typefaces are the system, so every preset is described
+ * by the same paper swatch plus its own accent — which is also exactly what
+ * the config drawer previews.
+ */
+const PRESET_PAPER = '#FBFAF8'
+
 export const THEME_PRESETS = [
   {
     value: 'default',
     name: 'Sodium',
-    // The house stock: pink ground, ink stamp.
-    swatches: ['#F3ACF0', '#0A0A0A'],
-  },
-  {
-    value: 'anthropic',
-    name: 'Cream',
-    // Warm cream stock with a single clay stamp.
-    swatches: ['#FAF9F5', '#D97757'],
-  },
-  {
-    value: 'simple-large',
-    name: 'Paper Large-font',
-    swatches: ['#F5F5F4', '#2563EB'],
-  },
-  {
-    value: 'underground',
-    name: 'Sage',
-    swatches: ['#C9D3BF', '#6D4AA8'],
+    // The house stamp: a deep magenta on paper.
+    swatches: [PRESET_PAPER, '#C9168C'],
   },
   {
     value: 'rose-garden',
     name: 'Rose',
-    swatches: ['#F7C5D0', '#B23A6A'],
+    swatches: [PRESET_PAPER, '#B23A6A'],
+  },
+  {
+    value: 'anthropic',
+    name: 'Clay',
+    swatches: [PRESET_PAPER, '#B04A24'],
+  },
+  {
+    value: 'simple-large',
+    name: 'Ink blue',
+    swatches: [PRESET_PAPER, '#1B5FC4'],
+  },
+  {
+    value: 'underground',
+    name: 'Violet',
+    swatches: [PRESET_PAPER, '#6D4AA8'],
   },
   {
     value: 'lake-view',
-    name: 'Mint',
-    swatches: ['#BFE6DA', '#0E7C6B'],
+    name: 'Teal',
+    swatches: [PRESET_PAPER, '#0E7C6B'],
   },
   {
     value: 'sunset-glow',
-    name: 'Apricot',
-    swatches: ['#FFD2B0', '#C2410C'],
+    name: 'Burnt orange',
+    swatches: [PRESET_PAPER, '#C2410C'],
   },
   {
     value: 'forest-whisper',
     name: 'Forest',
-    swatches: ['#CFE3D4', '#1F6B4A'],
+    swatches: [PRESET_PAPER, '#1F6B4A'],
   },
   {
     value: 'ocean-breeze',
-    name: 'Ocean',
-    swatches: ['#C3D9F7', '#1D4ED8'],
+    name: 'Cobalt',
+    swatches: [PRESET_PAPER, '#1D4ED8'],
   },
   {
     value: 'lavender-dream',
     name: 'Lavender',
-    swatches: ['#DCD0FA', '#6D28D9'],
+    swatches: [PRESET_PAPER, '#6D28D9'],
   },
 ] as const
 
