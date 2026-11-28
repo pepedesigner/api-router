@@ -86,8 +86,12 @@ export function DataTableMobileFilterPanel(
           aria-label={t('Actions')}
           className={cn(
             'flex items-center justify-end gap-1.5',
+            /* Compact: three equal columns instead of a wrapping flex row.
+             * A wrapping row of five controls on a 390px screen produced a
+             * ragged 3 + 1 layout that overflowed the panel edge; a grid can
+             * never overflow because every cell is bounded. */
             props.compact &&
-              'min-w-0 flex-wrap [&>button]:h-auto [&>button]:min-h-9 [&>button]:max-w-full [&>button]:[overflow-wrap:anywhere] [&>button]:whitespace-normal'
+              'grid min-w-0 flex-1 grid-cols-3 items-stretch gap-1.5 [&>*]:min-w-0 [&>*]:w-full [&_button]:w-full [&_button]:min-h-10 [&_button]:whitespace-nowrap'
           )}
         >
           {props.actions}

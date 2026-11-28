@@ -110,7 +110,10 @@ function TableHead({ className, ...props }: React.ComponentProps<'th'>) {
     <th
       data-slot='table-head'
       className={cn(
-        'text-foreground h-9 px-2 text-left align-bottom text-[0.6875rem] font-semibold tracking-[0.07em] uppercase whitespace-nowrap [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:tracking-normal',
+        // A head wraps rather than clips: "IP Restriction" cut to "IP RESTR"
+        // is worse than two lines, and a wrapped head still aligns to the
+        // first row's baseline.
+        'text-foreground h-9 px-2 text-left align-bottom text-[0.6875rem] leading-tight font-semibold tracking-[0.07em] uppercase whitespace-normal [&:has([role=checkbox])]:pr-0 [&:has([role=checkbox])]:tracking-normal',
         className
       )}
       {...props}

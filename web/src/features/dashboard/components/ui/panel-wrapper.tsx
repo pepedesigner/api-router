@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Skeleton } from '@/components/ui/skeleton'
@@ -67,8 +67,10 @@ export function PanelWrapper(props: PanelWrapperProps) {
   const { t } = useTranslation()
   const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
   const height = props.height ?? 'h-64'
+  // A plate on paper: hairline frame, no elevation, right angles. This panel
+  // used to carry `rounded-2xl shadow-xs`, the last shadow in the product.
   const frameClassName = cn(
-    'overflow-hidden rounded-2xl border bg-card shadow-xs',
+    'overflow-hidden rounded-none border bg-card',
     props.className
   )
 
@@ -87,10 +89,11 @@ export function PanelWrapper(props: PanelWrapperProps) {
     return (
       <div className={frameClassName}>
         <PanelHeader title={props.title} description={props.description} />
+        {/* An empty panel is one quiet line, not a 320px void. The loaded list
+         *  keeps its height so the grid does not jump when data arrives. */}
         <div
           className={cn(
-            'text-muted-foreground flex items-center justify-center px-4 text-sm',
-            height,
+            'text-muted-foreground flex min-h-28 items-center justify-center px-4 py-8 text-center text-sm',
             props.contentClassName
           )}
         >

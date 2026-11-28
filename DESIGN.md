@@ -203,9 +203,15 @@ never communicated by colour alone — pair a swatch with a label.
 
 One implementation only: the `Table` primitive in `components/ui/table.tsx`, which
 every list page composes. 2px rule under the header, 1px hairlines between rows,
-uppercase 11px header labels, right-aligned tabular numerals, a flat sodium wash
+uppercase 11px header labels, right-aligned tabular numerals, a flat neutral wash
 on row hover, and a paper container. No zebra striping, no outer frame — the sheet
 supplies it. Pinned columns are paper with a 1px inner rule, never a shadow.
+
+**A header label wraps; it never clips.** "IP Restriction" truncated to
+"IP RESTR" is a bug, not a density win — the same rule as the mobile figures in
+§6. Column `size` hints are budgeted so a 1600px viewport fits the whole row,
+including a pinned actions column: if the sum of sizes exceeds the content
+width, the row scrolls sideways and the last column looks broken.
 
 ### Inputs
 
@@ -218,6 +224,13 @@ product — the same treatment, everywhere, unmistakable on both stocks.
 A segmented strip inside a hairline frame; the active segment is a solid ink
 block. The `line` variant drops the frame and marks the active segment with a 2px
 underline instead, for tabs sitting directly on a section header.
+
+### Empty states
+
+An empty panel is one quiet line in a plate that is sized like its siblings —
+never a 300px void with one sentence in the middle of it. The loaded list keeps
+its height so the grid does not jump when data arrives, but the empty branch
+drops it.
 
 ### Charts
 
