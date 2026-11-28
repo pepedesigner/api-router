@@ -46,9 +46,10 @@ const STATUS_VARIANT: Record<SystemTaskStatus, 'secondary' | 'destructive'> = {
 }
 
 const STATUS_CLASS_NAME: Record<SystemTaskStatus, string> = {
-  pending: 'bg-warning text-warning dark:bg-warning/15 dark:text-warning',
-  running: 'bg-info text-info dark:bg-info/15 dark:text-info [&_span]:bg-info',
-  succeeded: 'bg-success text-success dark:bg-success/15 dark:text-success',
+  pending: 'bg-warning/10 text-warning dark:bg-warning/15 dark:text-warning',
+  running:
+    'bg-info/10 text-info dark:bg-info/15 dark:text-info [&_span]:bg-info',
+  succeeded: 'bg-success/10 text-success dark:bg-success/15 dark:text-success',
   failed: '',
 }
 

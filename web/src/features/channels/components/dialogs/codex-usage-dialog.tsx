@@ -1103,7 +1103,7 @@ export function CodexUsageDialog({
     >
       <div className='flex flex-col gap-4'>
         {errorMessage && (
-          <div className='border-destructive bg-destructive text-destructive dark:border-destructive dark:bg-destructive/30 dark:text-destructive rounded-none border px-4 py-3 text-sm'>
+          <div className='border-destructive bg-destructive/10 text-destructive dark:border-destructive dark:bg-destructive/30 dark:text-destructive rounded-none border px-4 py-3 text-sm'>
             {errorMessage}
           </div>
         )}

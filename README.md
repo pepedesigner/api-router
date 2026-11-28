@@ -34,6 +34,11 @@ ground, paper plates, ink hairlines, and two typefaces.
 | ![Landing page](./docs/images/landing.png) | ![API keys](./docs/images/console-keys.png) |
 | **Landing** — the ground is a colour, the rules carry the structure | **API keys** — a print table: 2px header rule, hairline rows, tabular numerals |
 
+| |
+| --- |
+| ![Console dashboard](./docs/images/console-dashboard.png) |
+| **Dashboard** — quota, spend and request volume as flat swatches; the charts use the same six-colour stamp as the rest of the product |
+
 Dark mode is not a tinted grey — it is the inverted stock, where sodium becomes
 the "paper" that type and rules are printed in.
 
@@ -41,6 +46,11 @@ the "paper" that type and rules are printed in.
 | --- | --- |
 | ![Landing, dark](./docs/images/landing-dark.png) | ![API keys, dark](./docs/images/console-keys-dark.png) |
 | **Landing, ink stock** | **Console, ink stock** |
+
+| |
+| --- |
+| ![Console dashboard, ink stock](./docs/images/console-dashboard-dark.png) |
+| **Dashboard, ink stock** — the same grid, printed in reverse |
 
 <table>
 <tr><td width="50%">

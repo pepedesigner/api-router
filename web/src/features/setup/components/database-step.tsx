@@ -107,7 +107,7 @@ export function DatabaseStep({ status }: DatabaseStepProps) {
       </div>
 
       {status?.database_type === 'sqlite' && (
-        <Alert className='border-warning bg-warning dark:border-warning/60 dark:bg-warning/40'>
+        <Alert className='border-warning/45 bg-warning/10 text-warning dark:border-warning/40 dark:bg-warning/15'>
           <AlertTitle className='flex items-center gap-2'>
             <HardDrive className='text-warning size-4' />
             {t('Persist your data file')}
@@ -119,7 +119,7 @@ export function DatabaseStep({ status }: DatabaseStepProps) {
               )}
             </p>
             {isElectron && electronDataDir && (
-              <p className='bg-warning/70 text-warning dark:bg-warning/30 dark:text-warning mt-3 rounded-none px-3 py-2 font-mono text-xs'>
+              <p className='border-warning/30 mt-3 rounded-none border px-3 py-2 font-mono text-xs'>
                 {t('Data directory:')} {electronDataDir}
               </p>
             )}

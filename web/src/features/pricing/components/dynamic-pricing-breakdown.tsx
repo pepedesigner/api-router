@@ -352,7 +352,7 @@ export function DynamicPricingBreakdown({
       <section className={cn('min-w-0', !compact && 'py-4')}>
         {!compact && (
           <div className='mb-3 flex items-center gap-2'>
-            <span className='bg-warning text-warning dark:bg-warning/20 dark:text-warning inline-flex size-6 items-center justify-center rounded-none'>
+            <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning inline-flex size-6 items-center justify-center rounded-none'>
               <TagIcon className='size-3.5' />
             </span>
             <div>
@@ -471,7 +471,7 @@ export function DynamicPricingBreakdown({
     <section className={cn('min-w-0', !compact && 'py-3 sm:py-4')}>
       {!compact && !usageSchema && (
         <div className='mb-3 flex items-start gap-2 sm:mb-4'>
-          <span className='bg-warning text-warning dark:bg-warning/20 dark:text-warning mt-0.5 inline-flex size-6 items-center justify-center rounded-none'>
+          <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning mt-0.5 inline-flex size-6 items-center justify-center rounded-none'>
             <TagIcon className='size-3.5' />
           </span>
           <div>
@@ -531,7 +531,7 @@ export function DynamicPricingBreakdown({
                     {!usageSchema && (
                       <Badge
                         variant='secondary'
-                        className='bg-info text-info dark:bg-info/20 dark:text-info'
+                        className='bg-info/10 text-info dark:bg-info/20 dark:text-info'
                       >
                         {tier.label || t('Default')}
                       </Badge>
@@ -539,7 +539,7 @@ export function DynamicPricingBreakdown({
                     {isMatched && (
                       <Badge
                         variant='secondary'
-                        className='bg-success text-success dark:bg-success/20 dark:text-success'
+                        className='bg-success/10 text-success dark:bg-success/20 dark:text-success'
                       >
                         {t('Matched')}
                       </Badge>
@@ -651,7 +651,7 @@ export function DynamicPricingBreakdown({
                         {!usageSchema && (
                           <Badge
                             variant='secondary'
-                            className='bg-info text-info dark:bg-info/20 dark:text-info'
+                            className='bg-info/10 text-info dark:bg-info/20 dark:text-info'
                           >
                             {tier.label || t('Default')}
                           </Badge>
@@ -659,7 +659,7 @@ export function DynamicPricingBreakdown({
                         {isMatched && (
                           <Badge
                             variant='secondary'
-                            className='bg-success text-success dark:bg-success/20 dark:text-success'
+                            className='bg-success/10 text-success dark:bg-success/20 dark:text-success'
                           >
                             {t('Matched')}
                           </Badge>
@@ -750,9 +750,9 @@ export function DynamicPricingBreakdown({
                   <Badge
                     variant='secondary'
                     className={cn(
-                      'shrink-0 bg-warning text-warning dark:bg-warning/20 dark:text-warning',
+                      'shrink-0 bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning',
                       isMatched &&
-                        'bg-success text-success dark:bg-success/20 dark:text-success'
+                        'bg-success/10 text-success dark:bg-success/20 dark:text-success'
                     )}
                   >
                     {group.multiplier}x{isMatched && ` · ${t('Matched')}`}

@@ -84,8 +84,8 @@ const INSTANCE_SKELETON_KEYS = [
 ]
 
 const STATUS_CLASS_NAME: Record<SystemInstanceStatus, string> = {
-  online: 'bg-success text-success dark:bg-success/15 dark:text-success',
-  stale: 'bg-warning text-warning dark:bg-warning/15 dark:text-warning',
+  online: 'bg-success/10 text-success dark:bg-success/15 dark:text-success',
+  stale: 'bg-warning/10 text-warning dark:bg-warning/15 dark:text-warning',
 }
 
 const STATUS_DOT_CLASS_NAME: Record<SystemInstanceStatus, string> = {
@@ -404,7 +404,7 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                             >
                               <Badge
                                 variant='outline'
-                                className='border-warning bg-warning text-warning dark:border-warning/30 dark:bg-warning/15 dark:text-warning'
+                                className='border-warning bg-warning/10 text-warning dark:border-warning/30 dark:bg-warning/15 dark:text-warning'
                               >
                                 <AlertTriangle
                                   className='size-3'

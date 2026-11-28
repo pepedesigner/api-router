@@ -146,6 +146,11 @@ The section pattern is fixed: overline in columns 1–3, heading in columns 5–
 Left edges must align across a page — nothing is centred except a single-line
 statement, and even then only on the ink plate.
 
+Below 640px a set of equal-weight figures collapses to one column instead of
+three: a three-up row on a 390px screen truncates every label, and a truncated
+label is worse than a taller column. Same rule for the metric strips inside a
+panel.
+
 ## 7. Components
 
 ### Buttons

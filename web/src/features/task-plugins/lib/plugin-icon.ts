@@ -85,17 +85,17 @@ function deriveTextLabel(input: PluginIconInput): string {
 
 /**
  * Deterministic palette pick: the same plugin key always renders the same
- * color, and every pair meets WCAG AA contrast in both themes.
+ * color, and every pair meets WCAG AA contrast in both themes. The plate is a
+ * tint of one of the six poster swatches; the label stays ink on paper stock
+ * (paper on ink stock), so contrast never depends on the swatch.
  */
 export const TEXT_AVATAR_PALETTE = [
-  'bg-info text-info dark:bg-info dark:text-info',
-  'bg-success text-success dark:bg-success dark:text-success',
-  'bg-warning text-warning dark:bg-warning dark:text-warning',
-  'bg-poster-lavender text-poster-lavender dark:bg-poster-lavender dark:text-poster-lavender',
-  'bg-destructive text-destructive dark:bg-destructive dark:text-destructive',
-  'bg-info text-info dark:bg-info dark:text-info',
-  'bg-warning text-warning dark:bg-warning dark:text-warning',
-  'bg-info text-info dark:bg-info dark:text-info',
+  'bg-poster-blue/15 text-ink dark:bg-poster-blue/35 dark:text-paper',
+  'bg-poster-pink/15 text-ink dark:bg-poster-pink/35 dark:text-paper',
+  'bg-poster-green/15 text-ink dark:bg-poster-green/35 dark:text-paper',
+  'bg-poster-lavender/15 text-ink dark:bg-poster-lavender/35 dark:text-paper',
+  'bg-poster-coral/15 text-ink dark:bg-poster-coral/35 dark:text-paper',
+  'bg-poster-mint/15 text-ink dark:bg-poster-mint/35 dark:text-paper',
 ] as const
 
 export function textAvatarClass(colorSeed: string): string {

@@ -1397,7 +1397,7 @@ export function PaymentSettingsSection({
                   </p>
                 </div>
 
-                <div className='bg-info text-info dark:bg-info dark:text-info rounded-none p-4 text-sm'>
+                <div className='bg-info/10 text-info rounded-none p-4 text-sm'>
                   <p className='mb-2 font-medium'>
                     {t('Webhook Configuration:')}
                   </p>
@@ -1589,7 +1589,7 @@ export function PaymentSettingsSection({
                   </p>
                 </div>
 
-                <div className='bg-info text-info dark:bg-info dark:text-info rounded-none p-4 text-sm'>
+                <div className='bg-info/10 text-info dark:bg-info/10 dark:text-info rounded-none p-4 text-sm'>
                   <p className='mb-2 font-medium'>
                     {t('Webhook Configuration:')}
                   </p>
