@@ -198,7 +198,12 @@ function SidebarMenuCollapsible({
                 }
               >
                 {subItem.icon && <subItem.icon className='shrink-0' />}
-                <span className='min-w-0 flex-1 truncate'>{subItem.title}</span>
+                {/* A nav label wraps to a second line rather than losing its
+                 * tail: "System Informat…" and "System mainten…" started with
+                 * the same six words and could not be told apart. */}
+                <span className='min-w-0 flex-1 leading-snug text-pretty'>
+                  {subItem.title}
+                </span>
                 {subItem.badge && <NavBadge>{subItem.badge}</NavBadge>}
               </SidebarMenuSubButton>
             </SidebarMenuSubItem>

@@ -128,7 +128,7 @@ describe('API key group combobox Auto effect', () => {
       'overflow-visible',
       'rounded-none',
       'h-5',
-      'min-w-12'
+      'min-w-9'
     )
     expect(
       triggerRatio?.querySelector('[data-auto-group-flow-border]')
@@ -164,7 +164,7 @@ describe('API key group combobox Auto effect', () => {
       .closest('[data-slot="badge"]')
     expect(defaultRatio).toHaveClass(
       'h-5',
-      'min-w-12',
+      'min-w-9',
       'rounded-none',
       'tabular-nums',
       'border-muted-foreground/30'

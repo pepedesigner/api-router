@@ -658,6 +658,9 @@ export function FlowCharts(props: FlowChartsProps) {
         <div className='flex min-w-0 items-center gap-2 xl:justify-end'>
           {isAdmin && (
             <div className='flex min-w-0 flex-col gap-2 sm:flex-row xl:w-[min(24rem,34vw)]'>
+              {/* The compact chip summarises a selection. With nothing
+               * selected it printed a lone "*" in a 360px empty field; leave
+               * the summary off and the placeholder says "All users". */}
               <MultiSelect
                 options={userFilterOptions}
                 selected={selectedUsers}
@@ -665,8 +668,11 @@ export function FlowCharts(props: FlowChartsProps) {
                 placeholder={t('All users')}
                 emptyText={t('No users')}
                 maxVisibleChips={2}
-                renderSelectedSummary={(values) =>
-                  compactFlowSelectionLabel(values.length)
+                renderSelectedSummary={
+                  selectedUsers.length > 0
+                    ? (values: string[]) =>
+                        compactFlowSelectionLabel(values.length)
+                    : undefined
                 }
               />
             </div>

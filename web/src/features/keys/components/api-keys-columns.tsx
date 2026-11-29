@@ -107,7 +107,12 @@ export function useApiKeysColumns(now: number): ColumnDef<ApiKey>[] {
         accessorKey: 'name',
         header: t('Name'),
         cell: ({ row }) => (
-          <span className='font-medium'>{row.getValue('name')}</span>
+          <span
+            className='block max-w-32 truncate font-medium'
+            title={String(row.getValue('name') ?? '')}
+          >
+            {row.getValue('name')}
+          </span>
         ),
         size: 112,
         meta: { mobileTitle: true },

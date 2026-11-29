@@ -150,54 +150,26 @@ function ringColorClass(percent: number | null) {
   return 'text-success'
 }
 
-type RingProgressProps = {
-  percent: number | null
-  size?: number
-}
-
-function RingProgress(props: RingProgressProps) {
-  const size = props.size ?? 22
-  const stroke = 2.5
-  const radius = (size - stroke) / 2
-  const circumference = 2 * Math.PI * radius
-  const offset =
-    props.percent === null
-      ? circumference
-      : circumference - (props.percent / 100) * circumference
+/* A 3px bar, not a donut: a ring is a circle in a sheet of rectangles, and a
+ * numeral is never given its own frame. The bar encodes the same threshold as
+ * the colour, and the figure beside it prints exact. */
+function MeterBar(props: { percent: number | null }) {
+  const width =
+    props.percent === null ? 0 : Math.max(2, Math.min(100, props.percent))
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className='shrink-0 -rotate-90'
+    <span
+      className='bg-muted relative block h-[3px] w-10 overflow-hidden'
       aria-hidden='true'
     >
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill='none'
-        strokeWidth={stroke}
-        stroke='currentColor'
-        className='text-muted'
-      />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill='none'
-        strokeWidth={stroke}
-        strokeLinecap='round'
-        stroke='currentColor'
-        strokeDasharray={circumference}
-        strokeDashoffset={offset}
+      <span
         className={cn(
-          'transition-[stroke-dashoffset] duration-500',
-          ringColorClass(props.percent)
+          'absolute inset-y-0 left-0 transition-[width] duration-300',
+          ringColorClass(props.percent).replace('text-', 'bg-')
         )}
+        style={{ width: `${width}%` }}
       />
-    </svg>
+    </span>
   )
 }
 
@@ -213,7 +185,7 @@ function ResourceCell(props: ResourceCellProps) {
       : null
   const content = (
     <div className='flex items-center gap-2'>
-      <RingProgress percent={percent} />
+      <MeterBar percent={percent} />
       <span className='font-mono text-[11px] tabular-nums'>
         {formatPercent(props.value)}
       </span>
@@ -442,9 +414,14 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                           </Popover>
                         )}
                       </div>
-                      <div className='text-muted-foreground truncate font-mono text-[11px]'>
-                        {instance.info?.host?.hostname || '-'}
-                      </div>
+                      {/* With an automatic hostname the node name *is* the
+                       * hostname; printing it twice in one cell is noise. */}
+                      {instance.info?.host?.hostname &&
+                      instance.info.host.hostname !== getNodeName(instance) ? (
+                        <div className='text-muted-foreground truncate font-mono text-[11px]'>
+                          {instance.info.host.hostname}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
                 </TableCell>
@@ -531,8 +508,13 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                     {runtimeLabel(instance)}
                   </div>
                 </TableCell>
-                <TableCell className='text-muted-foreground py-2.5 align-middle text-xs whitespace-nowrap'>
-                  {formatTimestampToDate(instance.started_at)}
+                <TableCell
+                  className='text-muted-foreground py-2.5 align-middle text-xs whitespace-nowrap'
+                  title={formatTimestampToDate(instance.started_at)}
+                >
+                  {/* Relative, with the exact stamp in the title: a full
+                   * timestamp here was clipped by the panel's right edge. */}
+                  {formatTimestampRelative(instance.started_at, 'seconds')}
                 </TableCell>
                 <TableCell
                   className='text-muted-foreground py-2.5 align-middle text-xs whitespace-nowrap'

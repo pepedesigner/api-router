@@ -68,7 +68,7 @@ export function ProfileSettingsCard({
       title={t('Settings')}
       description={t('Settings & Preferences')}
       icon={<Settings className='h-4 w-4' />}
-      iconTone='info'
+      iconTone='neutral'
       disableHoverEffect
     >
       <NotificationTab

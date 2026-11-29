@@ -180,8 +180,11 @@ export function SystemTaskHistory(props: { activeRefreshAt: number }) {
           </>
         }
         preActions={
+          /* Outline with a destructive label: a solid red plate is outside the
+           * two-button vocabulary and was the loudest object on the page for a
+           * confirmation-gated action. */
           <Button
-            variant='destructive'
+            variant='outline'
             size='sm'
             disabled={
               historyQuery.isFetching ||
@@ -191,7 +194,7 @@ export function SystemTaskHistory(props: { activeRefreshAt: number }) {
             }
             onClick={() => setCleanupOpen(true)}
           >
-            {t('Clean task history')}
+            <span className='text-destructive'>{t('Clean task history')}</span>
           </Button>
         }
       />

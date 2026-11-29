@@ -83,9 +83,11 @@ export function useUsersColumns(): ColumnDef<User>[] {
         header: t('ID'),
         cell: ({ row }) => {
           return (
+            /* Every other figure in the console is JetBrains Mono tabular;
+             * the ID column was the one place that reset the face. */
             <TableId
               value={row.getValue('id') as number}
-              className='w-[60px] [font-family:inherit] text-sm'
+              className='w-[60px] text-xs tabular-nums'
             />
           )
         },

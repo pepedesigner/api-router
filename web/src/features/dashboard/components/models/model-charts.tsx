@@ -163,22 +163,30 @@ export function ModelCharts(props: ModelChartsProps) {
         </div>
       </div>
 
-      <div className='h-[300px] p-1.5 sm:h-96 sm:p-2'>
-        {themeReady && spec && (
-          <VChart
-            key={chartKey}
-            spec={{
-              ...spec,
-              ...posterChartSpecOverrides(
-                resolvedTheme === 'dark' ? 'dark' : 'light'
-              ),
-              theme: chartTheme,
-              background: 'transparent',
-            }}
-            option={VCHART_OPTION}
-          />
-        )}
-      </div>
+      {!props.loading && props.data.length === 0 ? (
+        /* No series, no scaffold: an empty chart printed the full gridline and
+         * axis furniture around a "No data available" caption. */
+        <div className='text-muted-foreground border-t px-3 py-6 text-center text-xs'>
+          {t('No data available')}
+        </div>
+      ) : (
+        <div className='h-[300px] p-1.5 sm:h-96 sm:p-2'>
+          {themeReady && spec && (
+            <VChart
+              key={chartKey}
+              spec={{
+                ...spec,
+                ...posterChartSpecOverrides(
+                  resolvedTheme === 'dark' ? 'dark' : 'light'
+                ),
+                theme: chartTheme,
+                background: 'transparent',
+              }}
+              option={VCHART_OPTION}
+            />
+          )}
+        </div>
+      )}
     </div>
   )
 }

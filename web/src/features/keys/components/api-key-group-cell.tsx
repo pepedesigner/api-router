@@ -59,7 +59,7 @@ export function ApiKeyGroupCell(props: ApiKeyGroupCellProps) {
           ratioLabel={group ? undefined : t('Inherited')}
           type='text'
           className='px-0'
-          containerClassName={cn('gap-3', isMobile && 'w-full justify-between')}
+          containerClassName={cn('gap-2', isMobile && 'w-full justify-between')}
         />
       </TruncatedCell>
     )
@@ -73,7 +73,7 @@ export function ApiKeyGroupCell(props: ApiKeyGroupCellProps) {
             data-api-key-group-cell='auto'
             tabIndex={0}
             className={cn(
-              'ml-0 gap-3 overflow-visible text-xs',
+              'ml-0 gap-2 overflow-visible text-xs',
               isMobile ? 'w-full justify-between' : 'max-w-50'
             )}
           />

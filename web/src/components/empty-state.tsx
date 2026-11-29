@@ -46,10 +46,13 @@ export function EmptyState(props: EmptyStateProps) {
 
   return (
     <FadeIn>
+      {/* One quiet plate everywhere: framed by default (an unframed empty
+       * state floats on the page stock and reads as a rendering failure), and
+       * sized like the content it replaces rather than a 300px void. */}
       <Empty
         className={cn(
-          'min-h-[300px]',
-          props.bordered && 'border',
+          'min-h-40 border',
+          props.bordered === false && 'border-0',
           props.className
         )}
       >

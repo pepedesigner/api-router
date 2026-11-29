@@ -45,8 +45,11 @@ type SettingsSwitchFieldProps = SettingsSwitchRowProps & {
   disabled?: boolean
 }
 
+/* A switch row keeps label and control within one measure and marks itself
+ * with a hairline, so a page of toggles reads as a ruled list instead of three
+ * controls floating 1500px apart. */
 const settingsSwitchRowClassName =
-  'flex min-w-0 flex-row items-center justify-between gap-4 py-2.5'
+  'flex min-w-0 max-w-2xl flex-row items-center justify-between gap-4 border-b border-border/60 py-2.5'
 
 export function SettingsFormGrid(props: SettingsFormGridProps) {
   return (

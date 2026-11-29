@@ -78,7 +78,9 @@ export function TitledCard({
             <div className='min-w-0'>
               <CardTitle
                 className={cn(
-                  'text-lg tracking-tight sm:text-xl',
+                  /* A card title sits *below* the section heading that owns
+                   * it: 14px semibold, never 20px over a 14px section. */
+                  'text-sm font-semibold tracking-tight',
                   titleClassName
                 )}
               >

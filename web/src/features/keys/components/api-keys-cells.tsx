@@ -191,13 +191,13 @@ function ApiKeyRestrictionCell(props: {
         </span>
       )
     }
+    /* Plain type, not a chip: "Unlimited" and "No restriction" are values,
+     * and a framed badge around every row's value reads as a disabled button
+     * (and costs the 10px another column needed). */
     return (
-      <StatusBadge
-        label={props.emptyLabel}
-        variant='neutral'
-        copyable={false}
-        className='-ml-1.5'
-      />
+      <span className='text-muted-foreground block truncate text-xs'>
+        {props.emptyLabel}
+      </span>
     )
   }
 

@@ -21,7 +21,6 @@ import { ListChecks, RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { ErrorState } from '@/components/error-state'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { listSystemTasks } from '@/features/system-settings/api'
@@ -142,12 +141,14 @@ export function SystemTasksPanel() {
                     {t('Tasks currently pending or running.')}
                   </p>
                 </div>
-                <Badge variant='outline'>{activeTasks.length}</Badge>
+                <span className='text-muted-foreground font-mono text-sm tabular-nums'>
+                  {activeTasks.length}
+                </span>
               </div>
               {activeTasks.length > 0 ? (
                 <SystemTasksTable tasks={activeTasks} />
               ) : (
-                <div className='text-muted-foreground rounded-none border px-4 py-6 text-center text-sm'>
+                <div className='text-muted-foreground border-t px-1 py-4 text-xs'>
                   {t('No active system tasks.')}
                 </div>
               )}
