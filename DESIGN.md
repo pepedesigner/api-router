@@ -147,10 +147,19 @@ flip; it is the same quiet line on both stocks.
 ### Things that are banned, and where they hid
 
 `shadow-*`, `backdrop-blur`, translucent fills (`/95`, `/70`), gradient panel
-grounds, and dashed borders on empty states. An audit of every page found three
-survivors — the last shadow in the product was under the playground composer, a
-rainbow radial gradient sat behind the Model Square hero, and the overview's
-credit rail was tinted `bg-accent`. All three are gone.
+grounds, and dashed borders on empty states. Two audit passes found the same
+mistake in different places: the survivors were the last shadow in the product
+(under the playground composer), a rainbow radial gradient behind the Model
+Square hero, an overview credit rail tinted `bg-accent` — then, later, the hero
+terminal (shadow + `backdrop-blur` + a hard-coded navy that was not the ink
+stock) and the scrolled marketing masthead (an 832px blurred island). All gone.
+
+**The overlay scrim is dim, never blur.** `bg-foreground/20` pushes the sheet
+back by tinting it with *its own* ink, so paper type stays crisp underneath and
+ink stock is washed toward paper — correct inversion, and the scrim reads as a
+lighter sheet rather than a grey web-app modal. `supports-backdrop-filter:
+backdrop-blur-*` is banned on every overlay: a blurred backdrop destroys the
+legibility of the very page the dialog is annotating.
 
 ## 5. Typography
 
@@ -255,6 +264,17 @@ one that needs 170px to say "2026-11-08 07:14".
 Focus is a 3px blue outline at 3px offset, on every interactive element in the
 product — the same treatment, everywhere, unmistakable on both stocks.
 
+Auth plates are the one place the field height is not negotiable: an empty form
+has nothing else to carry the composition, so `auth-layout` sets `[&_input]:h-11`
+and every field on sign-in, sign-up, OTP and password reset is 44px. Controls on
+the same column share one height — a group combobox that grew to 79px beside
+36px inputs was reading as a different control.
+
+Every auth screen opens with the same masthead: `(Overline)` in `--muted` over an
+`.t-h2`, above a 2px head rule on the plate. The plate is anchored to a fixed top
+offset rather than centred, so the head rule lands on the same line on all of
+them and moving between sign-in and sign-up does not jump the form.
+
 ### Tabs
 
 A segmented strip inside a hairline frame; the active segment is a solid ink
@@ -267,6 +287,19 @@ An empty panel is one quiet line in a plate that is sized like its siblings —
 never a 300px void with one sentence in the middle of it. The loaded list keeps
 its height so the grid does not jump when data arrives, but the empty branch
 drops it.
+
+Three shapes, and only three:
+
+| Shape | When | Form |
+| --- | --- | --- |
+| inline line | a list or table with no rows | one `.t-small` line in a `.poster-plate`, actions right-aligned on the same line |
+| section plate | a whole panel with nothing in it | `(Overline)` + `.t-h2` + one `.t-body` line at 64ch, anchored to the page margin |
+| printed sheet | a whole page with nothing in it (404, 403, About, no-preset) | overline, mono figure or `.t-h1`, 2px rule, copy at 64ch |
+
+Centred empty states are not on the list. The About page and both error pages used
+to be a centred shadcn template (96px Construction glyph, 112px `404` in Inter
+Tight, no nav, no rule); they are now printed sheets whose left edge is the page
+margin like every other page.
 
 ### Charts
 
@@ -292,7 +325,16 @@ theme registered.
 ### Overlays
 
 Dialogs and popovers are stamped plates: paper fill, 2px ink frame, no shadow, no
-zoom animation (fade only).
+zoom animation (fade only). Popovers, dropdowns and selects carry the same frame
+at the hairline weight — they are containing plates, not structure.
+
+Sheets get a 2px edge on the side they open from, never a floating island. A
+command palette is a dialog: the search field is a ruled row across the top of the
+plate (`border-b`), not a grey field inset inside a white plate, and group
+headings are 10px uppercase mono overlines so a heading is not mistaken for
+another row. Decorative leading glyphs on palette rows are banned — when every row
+has the same arrow, the arrow means nothing and breaks the left alignment with
+its own group heading.
 
 ## 8. Motion
 

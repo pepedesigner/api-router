@@ -88,7 +88,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot='command-input-wrapper' className='p-1 pb-0'>
-      <InputGroup className='border-input/30 bg-input/30 h-8! rounded-none! shadow-none! *:data-[slot=input-group-addon]:pl-2!'>
+      <InputGroup className='border-border! h-10! rounded-none! border-0 border-b bg-transparent! shadow-none! *:data-[slot=input-group-addon]:pl-3!'>
         <CommandPrimitive.Input
           data-slot='command-input'
           className={cn(
@@ -146,7 +146,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot='command-group'
       className={cn(
-        'text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium',
+        'text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:mt-1 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:font-mono **:[[cmdk-group-heading]]:text-[10px] **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:tracking-[0.14em] **:[[cmdk-group-heading]]:uppercase',
         className
       )}
       {...props}

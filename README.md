@@ -232,6 +232,14 @@ borders, muted text — so a component dropped onto ink needs no local overrides
 reads as print registration. Everything is suppressed under
 `prefers-reduced-motion`.
 
+**The entry bundle carries one language.** Only the English catalogue is
+imported eagerly; every other locale is a chunk fetched the first time that
+language is used, then registered with `addResourceBundle`. The language is
+resolved before the first paint (`initI18n()` is awaited in `main.tsx`), so a
+non-English visitor never sees raw keys. This took the main chunk from 5.4 MB to
+1.6 MB, and the user's language choice is now preserved across cache-version
+sweeps.
+
 Read [DESIGN.md](./DESIGN.md) before changing anything visual.
 
 ## Deployment

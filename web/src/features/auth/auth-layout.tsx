@@ -62,8 +62,11 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       </Link>
       {/* The sheet, not a floating column: the form is a stamped plate with a
        * 2px ink rule across its head, the same object as a dialog. */}
-      <div className='container flex items-center pt-16 sm:pt-0'>
-        <div className='border-border bg-card rule-t-strong mx-auto flex w-full flex-col justify-center space-y-2 border px-5 py-6 sm:w-[480px] sm:px-8 sm:py-8'>
+      <div className='container flex items-start justify-center pt-24 sm:pt-[17vh]'>
+        {/* A fixed top offset keeps the head rule on the same line across
+         *  sign-in, sign-up and forgot-password, so moving between them does
+         *  not jump the whole form. */}
+        <div className='border-border bg-card rule-t-strong mx-auto flex w-full flex-col space-y-2 border px-5 py-6 sm:w-[480px] sm:px-8 sm:py-8 [&_input]:h-11'>
           {children}
         </div>
       </div>

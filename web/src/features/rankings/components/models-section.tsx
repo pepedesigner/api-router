@@ -86,7 +86,18 @@ export function ModelsSection(props: ModelsSectionProps) {
       yField: 'tokens',
       seriesField: 'model',
       stack: true,
-      legends: { visible: false },
+      // The chart spends five swatches, so it has to publish its own key:
+      // a stacked chart with no legend is decodable only through a tooltip.
+      legends: {
+        visible: true,
+        orient: 'bottom',
+        position: 'start',
+        padding: 0,
+        item: {
+          shape: { style: { size: 8, cornerRadius: 0 } },
+          label: { style: { fill: chartTextColor, fontSize: 10 } },
+        },
+      },
       axes: [
         {
           orient: 'bottom',

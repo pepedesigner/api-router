@@ -22,43 +22,94 @@ import { initReactI18next } from 'react-i18next'
 
 import { convertDetectedLanguage } from './languages'
 import en from './locales/en.json'
-import fr from './locales/fr.json'
-import ja from './locales/ja.json'
-import ru from './locales/ru.json'
-import vi from './locales/vi.json'
-import zhTW from './locales/zh-TW.json'
-import zhCN from './locales/zh.json'
 
-export const resources = {
-  en,
-  zhCN,
-  fr,
-  ru,
-  ja,
-  vi,
-  zhTW,
-} as const
+/**
+ * Only the fallback locale ships in the entry bundle. Every other catalogue is
+ * a separate chunk fetched the first time that language is used, which keeps
+ * several megabytes of translations off the critical path. `en` also acts as
+ * the fallback so missing keys always resolve without a second network hop.
+ */
+type LocaleModule = {
+  default: { translation: Record<string, unknown> }
+}
 
-i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources,
-    fallbackLng: 'en',
-    supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW'],
-    load: 'currentOnly',
-    nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
-    debug: import.meta.env.DEV,
-    interpolation: {
-      escapeValue: false, // not needed for react as it escapes by default
-    },
-    detection: {
-      order: ['localStorage', 'navigator'],
-      caches: ['localStorage'],
-      // Browsers report `zh-CN`/`zh-TW`/`zh`; map them onto our `zhCN`/`zhTW`
-      // codes (non-Chinese codes pass through for normal supportedLngs matching).
-      convertDetectedLanguage,
-    },
+const localeLoaders: Record<string, () => Promise<LocaleModule>> = {
+  zhCN: () => import('./locales/zh.json'),
+  zhTW: () => import('./locales/zh-TW.json'),
+  fr: () => import('./locales/fr.json'),
+  ru: () => import('./locales/ru.json'),
+  ja: () => import('./locales/ja.json'),
+  vi: () => import('./locales/vi.json'),
+}
+
+const loadedLocales = new Set<string>(['en'])
+
+/** Map a runtime language tag onto one of our catalogue codes. */
+function resolveLocaleCode(language: string): string | null {
+  if (language in localeLoaders) return language
+  const lower = language.toLowerCase()
+  if (lower.startsWith('zh')) {
+    const traditional =
+      lower.includes('tw') ||
+      lower.includes('hk') ||
+      lower.includes('hant') ||
+      lower.includes('mo')
+    return traditional ? 'zhTW' : 'zhCN'
+  }
+  const base = lower.split('-')[0]
+  return base in localeLoaders ? base : null
+}
+
+/** Fetch + register a catalogue. No-op for `en` or unsupported tags. */
+export async function ensureLocaleBundle(language: string): Promise<void> {
+  const code = resolveLocaleCode(language)
+  if (!code || loadedLocales.has(code)) return
+  const mod = await localeLoaders[code]()
+  // Each catalogue is `{ translation: {...} }`, matching the bundle shape the
+  // eager `resources` map used to provide.
+  i18n.addResourceBundle(
+    code,
+    'translation',
+    mod.default.translation,
+    true,
+    true
+  )
+  loadedLocales.add(code)
+}
+
+/**
+ * Initialize i18next and resolve the detected catalogue before the first
+ * render, so the UI never flashes raw keys. Await this in the entry point.
+ */
+export async function initI18n(): Promise<void> {
+  await i18n
+    .use(LanguageDetector)
+    .use(initReactI18next)
+    .init({
+      resources: { en },
+      fallbackLng: 'en',
+      supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW'],
+      load: 'currentOnly',
+      nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
+      debug: import.meta.env.DEV,
+      interpolation: {
+        escapeValue: false, // not needed for react as it escapes by default
+      },
+      detection: {
+        order: ['localStorage', 'navigator'],
+        caches: ['localStorage'],
+        // Browsers report `zh-CN`/`zh-TW`/`zh`; map them onto our `zhCN`/`zhTW`
+        // codes (non-Chinese codes pass through for normal supportedLngs matching).
+        convertDetectedLanguage,
+      },
+    })
+
+  await ensureLocaleBundle(i18n.language)
+  // Switching language later fetches that catalogue on demand; react-i18next
+  // re-renders on the `added` event once the bundle lands.
+  i18n.on('languageChanged', (language) => {
+    void ensureLocaleBundle(language)
   })
+}
 
 export default i18n

@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link, createFileRoute, redirect } from '@tanstack/react-router'
-import { Loader2, MessageCircleWarning } from 'lucide-react'
+import { Loader2 } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -75,39 +75,45 @@ function ChatRouteComponent() {
 
   if (!preset) {
     return (
-      <div className='flex h-full flex-col items-center justify-center gap-4 p-6 text-center'>
-        <MessageCircleWarning className='text-muted-foreground h-12 w-12' />
-        <div className='space-y-1'>
-          <h2 className='text-lg font-semibold'>
+      <div className='flex h-full items-center px-4 py-10'>
+        <div className='poster-plate w-full max-w-xl px-5 py-5'>
+          <p className='t-overline text-muted-foreground'>
             {t('Chat preset not found')}
-          </h2>
-          <p className='text-muted-foreground'>
+          </p>
+          <h2 className='t-h2 mt-2'>{t('Chat preset not found')}</h2>
+          <p className='t-body text-muted-foreground mt-2'>
             {t('The requested chat preset does not exist or has been removed.')}
           </p>
+          <div className='mt-5'>
+            <Button variant='outline' render={<Link to='/dashboard' />}>
+              {t('Return to dashboard')}
+            </Button>
+          </div>
         </div>
-        <Button variant='outline' render={<Link to='/dashboard' />}>
-          {t('Return to dashboard')}
-        </Button>
       </div>
     )
   }
 
   if (!isWebLink) {
     return (
-      <div className='flex h-full flex-col items-center justify-center gap-4 p-6 text-center'>
-        <MessageCircleWarning className='text-muted-foreground h-12 w-12' />
-        <div className='space-y-1'>
-          <h2 className='text-lg font-semibold'>{t('Use sidebar shortcut')}</h2>
-          <p className='text-muted-foreground'>
+      <div className='flex h-full items-center px-4 py-10'>
+        <div className='poster-plate w-full max-w-xl px-5 py-5'>
+          <p className='t-overline text-muted-foreground'>
+            {t('Use sidebar shortcut')}
+          </p>
+          <h2 className='t-h2 mt-2'>{t('Use sidebar shortcut')}</h2>
+          <p className='t-body text-muted-foreground mt-2'>
             {preset.name}{' '}
             {t(
               'opens in an external client. Trigger it from the sidebar or API key actions to launch the configured application.'
             )}
           </p>
+          <div className='mt-5'>
+            <Button variant='outline' render={<Link to='/dashboard' />}>
+              {t('Return to dashboard')}
+            </Button>
+          </div>
         </div>
-        <Button variant='outline' render={<Link to='/dashboard' />}>
-          {t('Return to dashboard')}
-        </Button>
       </div>
     )
   }

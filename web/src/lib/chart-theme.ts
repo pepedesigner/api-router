@@ -45,8 +45,13 @@ export type PosterChartMode = keyof typeof POSTER_CHART_THEME
  * two charts side by side pair the same way.
  */
 export const POSTER_CHART_PALETTE = {
-  light: ['#2370e8', '#d873b3', '#a98bf7', '#2ba676', '#ff5a5a'],
-  dark: ['#5ea0ff', '#f0a2d6', '#a98bf7', '#22c98a', '#ff5a5a'],
+  // Five data swatches, then a neutral. A sixth categorical hue would have to
+  // be invented (the poster has five), and recycling one of them made two
+  // series in the same chart the same colour — a reader cannot decode that,
+  // legend or not. So the tail of a long stack is deliberately ink-neutral:
+  // colour marks the categories the page is about, grey marks the remainder.
+  light: ['#2370e8', '#d873b3', '#a98bf7', '#2ba676', '#ff5a5a', '#b4b0a6'],
+  dark: ['#5ea0ff', '#f0a2d6', '#a98bf7', '#22c98a', '#ff5a5a', '#6f6a61'],
 } as const
 
 /** Axis and label ink for each stock. Light prints on paper, dark on ink. */

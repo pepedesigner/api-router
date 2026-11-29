@@ -27,6 +27,9 @@ const PRESERVED_LOCAL_STORAGE_KEYS = new Set([
   'uid',
   'aff',
   'oauth:binding:result',
+  // A user's chosen interface language is a preference, not cached data — it
+  // must survive a cache-version sweep like the theme does.
+  'i18nextLng',
 ])
 
 export function initializeFrontendCache(): void {

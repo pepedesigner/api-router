@@ -42,7 +42,7 @@ const buttonVariants = cva(
           'poster-wipe bg-primary text-primary-foreground hover:text-paper',
         // Hairline rectangle that inverts to solid ink on hover.
         outline:
-          'border-border bg-transparent text-foreground hover:bg-foreground hover:text-background',
+          'border-foreground/60 bg-transparent text-foreground hover:bg-foreground hover:text-background',
         secondary:
           'border-border bg-secondary text-secondary-foreground hover:bg-foreground hover:text-background',
         ghost: 'hover:bg-accent hover:text-accent-foreground',

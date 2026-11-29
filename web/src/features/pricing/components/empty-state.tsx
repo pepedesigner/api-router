@@ -32,22 +32,21 @@ export function EmptyState(props: EmptyStateProps) {
   const hasSearch = Boolean(props.searchQuery?.trim())
 
   return (
-    <div className='flex min-h-[320px] flex-col items-center justify-center rounded-none border px-6 py-12 text-center'>
-      <Search className='text-muted-foreground/40 mb-3 size-10' />
-
-      <h3 className='text-foreground mb-1 text-base font-semibold'>
-        {t('No models found')}
-      </h3>
-
-      <p className='text-muted-foreground mb-5 max-w-xs text-sm'>
+    <div className='poster-plate flex flex-wrap items-baseline gap-x-4 gap-y-3 px-5 py-4'>
+      <span className='flex items-center gap-2'>
+        <Search className='text-muted-foreground size-3.5 shrink-0' />
+        <span className='t-small'>{t('No models found')}</span>
+      </span>
+      <p className='t-small text-muted-foreground min-w-0 flex-1'>
         {hasSearch
           ? t(
               'No results for "{{query}}". Try adjusting your search or filters.',
-              { query: props.searchQuery }
+              {
+                query: props.searchQuery,
+              }
             )
           : t('No models match your current filters.')}
       </p>
-
       {(props.hasActiveFilters || hasSearch) && (
         <Button variant='outline' size='sm' onClick={props.onClearFilters}>
           {t('Clear all filters')}

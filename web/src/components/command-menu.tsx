@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useNavigate } from '@tanstack/react-router'
-import { ArrowRight, ChevronRight, Laptop, Moon, Sun } from 'lucide-react'
+import { ChevronRight, Laptop, Moon, Sun } from 'lucide-react'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -73,9 +73,6 @@ export function CommandMenu() {
                           runCommand(() => navigate({ to: navItem.url }))
                         }}
                       >
-                        <div className='flex size-4 items-center justify-center'>
-                          <ArrowRight className='text-muted-foreground/80 size-2' />
-                        </div>
                         {navItem.title}
                       </CommandItem>
                     )
@@ -89,10 +86,9 @@ export function CommandMenu() {
                         runCommand(() => navigate({ to: subItem.url }))
                       }}
                     >
-                      <div className='flex size-4 items-center justify-center'>
-                        <ArrowRight className='text-muted-foreground/80 size-2' />
-                      </div>
-                      {navItem.title} <ChevronRight /> {subItem.title}
+                      {navItem.title}
+                      <ChevronRight className='text-muted-foreground/70 size-3' />
+                      {subItem.title}
                     </CommandItem>
                   ))
                 })}

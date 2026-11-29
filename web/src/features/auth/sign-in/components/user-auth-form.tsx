@@ -387,7 +387,7 @@ export function UserAuthForm({
                   <FormMessage />
                   <Link
                     to='/forgot-password'
-                    className='text-muted-foreground absolute end-0 -top-0.5 z-10 text-sm font-medium hover:opacity-75'
+                    className='text-primary mt-1 block text-right text-sm font-medium underline-offset-4 hover:underline'
                   >
                     {t('Forgot password?')}
                   </Link>
