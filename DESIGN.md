@@ -136,6 +136,22 @@ under them; rows get 1px between them; section boundaries get 2px.
 Adjacent cells are separated by `gap-px` over a `bg-border` container rather
 than by per-cell borders — one rule between two things, never two rules touching.
 
+### On ink stock the rule flips
+
+`--rule` is `var(--ink)` on paper, but on ink stock ink *is* the ground: a rule
+that stayed `#6f6a61` sat at 2.4:1 and read as a third, heavier hairline. The 2px
+weight is the ink of its own stock, so in dark mode it is mixed from paper —
+`color-mix(in srgb, var(--paper) 76%, var(--ink-ground))`. The hairline does not
+flip; it is the same quiet line on both stocks.
+
+### Things that are banned, and where they hid
+
+`shadow-*`, `backdrop-blur`, translucent fills (`/95`, `/70`), gradient panel
+grounds, and dashed borders on empty states. An audit of every page found three
+survivors — the last shadow in the product was under the playground composer, a
+rainbow radial gradient sat behind the Model Square hero, and the overview's
+credit rail was tinted `bg-accent`. All three are gone.
+
 ## 5. Typography
 
 Two faces, no exceptions.
@@ -209,9 +225,29 @@ supplies it. Pinned columns are paper with a 1px inner rule, never a shadow.
 
 **A header label wraps; it never clips.** "IP Restriction" truncated to
 "IP RESTR" is a bug, not a density win — the same rule as the mobile figures in
-§6. Column `size` hints are budgeted so a 1600px viewport fits the whole row,
+§6. Column `size` hints are budgeted so a 1440px viewport fits the whole row,
 including a pinned actions column: if the sum of sizes exceeds the content
 width, the row scrolls sideways and the last column looks broken.
+
+**The budget is a sum, not a wish.** Before adding a column, add up the `size`s
+of the ones already there and compare with the content width (≈1160px at 1440
+with the sidebar open). The API Keys row is 1138: select 36, name 120, status
+76, key 158, quota 110, group 92, models 88, IP restriction 96, time 190,
+expires 80, actions 92. Two things follow from that sum, and both are the rule:
+
+- **A numeral never gets its own frame.** A bordered `bg-muted` box around a
+  cost or a quote (the usage log cost cell used to) makes every value size
+  itself, so no two decimal points share a column. Figures are
+  `text-right font-mono tabular-nums` in a fixed track, and nothing else.
+- **One figure per cell.** The quota cell printed remaining on the left and used
+  on the right inside a two-column grid: two unlabelled numbers in one column,
+  sharing no edge. It prints the remaining figure and a 3px bar; the used figure
+  lives in the popover the cell already opens.
+
+When a column still does not fit, cut the *content*, not the column count:
+labels move to tooltips, chips leave the cell (the group ratio chip is tooltip-
+only in tables), and a relative timestamp ("21 days ago") replaces an absolute
+one that needs 170px to say "2026-11-08 07:14".
 
 ### Inputs
 
@@ -245,6 +281,13 @@ The spec is deliberately minimal. An unknown key is ignored by VChart, so a
 version bump degrades to "charts look like VChart again" rather than to a broken
 chart, and `registerPosterChartThemes` falls back to the built-in theme if VChart
 rejects the spec.
+
+**The palette is handed over as data.** `@visactor/react-vchart` may resolve its
+own copy of the renderer, in which case a theme *name* is an unknown string and
+VChart silently paints its stock palette — orange and cyan on a paper sheet. So
+every chart spreads `posterChartSpecOverrides(mode)` into its spec, which sets
+`color` (a plain array, not a lookup). A chart is on-palette whether or not the
+theme registered.
 
 ### Overlays
 

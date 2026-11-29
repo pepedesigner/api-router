@@ -84,6 +84,7 @@ import type {
   FlowOverflowMode,
   FlowRole,
 } from '@/features/dashboard/types'
+import { posterChartSpecOverrides } from '@/lib/chart-theme'
 import { formatQuota } from '@/lib/format'
 import { ROLE } from '@/lib/roles'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -503,6 +504,9 @@ export function FlowCharts(props: FlowChartsProps) {
       key={`flow-${chartKey}`}
       spec={{
         ...flowSpec,
+        ...posterChartSpecOverrides(
+          resolvedTheme === 'dark' ? 'dark' : 'light'
+        ),
         theme: chartTheme,
         background: 'transparent',
       }}
@@ -676,7 +680,7 @@ export function FlowCharts(props: FlowChartsProps) {
       <div className='overflow-hidden rounded-none border'>
         <div className='flex w-full flex-col gap-2 border-b px-3 py-2 sm:px-5 sm:py-3 lg:flex-row lg:items-center lg:justify-between'>
           <div className='flex min-w-0 items-center gap-2'>
-            <IconBadge tone='info' size='sm'>
+            <IconBadge tone='neutral' size='sm'>
               <GitBranch />
             </IconBadge>
             <div className='text-sm font-semibold'>{chartTitle}</div>

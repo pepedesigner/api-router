@@ -129,7 +129,7 @@ describe('log cost display', () => {
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
-  test('keeps a large amount unabridged in a single-line cost bubble', () => {
+  test('keeps a large amount unabridged on a single line, in ink rather than a box', () => {
     const rendered = renderCost({
       quota: 2147483647,
       other: { billing_source: 'subscription' },
@@ -139,10 +139,15 @@ describe('log cost display', () => {
     const amount = screen.getByText('$4,294.9673')
     expect(amount).toBeVisible()
     expect(amount).toHaveClass('whitespace-nowrap')
+    /* A numeral never gets its own frame: a bordered bubble around every cost
+     * made each value size itself, so no two decimal points lined up. */
     expect(amount.closest('[data-slot="status-badge"]')).toHaveClass(
-      'border',
       'rounded-none',
-      'tabular-nums'
+      'tabular-nums',
+      'font-mono'
+    )
+    expect(amount.closest('[data-slot="status-badge"]')).not.toHaveClass(
+      'border'
     )
     expect(rendered.container.firstElementChild).toHaveClass('inline-flex')
     expect(rendered.container.firstElementChild).not.toHaveClass('flex-col')

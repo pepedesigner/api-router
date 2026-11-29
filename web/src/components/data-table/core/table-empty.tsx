@@ -70,9 +70,12 @@ export function TableEmpty({
   const resolvedDescription =
     description ?? t('No records found. Try adjusting your filters.')
   return (
-    <TableRow>
-      <TableCell colSpan={colSpan} className='h-[400px] p-0'>
-        <Empty>
+    <TableRow className='hover:[background-color:transparent]'>
+      <TableCell colSpan={colSpan} className='p-0'>
+        {/* One quiet plate in the sheet, not a 400px blanket: the previous
+         * fixed height swallowed half the panel and the row's hover wash
+         * turned the whole void grey the moment the pointer crossed it. */}
+        <Empty className='gap-2 border-0 px-6 py-12'>
           <EmptyHeader>
             <EmptyMedia variant='icon'>
               {icon || <Database className='size-6' />}

@@ -364,7 +364,7 @@ it('shows balance above usage on mobile cards in Chinese', async () => {
   }
 })
 
-it('combines creation and last login into one column with full dates visible directly', async () => {
+it('combines creation and last login into one column, keeping the exact dates in the tooltip', async () => {
   vi.spyOn(Date, 'now').mockReturnValue(Date.UTC(2026, 8, 8, 12))
   await renderUsersList(true)
   expect(screen.getByRole('columnheader', { name: /Time/ })).toBeInTheDocument()
@@ -377,13 +377,19 @@ it('combines creation and last login into one column with full dates visible dir
   expect(within(row).getByText('—')).toBeInTheDocument()
   const times = within(row).getAllByRole('time')
   expect(times).toHaveLength(2)
-  expect(times[0]).toHaveTextContent(
-    formatTimestampToDate(Math.floor(Date.now() / 1000) - 86400)
+  /* A 170px column cannot print "2026-11-08 07:14" twice and stay inside the
+   * row, so the cell prints relative time; the absolute stamp is the tooltip. */
+  expect(times[0]).toHaveTextContent(/ago/)
+  expect(times[1]).toHaveTextContent('Just now')
+  expect(times[0]).toHaveAttribute(
+    'datetime',
+    new Date((Math.floor(Date.now() / 1000) - 86400) * 1000).toISOString()
   )
-  expect(times[1]).toHaveTextContent(
-    formatTimestampToDate(Math.floor(Date.now() / 1000) - 20)
-  )
-  expect(within(row).queryByText('Just now')).not.toBeInTheDocument()
+  expect(
+    within(row).queryByText(
+      formatTimestampToDate(Math.floor(Date.now() / 1000) - 86400)
+    )
+  ).not.toBeInTheDocument()
   expect(within(row).getByText('Created')).toBeInTheDocument()
   expect(within(row).getByText('Last Login')).toBeInTheDocument()
   expect(screen.queryByText('No Inviter')).not.toBeInTheDocument()

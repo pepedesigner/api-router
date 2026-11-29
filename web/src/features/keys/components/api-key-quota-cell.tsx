@@ -128,7 +128,7 @@ export function ApiKeyQuotaCell(props: ApiKeyQuotaCellProps) {
           'grid w-full min-w-0 items-baseline gap-x-2 gap-y-1 text-sm',
           props.variant === 'card'
             ? 'grid-cols-[auto_minmax(0,1fr)]'
-            : 'grid-cols-2'
+            : 'grid-cols-1'
         )}
       >
         {props.variant === 'card' && (
@@ -154,17 +154,18 @@ export function ApiKeyQuotaCell(props: ApiKeyQuotaCellProps) {
         >
           {props.apiKey.unlimited_quota ? t('Unlimited') : formattedRemaining}
         </span>
+        {/* Table: one number per cell. Remaining on the left and used right
+         * aligned in a two-column grid put two unlabelled figures in one
+         * column of a printed table, so no two values shared an edge. Used is
+         * still one click away in the popover, and the bar carries the split. */}
         {props.variant === 'card' && (
-          <span className='text-muted-foreground'>{t('Used amount')}</span>
+          <>
+            <span className='text-muted-foreground'>{t('Used amount')}</span>
+            <span className='text-muted-foreground min-w-0 truncate text-right text-sm leading-5 font-normal tabular-nums'>
+              {formattedUsed}
+            </span>
+          </>
         )}
-        <span
-          className={cn(
-            'text-muted-foreground min-w-0 truncate text-right tabular-nums',
-            props.variant === 'card' && 'text-sm leading-5 font-normal'
-          )}
-        >
-          {formattedUsed}
-        </span>
       </span>
     </QuotaDetailsPopover>
   )

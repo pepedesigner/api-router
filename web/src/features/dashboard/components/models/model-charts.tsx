@@ -35,6 +35,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import {
   POSTER_CHART_THEME,
+  posterChartSpecOverrides,
   registerPosterChartThemes,
 } from '@/lib/chart-theme'
 import { useThemeRadiusPx } from '@/lib/theme-radius'
@@ -168,6 +169,9 @@ export function ModelCharts(props: ModelChartsProps) {
             key={chartKey}
             spec={{
               ...spec,
+              ...posterChartSpecOverrides(
+                resolvedTheme === 'dark' ? 'dark' : 'light'
+              ),
               theme: chartTheme,
               background: 'transparent',
             }}

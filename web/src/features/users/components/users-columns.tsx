@@ -76,7 +76,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
         ),
         enableSorting: false,
         enableHiding: false,
-        size: 40,
+        size: 36,
       },
       {
         accessorKey: 'id',
@@ -89,7 +89,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
             />
           )
         },
-        size: 80,
+        size: 64,
         meta: { mobileOrder: 10 },
       },
       {
@@ -137,7 +137,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
           )
         },
         enableHiding: false,
-        size: 220,
+        size: 160,
         meta: { mobileTitle: true },
       },
       {
@@ -179,7 +179,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
           return value.includes(String(row.getValue(id)))
         },
         enableSorting: false,
-        size: 120,
+        size: 100,
         meta: { mobileBadge: true },
       },
       {
@@ -190,8 +190,8 @@ export function useUsersColumns(): ColumnDef<User>[] {
           const user = row.original
           return <UserQuotaCell remaining={user.quota} used={user.used_quota} />
         },
-        size: 180,
-        minSize: 160,
+        size: 150,
+        minSize: 140,
         meta: { mobileOrder: 40 },
       },
       {
@@ -212,7 +212,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
           const searchValue = String(value).toLowerCase()
           return group.includes(searchValue)
         },
-        size: 140,
+        size: 110,
         meta: { mobileOrder: 30 },
       },
       {
@@ -232,7 +232,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
           return value.includes(String(row.getValue(id)))
         },
         enableSorting: false,
-        size: 120,
+        size: 100,
         meta: { mobileOrder: 20 },
       },
       {
@@ -270,7 +270,7 @@ export function useUsersColumns(): ColumnDef<User>[] {
             </div>
           )
         },
-        size: 240,
+        size: 140,
         enableSorting: false,
         meta: { mobileHidden: true },
       },
@@ -282,16 +282,18 @@ export function useUsersColumns(): ColumnDef<User>[] {
             createdAt={row.original.created_at ?? 0}
             lastAt={row.original.last_login_at ?? 0}
             lastLabel={t('Last Login')}
-            format='absolute'
+            format='relative'
           />
         ),
-        size: 260,
-        minSize: 240,
+        size: 170,
+        minSize: 150,
         meta: { mobileHidden: true },
       },
       {
         id: 'actions',
         header: () => t('Actions'),
+        size: 92,
+        minSize: 92,
         cell: ({ row }) => <DataTableRowActions row={row} />,
         meta: { pinned: 'right' as const },
       },

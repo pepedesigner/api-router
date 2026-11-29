@@ -54,25 +54,30 @@ interface StatCardProps {
   compactMobile?: boolean
 }
 
+/* A figure is not a series. Three summary tiles in three hues (blue, lavender,
+ * mint) made the sheet look like a dashboard template and spent the accent on
+ * decoration; §3 reserves colour for state, chart data and the stamp. So every
+ * sparkline is printed in ink and the tone prop is kept only so callers do not
+ * change — the plate is the same tone whichever tile it is. */
+const SPARKLINE_AREA = 'from-foreground/12 via-foreground/6 to-transparent'
+const SPARKLINE_LINE = 'text-foreground'
+
 const TONE_CLASSES: Record<StatCardTone, string> = {
-  'accent-1':
-    'from-overview-accent-1/80 via-overview-accent-1/45 to-overview-accent-1/5 dark:from-overview-accent-1/70 dark:via-overview-accent-1/30',
-  'accent-2':
-    'from-overview-accent-2/80 via-overview-accent-2/45 to-overview-accent-2/5 dark:from-overview-accent-2/70 dark:via-overview-accent-2/30',
-  'accent-3':
-    'from-overview-accent-3/80 via-overview-accent-3/45 to-overview-accent-3/5 dark:from-overview-accent-3/70 dark:via-overview-accent-3/30',
+  'accent-1': SPARKLINE_AREA,
+  'accent-2': SPARKLINE_AREA,
+  'accent-3': SPARKLINE_AREA,
 }
 
 const LINE_TONE_CLASSES: Record<StatCardTone, string> = {
-  'accent-1': 'text-overview-accent-1',
-  'accent-2': 'text-overview-accent-2',
-  'accent-3': 'text-overview-accent-3',
+  'accent-1': SPARKLINE_LINE,
+  'accent-2': SPARKLINE_LINE,
+  'accent-3': SPARKLINE_LINE,
 }
 
 const ICON_TONE_BY_STAT_TONE: Record<StatCardTone, IconBadgeTone> = {
-  'accent-1': 'chart-1',
-  'accent-2': 'chart-2',
-  'accent-3': 'chart-3',
+  'accent-1': 'neutral',
+  'accent-2': 'neutral',
+  'accent-3': 'neutral',
 }
 
 const DETAIL_TONE_CLASSES: Record<StatCardDetailTone, string> = {

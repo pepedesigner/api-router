@@ -103,7 +103,11 @@ export function ActivityTimeCell(props: {
     <div
       data-table-text='secondary'
       className={cn(
-        'grid min-w-0 gap-y-1 text-xs font-normal',
+        /* `min-w-32` keeps the cell from collapsing: with an `auto` label and a
+         * `minmax(0,1fr)` value the column's min-content is the label alone, so
+         * auto table layout handed the Time column the leftovers and every
+         * timestamp truncated mid-word. */
+        'grid min-w-32 gap-y-1 text-xs font-normal',
         props.layout === 'columns'
           ? 'grid-flow-col grid-cols-2 grid-rows-[auto_1fr] items-start gap-x-3'
           : 'grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2'

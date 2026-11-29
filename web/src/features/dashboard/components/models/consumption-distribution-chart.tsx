@@ -35,6 +35,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import {
   POSTER_CHART_THEME,
+  posterChartSpecOverrides,
   registerPosterChartThemes,
 } from '@/lib/chart-theme'
 import { useThemeRadiusPx } from '@/lib/theme-radius'
@@ -134,7 +135,7 @@ export function ConsumptionDistributionChart(
     <div className='overflow-hidden rounded-none border'>
       <div className='flex w-full flex-col gap-1.5 border-b px-3 py-2 sm:gap-3 sm:px-5 sm:py-3 lg:flex-row lg:items-center lg:justify-between'>
         <div className='flex items-center gap-2'>
-          <IconBadge tone='success' size='sm'>
+          <IconBadge tone='neutral' size='sm'>
             <WalletCards />
           </IconBadge>
           <div className='text-sm font-semibold'>{t('Quota Distribution')}</div>
@@ -171,6 +172,9 @@ export function ConsumptionDistributionChart(
             key={chartKey}
             spec={{
               ...spec,
+              ...posterChartSpecOverrides(
+                resolvedTheme === 'dark' ? 'dark' : 'light'
+              ),
               theme: chartTheme,
               background: 'transparent',
             }}

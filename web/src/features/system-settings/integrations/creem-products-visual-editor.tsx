@@ -171,7 +171,7 @@ export function CreemProductsVisualEditor({
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className='text-muted-foreground rounded-none border border-dashed p-8 text-center text-sm'>
+        <div className='text-muted-foreground rounded-none border p-8 text-center text-sm'>
           {searchText
             ? t('No products match your search')
             : t('No products configured. Click "Add product" to get started.')}

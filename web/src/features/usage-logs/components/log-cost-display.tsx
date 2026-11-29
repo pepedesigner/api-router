@@ -103,12 +103,14 @@ export function LogCostDisplay(props: LogCostDisplayProps) {
   return (
     <TooltipProvider>
       <div className='inline-flex w-fit items-center gap-1.5'>
+        {/* A numeral never gets its own frame: boxed, every value sized to
+         * itself and the decimal points stopped forming a column. */}
         <StatusBadge
           type='badge'
           variant='neutral'
           size='lg'
           copyable={false}
-          className='border-border/80 bg-muted/60 text-foreground rounded-none border font-semibold tabular-nums'
+          className='text-foreground rounded-none font-mono font-medium tabular-nums'
         >
           {source ? (
             <Tooltip>

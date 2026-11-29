@@ -173,7 +173,7 @@ export function DataTableRowActions<TData>({
   }
 
   return (
-    <div className='-ml-1.5 flex items-center gap-1'>
+    <div className='-ml-1.5 flex items-center gap-0.5'>
       <Tooltip>
         <TooltipTrigger
           render={
@@ -184,9 +184,11 @@ export function DataTableRowActions<TData>({
               disabled={isTogglingStatus}
               aria-label={toggleLabel}
               className={
+                /* Ink at rest, state only on hover: a full-red "stop" on every
+                 * row spends the destructive colour on a reversible action. */
                 isEnabled
-                  ? 'text-destructive hover:text-destructive'
-                  : 'text-success hover:text-success dark:text-success dark:hover:text-success'
+                  ? 'text-muted-foreground hover:text-destructive'
+                  : 'text-muted-foreground hover:text-success'
               }
             />
           }

@@ -96,21 +96,21 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
       value: formatQuota(profile.quota),
       description: t('Remaining quota'),
       icon: WalletCards,
-      tone: 'success',
+      tone: 'neutral',
     },
     {
       label: t('Total Usage'),
       value: formatQuota(profile.used_quota),
       description: t('Total consumed quota'),
       icon: BarChart3,
-      tone: 'info',
+      tone: 'neutral',
     },
     {
       label: t('API Requests'),
       value: formatCompactNumber(profile.request_count),
       description: t('Total requests made'),
       icon: Activity,
-      tone: 'chart-4',
+      tone: 'neutral',
     },
   ]
 
@@ -139,7 +139,7 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
               />
               <StatusBadge
                 label={`${t('User ID')} ${profile.id}`}
-                variant='info'
+                variant='neutral'
                 copyText={String(profile.id)}
               />
             </div>
@@ -163,7 +163,7 @@ export function ProfileHeader({ profile, loading }: ProfileHeaderProps) {
         </div>
       </CardContent>
       <div className='border-t'>
-        <div className='divide-border/60 grid grid-cols-3 divide-x'>
+        <div className='divide-border/60 grid grid-cols-1 divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
           {stats.map((item) => (
             <div key={item.label} className='min-w-0 px-3 py-3 sm:px-5 sm:py-4'>
               <div className='flex items-center gap-2'>

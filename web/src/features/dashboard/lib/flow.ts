@@ -1216,6 +1216,11 @@ export function buildFlowSankeySpec(
     label: {
       visible: true,
       position: 'outside',
+      /* The label is anchored on the node and drawn outwards, so with no
+       * offset the node bar sits on top of its first glyph - "root" printed as
+       * "oot" on every stage. Six pixels of breathing room and the whole word
+       * survives. */
+      offset: 6,
       limit: 220,
       interactive: false,
       style: {

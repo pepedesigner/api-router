@@ -80,9 +80,7 @@ function DataTableFacetedFilterInner<TData, TValue>({
   return (
     <Popover>
       <PopoverTrigger
-        render={
-          <Button variant='outline' size='sm' className='h-8 border-dashed' />
-        }
+        render={<Button variant='outline' size='sm' className='h-9' />}
       >
         <PlusCircledIcon className='size-4' />
         {title}

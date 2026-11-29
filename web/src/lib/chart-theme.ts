@@ -104,6 +104,23 @@ export function buildPosterChartTheme(mode: PosterChartMode) {
   }
 }
 
+/**
+ * Overrides to spread into every chart spec.
+ *
+ * `registerPosterChartThemes` registers on the `@visactor/vchart` module this
+ * file imports, while `<VChart>` comes from `@visactor/react-vchart`, which may
+ * resolve its own copy of the renderer. When it does, a theme *name* is an
+ * unknown string and VChart quietly falls back to its stock palette — orange,
+ * blue, cyan, green, yellow — which is a different colour language from the
+ * sheet. `color` is data, not a theme lookup, so the poster swatches survive
+ * either module layout.
+ */
+export function posterChartSpecOverrides(mode: PosterChartMode) {
+  return {
+    color: [...POSTER_CHART_PALETTE[mode]],
+  }
+}
+
 type ThemeManagerLike = Pick<
   (typeof import('@visactor/vchart'))['ThemeManager'],
   'registerTheme' | 'setCurrentTheme'

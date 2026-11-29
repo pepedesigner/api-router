@@ -54,8 +54,8 @@ export function SystemBrand(props: SystemBrandProps) {
 
   const variant = props.variant ?? 'sidebar'
   const name = status?.system_name || props.defaultName || DEFAULT_SYSTEM_NAME
-  const version =
-    status?.version || props.defaultVersion || t('Unknown version')
+  /* No version is better than "Unknown version" printed under the wordmark. */
+  const version = status?.version?.trim() || props.defaultVersion?.trim() || ''
   /* An operator can point the site at any logo; until they do, the brand is the
    * vector mark, which stays crisp at 20px and inverts on ink stock. */
   const usingHouseMark = !logo || logo === DEFAULT_LOGO
@@ -109,7 +109,11 @@ export function SystemBrand(props: SystemBrandProps) {
           )}
           <div className='grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'>
             <span className='truncate font-semibold'>{name}</span>
-            <span className='truncate text-xs'>{version}</span>
+            {version ? (
+              <span className='text-muted-foreground truncate font-mono text-xs'>
+                {version}
+              </span>
+            ) : null}
           </div>
         </SidebarMenuButton>
       </SidebarMenuItem>

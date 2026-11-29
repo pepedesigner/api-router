@@ -42,6 +42,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import {
   POSTER_CHART_THEME,
+  posterChartSpecOverrides,
   registerPosterChartThemes,
 } from '@/lib/chart-theme'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -244,7 +245,7 @@ export function UserCharts(props: UserChartsProps) {
               className='overflow-hidden rounded-none border'
             >
               <div className='flex w-full items-center gap-2 border-b px-3 py-2 sm:px-5 sm:py-3'>
-                <IconBadge tone='info' size='sm'>
+                <IconBadge tone='neutral' size='sm'>
                   <Users />
                 </IconBadge>
                 <div className='text-sm font-semibold'>{t(chart.labelKey)}</div>
@@ -260,6 +261,9 @@ export function UserCharts(props: UserChartsProps) {
                       key={`user-${chart.value}-${topUserLimit}-${resolvedTheme}`}
                       spec={{
                         ...spec,
+                        ...posterChartSpecOverrides(
+                          resolvedTheme === 'dark' ? 'dark' : 'light'
+                        ),
                         theme: chartTheme,
                         background: 'transparent',
                       }}

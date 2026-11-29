@@ -93,7 +93,7 @@ export function PanelWrapper(props: PanelWrapperProps) {
          *  keeps its height so the grid does not jump when data arrives. */}
         <div
           className={cn(
-            'text-muted-foreground flex min-h-28 items-center justify-center px-4 py-8 text-center text-sm',
+            'text-muted-foreground flex min-h-20 items-center justify-center px-4 py-6 text-center text-sm',
             props.contentClassName
           )}
         >

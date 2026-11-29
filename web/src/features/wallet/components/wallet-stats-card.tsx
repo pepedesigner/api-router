@@ -34,7 +34,7 @@ export function WalletStatsCard(props: WalletStatsCardProps) {
   const { t } = useTranslation()
   if (props.loading) {
     return (
-      <div className='grid grid-cols-3 divide-x rounded-none border'>
+      <div className='divide-border grid grid-cols-1 divide-y rounded-none border sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
         {['balance', 'usage', 'requests'].map((key) => (
           <div key={key} className='min-w-0 px-2.5 py-2.5 sm:px-5 sm:py-4'>
             <Skeleton className='h-3.5 w-full' />
@@ -58,26 +58,26 @@ export function WalletStatsCard(props: WalletStatsCardProps) {
       value: formatQuota(props.user?.quota ?? 0),
       description: t('Remaining quota'),
       icon: WalletCards,
-      tone: 'success',
+      tone: 'neutral',
     },
     {
       label: t('Total Usage'),
       value: formatQuota(props.user?.used_quota ?? 0),
       description: t('Total consumed quota'),
       icon: BarChart3,
-      tone: 'info',
+      tone: 'neutral',
     },
     {
       label: t('API Requests'),
       value: (props.user?.request_count ?? 0).toLocaleString(),
       description: t('Total requests made'),
       icon: Activity,
-      tone: 'chart-4',
+      tone: 'neutral',
     },
   ]
 
   return (
-    <div className='grid grid-cols-3 divide-x rounded-none border'>
+    <div className='divide-border grid grid-cols-1 divide-y rounded-none border sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
       {stats.map((item) => (
         <div key={item.label} className='min-w-0 px-2.5 py-2.5 sm:px-5 sm:py-4'>
           <div className='flex items-center gap-1.5 sm:gap-2.5'>

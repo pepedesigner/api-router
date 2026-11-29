@@ -255,7 +255,11 @@ For commercial licensing, please contact support@quantumnous.com
   --table-header: #f6f3ee;
   --table-header-hover: #ede8e0;
   --table-disabled: color-mix(in srgb, var(--ink) 4%, var(--paper-raised));
-  --table-disabled-hover: color-mix(in srgb, var(--ink) 7%, var(--paper-raised));
+  --table-disabled-hover: color-mix(
+    in srgb,
+    var(--ink) 7%,
+    var(--paper-raised)
+  );
   --table-disabled-border: var(--border);
   --row-hover: color-mix(in srgb, var(--ink) 4%, var(--paper-raised));
 }
@@ -297,7 +301,9 @@ For commercial licensing, please contact support@quantumnous.com
   --neutral-foreground: var(--ink-ground);
 
   --border: #2f2b26;
-  --rule: #6f6a61;
+  /* Ink stock: the 2px rule is the *ink* of this stock, so it flips to paper.
+   * #6f6a61 sat at 2.4:1 and read as a third, heavier hairline. */
+  --rule: color-mix(in srgb, var(--paper) 76%, var(--ink-ground));
   --input: #443e36;
   --ring: var(--sodium);
 

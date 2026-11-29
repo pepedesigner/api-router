@@ -19,8 +19,10 @@ For commercial licensing, please contact support@quantumnous.com
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
+import { PeperouterMark } from '@/components/brand/peperouter-mark'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
+import { DEFAULT_LOGO } from '@/lib/constants'
 
 type AuthLayoutProps = {
   children: React.ReactNode
@@ -30,31 +32,38 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   const { t } = useTranslation()
   const { systemName, logo, loading } = useSystemConfig()
 
+  /* The house mark is vector and inverts with the theme; an uploaded logo keeps
+   * its own colours. Same rule as the header, the sidebar and the footer. */
+  let brandMark = (
+    <img
+      src={logo}
+      alt={t('Logo')}
+      className='size-8 rounded-none object-cover'
+    />
+  )
+  if (loading) {
+    brandMark = <Skeleton className='absolute inset-0 rounded-none' />
+  } else if (!logo || logo === DEFAULT_LOGO) {
+    brandMark = <PeperouterMark size={32} />
+  }
+
   return (
     <div className='relative grid h-svh max-w-none'>
       <Link
         to='/'
         className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
       >
-        <div className='relative h-8 w-8'>
-          {loading ? (
-            <Skeleton className='absolute inset-0 rounded-none' />
-          ) : (
-            <img
-              src={logo}
-              alt={t('Logo')}
-              className='h-8 w-8 rounded-none object-cover'
-            />
-          )}
-        </div>
+        <div className='relative size-8'>{brandMark}</div>
         {loading ? (
           <Skeleton className='h-6 w-24' />
         ) : (
           <h1 className='text-xl font-medium'>{systemName}</h1>
         )}
       </Link>
+      {/* The sheet, not a floating column: the form is a stamped plate with a
+       * 2px ink rule across its head, the same object as a dialog. */}
       <div className='container flex items-center pt-16 sm:pt-0'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
+        <div className='border-border bg-card rule-t-strong mx-auto flex w-full flex-col justify-center space-y-2 border px-5 py-6 sm:w-[480px] sm:px-8 sm:py-8'>
           {children}
         </div>
       </div>

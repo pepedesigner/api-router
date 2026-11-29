@@ -55,6 +55,7 @@ function AdminSystemUpdateAction(props: SystemUpdateActionProps) {
   const [open, setOpen] = useState(false)
   const compact = props.compact ?? true
   const versionPresentation = props.presentation === 'version'
+  const hasVersion = Boolean(update.currentVersion?.trim())
   const version = update.currentVersion?.trim() || t('Unknown version')
   const label = update.shouldNotify
     ? t('Update available')
@@ -104,9 +105,15 @@ function AdminSystemUpdateAction(props: SystemUpdateActionProps) {
           )}
           aria-hidden='true'
         />
-        <span className='hidden max-w-32 truncate font-mono text-xs @min-[22rem]/system-brand:inline'>
-          {version}
-        </span>
+        {/* A build with no stamped version used to print the literal words
+         * "Unknown version" beside the wordmark, on the marketing header and in
+         * the console bar. A version nobody knows is not information: keep the
+         * affordance and its tooltip, drop the label. */}
+        {hasVersion ? (
+          <span className='hidden max-w-32 truncate font-mono text-xs @min-[22rem]/system-brand:inline'>
+            {version}
+          </span>
+        ) : null}
         {update.shouldNotify && (
           <Badge
             variant='secondary'
