@@ -100,7 +100,15 @@ function UnifiedTableView<TData>({
   const tableSizing = getTableSizing(props)
 
   return (
-    <div className={cn('bg-card', props.tableContainerClassName)}>
+    <div
+      className={cn(
+        // Short lists keep the head inside the table; set the same header
+        // colour the split-header path uses, so a pinned right column does not
+        // print a slightly darker head cell than its neighbours.
+        'bg-card [--table-header-bg:var(--table-header)] **:data-[slot=table-header]:bg-(--table-header-bg)',
+        props.tableContainerClassName
+      )}
+    >
       <Table className={props.tableClassName} style={tableSizing.style}>
         {tableSizing.colgroup}
         <DataTableHeader

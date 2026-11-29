@@ -55,7 +55,9 @@ export function BadgeListCell({
 }: BadgeListCellProps) {
   const { t } = useTranslation()
   if (items.length === 0) {
-    return <span className='text-muted-foreground text-xs'>-</span>
+    /* Em dash, like every other empty cell in the same row: the Tags column
+     * printed a hyphen while Sync policy beside it printed a dash. */
+    return <span className='text-muted-foreground text-xs'>—</span>
   }
 
   const showTooltip = items.length > max

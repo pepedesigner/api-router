@@ -501,7 +501,14 @@ function renderDesktop<TData>(
   }
 
   const isFetchingOnly = props.isFetching && !props.isLoading
-  const fixedHeight = props.fixedHeight !== false
+  /* A list only fills the viewport when it has enough rows to fill it. With
+   * three rows the plate used to stretch to the page height and print ~500px of
+   * empty paper between the last row and the pager, which reads as a loading
+   * failure. Below ten rows the plate ends with the data and the pager follows
+   * it. An explicit `fixedHeight` still wins. */
+  const rowsOnPage = props.table.getRowModel().rows.length
+  const fixedHeight =
+    props.fixedHeight === undefined ? rowsOnPage >= 10 : props.fixedHeight
 
   if (cardViewActive && viewMode === DATA_TABLE_VIEW_MODES.CARD) {
     return (

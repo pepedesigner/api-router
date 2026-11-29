@@ -61,6 +61,12 @@ export function SettingsFormGrid(props: SettingsFormGridProps) {
         '[&>[data-slot=form-item]]:min-w-0',
         'lg:[&>[data-slot=form-item]:has(textarea)]:col-span-2',
         'lg:[&>[data-slot=form-item]:has([data-slot=switch])]:col-span-2',
+        /* A paired form drops to one column when a textarea or a switch takes
+         * the full width. Without a rule the left and right edges moved twice
+         * down the same sheet and it read as a broken grid rather than a
+         * section change; a 2px rule declares it. */
+        'lg:[&>:has(textarea):not(:first-child)]:border-t-2 lg:[&>:has(textarea):not(:first-child)]:border-border lg:[&>:has(textarea):not(:first-child)]:pt-6',
+        'lg:[&>:has([data-slot=switch]):not(:first-child)]:border-t-2 lg:[&>:has([data-slot=switch]):not(:first-child)]:border-border lg:[&>:has([data-slot=switch]):not(:first-child)]:pt-6',
         props.className
       )}
     >
