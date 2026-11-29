@@ -34,7 +34,6 @@ export function SignIn() {
     <AuthLayout>
       <div className='w-full space-y-8'>
         <div className='space-y-2'>
-          <p className='t-overline text-muted-foreground'>{`(${t('Sign in')})`}</p>
           <h2 className='t-h2'>{t('Sign in')}</h2>
           {!status?.self_use_mode_enabled &&
             status?.register_enabled !== false && (

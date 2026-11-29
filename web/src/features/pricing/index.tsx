@@ -163,9 +163,6 @@ export function Pricing() {
       <div className='relative'>
         <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
           <header className='border-border mb-6 border-b pb-6 sm:mb-10'>
-            <p className='t-overline text-muted-foreground'>
-              {`(${t('Model Square')})`}
-            </p>
             <h1 className='t-h1 mt-2'>{t('Model Square')}</h1>
             <p className='t-body text-muted-foreground mt-3'>
               {t(

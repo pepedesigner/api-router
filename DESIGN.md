@@ -270,10 +270,10 @@ and every field on sign-in, sign-up, OTP and password reset is 44px. Controls on
 the same column share one height — a group combobox that grew to 79px beside
 36px inputs was reading as a different control.
 
-Every auth screen opens with the same masthead: `(Overline)` in `--muted` over an
-`.t-h2`, above a 2px head rule on the plate. The plate is anchored to a fixed top
-offset rather than centred, so the head rule lands on the same line on all of
-them and moving between sign-in and sign-up does not jump the form.
+Every auth screen opens with the same masthead: one `.t-h2` heading, above a 2px
+head rule on the plate. The plate is anchored to a fixed top offset rather than
+centred, so the head rule lands on the same line on all of them and moving
+between sign-in and sign-up does not jump the form.
 
 ### Tabs
 
@@ -294,7 +294,7 @@ Three shapes, and only three:
 | --- | --- | --- |
 | inline line | a list or table with no rows | one `.t-small` line in a `.poster-plate`, actions right-aligned on the same line |
 | section plate | a whole panel with nothing in it | `(Overline)` + `.t-h2` + one `.t-body` line at 64ch, anchored to the page margin |
-| printed sheet | a whole page with nothing in it (404, 403, About, no-preset) | overline, mono figure or `.t-h1`, 2px rule, copy at 64ch |
+| printed sheet | a whole page with nothing in it (404, 403, About, no-preset) | overline or mono figure, `.t-h1`/`.t-h2`, 2px rule, copy at 64ch |
 
 Centred empty states are not on the list. The About page and both error pages used
 to be a centred shadcn template (96px Construction glyph, 112px `404` in Inter

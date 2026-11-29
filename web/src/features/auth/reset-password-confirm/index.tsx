@@ -114,9 +114,6 @@ export function ResetPasswordConfirm({
     <AuthLayout>
       <div className='w-full space-y-8'>
         <div className='space-y-2'>
-          <p className='t-overline text-muted-foreground'>
-            ({t('Reset password')})
-          </p>
           <h2 className='t-h2'>{t('Reset password')}</h2>
           <p className='text-muted-foreground text-left text-sm sm:text-base'>
             {newPassword

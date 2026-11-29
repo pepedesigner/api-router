@@ -33,9 +33,6 @@ export function SignUp() {
     <AuthLayout>
       <div className='w-full space-y-8'>
         <div className='space-y-2'>
-          <p className='t-overline text-muted-foreground'>
-            {`(${t('Create an account')})`}
-          </p>
           <h2 className='t-h2'>{t('Create an account')}</h2>
           <p className='text-muted-foreground t-small'>
             {t('Already have an account?')}{' '}

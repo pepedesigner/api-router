@@ -33,7 +33,6 @@ function EmptyAboutState() {
 
   return (
     <div className='mx-auto max-w-6xl px-4 py-12 md:py-16'>
-      <p className='t-overline text-muted-foreground'>{`(${t('About')})`}</p>
       <h1 className='t-h1 mt-2'>{t('About')}</h1>
 
       <div className='border-rule mt-8 max-w-[64ch] border-t-2 pt-6'>

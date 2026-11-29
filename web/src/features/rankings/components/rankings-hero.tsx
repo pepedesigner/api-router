@@ -44,7 +44,6 @@ export function RankingsHero(props: RankingsHeroProps) {
   return (
     <section className='space-y-5'>
       <div className='space-y-2'>
-        <p className='t-overline text-muted-foreground'>{`(${t('Rankings')})`}</p>
         <h1 className='t-h1'>{t('Rankings')}</h1>
         <p className='t-body text-muted-foreground'>
           {t(
