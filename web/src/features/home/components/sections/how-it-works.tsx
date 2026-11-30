@@ -50,8 +50,8 @@ export function HowItWorks() {
   ]
 
   return (
-    <section className='border-border relative z-10 border-t px-6 py-16 md:py-24'>
-      <div className='mx-auto max-w-6xl'>
+    <section className='border-border relative z-10 border-t py-16 md:py-24'>
+      <div className='page-frame'>
         <AnimateInView className='mb-12'>
           <div className='poster-grid'>
             <p className='t-overline text-muted-foreground col-span-4 md:col-span-8 lg:col-span-3'>

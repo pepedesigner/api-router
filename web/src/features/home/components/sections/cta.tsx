@@ -40,9 +40,9 @@ export function CTA(props: CTAProps) {
     // the sheet. Type and rules are printed in sodium.
     <section
       data-surface='ink'
-      className='border-border relative z-10 overflow-hidden border-t-2 px-6 py-16 md:py-24'
+      className='border-border relative z-10 overflow-hidden border-t-2 py-16 md:py-24'
     >
-      <AnimateInView className='mx-auto max-w-6xl'>
+      <AnimateInView className='page-frame'>
         <div className='poster-grid'>
           <p className='t-overline col-span-4 md:col-span-8 lg:col-span-3'>
             ({t('Start')})

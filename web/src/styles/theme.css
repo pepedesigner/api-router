@@ -163,6 +163,11 @@ For commercial licensing, please contact support@quantumnous.com
    * current item, the hover stamp, links, chart 1 — and nowhere else. */
   --sodium: #c9168c;
 
+  /* One measure for every public sheet. The header and the page body read the
+   * same value, so the mark always sits on the content's own edge instead of
+   * floating in from it. Wide enough for a comparison table. */
+  --public-max-width: 1800px;
+
   /* Data swatches. Charts are the one place that may use the full set. */
   --poster-blue: #2370e8;
   --poster-pink: #d873b3;

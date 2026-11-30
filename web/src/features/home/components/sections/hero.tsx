@@ -80,8 +80,8 @@ export function Hero(props: HeroProps) {
   }
 
   return (
-    <section className='border-border relative z-10 border-b px-6 pt-16 pb-14 md:pt-20 md:pb-20'>
-      <div className='poster-grid mx-auto max-w-6xl items-start gap-y-12 lg:gap-y-0'>
+    <section className='border-border relative z-10 border-b pt-16 pb-14 md:pt-20 md:pb-20'>
+      <div className='poster-grid page-frame items-start gap-y-12 lg:gap-y-0'>
         {/* Left Column: Title, description, action buttons and application support */}
         <div className='col-span-4 flex flex-col items-start text-left md:col-span-8 lg:col-span-6'>
           {/* Top Pill Badge */}

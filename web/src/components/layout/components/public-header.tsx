@@ -202,16 +202,16 @@ export function PublicHeader(props: PublicHeaderProps) {
       <header className='pointer-events-none fixed inset-x-0 top-0 z-50'>
         <div
           className={cn(
-            'pointer-events-auto mx-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
-            scrolled ? 'max-w-7xl px-3 pt-2' : 'max-w-7xl px-4 pt-0 md:px-6'
+            'page-frame pointer-events-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            scrolled ? 'pt-2' : 'pt-0'
           )}
         >
           <nav
             className={cn(
               'flex items-center justify-between gap-2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               scrolled
-                ? 'bg-background h-12 border-b border-border pr-1.5 pl-3'
-                : 'h-16 px-2'
+                ? 'bg-background h-12 border-b border-border pr-1.5 pl-0'
+                : 'h-16'
             )}
           >
             {/* Logo */}

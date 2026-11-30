@@ -406,6 +406,17 @@ Add the class to `index.css` next to the existing ones and use it. Do not inline
 a one-off border or shadow in a feature component — if the vocabulary is missing
 a word, add the word.
 
+### The page frame
+
+Every public sheet is set on `.page-frame`: one measure (`--public-max-width`,
+1800px) and one gutter, read by both the header and the page body. The mark sits
+on the content's own left and right edge, never inset from it — a page that
+picks its own `max-w-*` is how the logo ended up centred over a table that ran to
+the screen edge. Inner blocks may still set a narrower reading measure (a hero
+column, a prose width); that is a measure *inside* the frame, not a second frame.
+Console pages are not framed this way: they are clamped by the
+`data-theme-content-layout` preset instead (§10).
+
 ### The one hard rule
 
 `--radius` is `0`. The whole `rounded-*` scale derives from it, so a stray

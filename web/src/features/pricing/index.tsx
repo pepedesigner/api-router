@@ -151,7 +151,7 @@ export function Pricing() {
   if (isLoading) {
     return (
       <PublicLayout showMainContainer={false}>
-        <div className='mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
+        <div className='page-frame pt-16 pb-8 sm:pt-20 sm:pb-10'>
           <LoadingSkeleton viewMode={viewMode} />
         </div>
       </PublicLayout>
@@ -161,7 +161,7 @@ export function Pricing() {
   return (
     <PublicLayout showMainContainer={false}>
       <div className='relative'>
-        <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
+        <PageTransition className='relative page-frame pt-16 pb-8 sm:pt-20 sm:pb-10'>
           <header className='border-border mb-6 border-b pb-6 sm:mb-10'>
             <h1 className='t-h1 mt-2'>{t('Model Square')}</h1>
             <p className='t-body text-muted-foreground mt-3'>

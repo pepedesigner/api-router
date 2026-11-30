@@ -32,7 +32,7 @@ function EmptyAboutState() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <div className='mx-auto max-w-6xl px-4 py-12 md:py-16'>
+    <div className='py-12 md:py-16'>
       <h1 className='t-h1 mt-2'>{t('About')}</h1>
 
       <div className='border-rule mt-8 max-w-[64ch] border-t-2 pt-6'>
@@ -171,7 +171,7 @@ export function About() {
 
   return (
     <PublicLayout>
-      <div className='mx-auto max-w-6xl px-4 py-8'>
+      <div className='py-8'>
         <RichContent
           mode='markdown'
           content={rawContent}

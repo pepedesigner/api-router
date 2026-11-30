@@ -1022,6 +1022,31 @@ For commercial licensing, please contact support@quantumnous.com
   background-color: transparent;
 }
 
+/* --- Page frame ----------------------------------------------------------
+ * One measure for every public sheet. The header and the page body both use
+ * it, so the mark shares the content's left and right edge instead of floating
+ * in from it. The gutter lives here as well, which is why a page never adds
+ * its own horizontal padding around this frame. Inner blocks may still set a
+ * narrower reading measure. */
+.page-frame {
+  width: 100%;
+  max-width: var(--public-max-width, 1800px);
+  margin-inline: auto;
+  padding-inline: var(--public-gutter, 1rem);
+}
+
+@media (min-width: 640px) {
+  .page-frame {
+    --public-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-frame {
+    --public-gutter: 2rem;
+  }
+}
+
 /* --- Stepped motion ------------------------------------------------------
  * Transitions run on steps() so motion registers like a plate impression
  * instead of an eased app animation. Suppressed under reduced-motion. */

@@ -106,7 +106,7 @@ export function Stats(_props: StatsProps) {
 
   return (
     <div className='relative z-10'>
-      <div className='border-border mx-auto grid max-w-6xl grid-cols-2 border-y-2 md:grid-cols-4'>
+      <div className='border-border page-frame grid grid-cols-2 border-y-2 md:grid-cols-4'>
         {stats.map((s) => (
           <div
             key={s.label}
