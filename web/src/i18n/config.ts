@@ -97,6 +97,13 @@ export async function initI18n(): Promise<void> {
       interpolation: {
         escapeValue: false, // not needed for react as it escapes by default
       },
+      // A catalogue arrives after `languageChanged` has already fired, so the
+      // store event is the only signal that the new strings are in: without it
+      // a switch renders the old language until the next reload.
+      react: {
+        bindI18n: 'languageChanged loaded',
+        bindI18nStore: 'added removed',
+      },
       detection: {
         // English is the site's own language: a first visit opens in English
         // whatever the browser asks for, and only an explicit pick — cached
