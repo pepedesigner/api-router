@@ -20,7 +20,7 @@ import i18n from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
 
-import { convertDetectedLanguage } from './languages'
+import { convertDetectedLanguage, toIntlLocale } from './languages'
 import en from './locales/en.json'
 
 /**
@@ -39,6 +39,8 @@ const localeLoaders: Record<string, () => Promise<LocaleModule>> = {
   fr: () => import('./locales/fr.json'),
   ru: () => import('./locales/ru.json'),
   ja: () => import('./locales/ja.json'),
+  ko: () => import('./locales/ko.json'),
+  es: () => import('./locales/es.json'),
   vi: () => import('./locales/vi.json'),
 }
 
@@ -88,7 +90,7 @@ export async function initI18n(): Promise<void> {
     .init({
       resources: { en },
       fallbackLng: 'en',
-      supportedLngs: ['en', 'zhCN', 'fr', 'ru', 'ja', 'vi', 'zhTW'],
+      supportedLngs: ['en', 'zhCN', 'zhTW', 'ja', 'ko', 'es', 'fr', 'ru', 'vi'],
       load: 'currentOnly',
       nsSeparator: false, // Allow literal colons in keys (e.g., URLs, labels)
       debug: import.meta.env.DEV,
@@ -96,7 +98,10 @@ export async function initI18n(): Promise<void> {
         escapeValue: false, // not needed for react as it escapes by default
       },
       detection: {
-        order: ['localStorage', 'navigator'],
+        // English is the site's own language: a first visit opens in English
+        // whatever the browser asks for, and only an explicit pick — cached
+        // here, or restored from the account's language setting — changes it.
+        order: ['localStorage'],
         caches: ['localStorage'],
         // Browsers report `zh-CN`/`zh-TW`/`zh`; map them onto our `zhCN`/`zhTW`
         // codes (non-Chinese codes pass through for normal supportedLngs matching).
@@ -104,10 +109,19 @@ export async function initI18n(): Promise<void> {
       },
     })
 
+  // The document has to name the language it is written in, and it can only be
+  // the BCP-47 tag, so the interface code goes through the same conversion the
+  // Intl formatters use.
+  const syncDocumentLanguage = (language: string) => {
+    document.documentElement.lang = toIntlLocale(language) ?? 'en'
+  }
+
   await ensureLocaleBundle(i18n.language)
+  syncDocumentLanguage(i18n.language)
   // Switching language later fetches that catalogue on demand; react-i18next
   // re-renders on the `added` event once the bundle lands.
   i18n.on('languageChanged', (language) => {
+    syncDocumentLanguage(language)
     void ensureLocaleBundle(language)
   })
 }

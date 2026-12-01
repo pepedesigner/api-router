@@ -16,14 +16,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+/**
+ * Every interface language, English first: it is the language the console and
+ * the public sheets open in, so it also heads the switcher.
+ */
 export const INTERFACE_LANGUAGE_OPTIONS = [
-  { code: 'zhCN', label: '简体中文' },
   { code: 'en', label: 'English' },
+  { code: 'zhCN', label: '简体中文' },
+  { code: 'zhTW', label: '繁體中文' },
+  { code: 'ja', label: '日本語' },
+  { code: 'ko', label: '한국어' },
+  { code: 'es', label: 'Español' },
   { code: 'fr', label: 'Français' },
   { code: 'ru', label: 'Русский' },
-  { code: 'ja', label: '日本語' },
   { code: 'vi', label: 'Tiếng Việt' },
-  { code: 'zhTW', label: '繁體中文' },
 ] as const
 
 export type InterfaceLanguageCode =
@@ -51,28 +57,38 @@ export function normalizeInterfaceLanguage(value?: string | null): string {
 }
 
 /**
- * Map a browser-detected locale onto the interface language codes this project
- * uses with i18next (`zhCN` / `zhTW`).
+ * Map a stored or detected locale onto one of our interface language codes.
  *
- * Browsers report standard BCP-47 tags (`zh-CN`, `zh-TW`, `zh-Hant`, `zh`, ...),
- * but `supportedLngs`/resources use the non-standard camelCase codes, so without
- * this mapping a Chinese browser would never match and fall back to English.
- * Non-Chinese codes are returned unchanged so i18next's own `supportedLngs`
- * matching still applies (e.g. `fr-FR` -> `fr`, `ja` -> `ja`).
+ * i18next resolves a regional tag itself only when its base is a listed
+ * language (`fr-FR` -> `fr`); the camelCase Chinese codes (`zhCN` / `zhTW`)
+ * never match on their own, so a Chinese browser used to fall back to English.
+ * The exact code, then its base subtag, are matched here instead — `ko-KR` ->
+ * `ko`, `es-419` -> `es`, `zh-Hant-TW` -> `zhTW` — and anything else is left
+ * alone so an unsupported language still falls back to English.
  */
 export function convertDetectedLanguage(value: string): string {
   const lower = value.trim().replaceAll('_', '-').toLowerCase()
-  if (!lower.startsWith('zh')) return value
-  if (
-    lower === 'zhtw' ||
-    lower === 'zh-tw' ||
-    lower === 'zh-hk' ||
-    lower === 'zh-mo' ||
-    lower.startsWith('zh-hant')
-  ) {
-    return 'zhTW'
+  if (lower.startsWith('zh')) {
+    if (
+      lower === 'zhtw' ||
+      lower === 'zh-tw' ||
+      lower === 'zh-hk' ||
+      lower === 'zh-mo' ||
+      lower.startsWith('zh-hant')
+    ) {
+      return 'zhTW'
+    }
+    return 'zhCN'
   }
-  return 'zhCN'
+  const exact = INTERFACE_LANGUAGE_OPTIONS.find(
+    (language) => language.code.toLowerCase() === lower
+  )
+  if (exact) return exact.code
+  const base = lower.split('-')[0]
+  const byBase = INTERFACE_LANGUAGE_OPTIONS.find(
+    (language) => language.code.toLowerCase() === base
+  )
+  return byBase?.code ?? value
 }
 
 /**

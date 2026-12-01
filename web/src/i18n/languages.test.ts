@@ -18,7 +18,12 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { describe, expect, test } from 'vitest'
 
-import { convertDetectedLanguage } from './languages'
+import {
+  INTERFACE_LANGUAGE_OPTIONS,
+  convertDetectedLanguage,
+  normalizeInterfaceLanguage,
+  toIntlLocale,
+} from './languages'
 
 describe('convertDetectedLanguage', () => {
   test('maps browser BCP-47 Chinese tags onto interface codes', () => {
@@ -41,9 +46,52 @@ describe('convertDetectedLanguage', () => {
     expect(convertDetectedLanguage('zhCN')).toBe('zhCN')
   })
 
-  test('passes non-Chinese values through unchanged', () => {
-    expect(convertDetectedLanguage('en')).toBe('en')
-    expect(convertDetectedLanguage('fr-FR')).toBe('fr-FR')
-    expect(convertDetectedLanguage('ja')).toBe('ja')
+  test('resolves a regional tag onto the catalogue that ships its language', () => {
+    expect(convertDetectedLanguage('fr-FR')).toBe('fr')
+    expect(convertDetectedLanguage('ko-KR')).toBe('ko')
+    expect(convertDetectedLanguage('es-419')).toBe('es')
+    expect(convertDetectedLanguage('en-US')).toBe('en')
+  })
+
+  test('leaves an unsupported language alone so i18next falls back to English', () => {
+    expect(convertDetectedLanguage('pt-BR')).toBe('pt-BR')
+  })
+
+  test('every listed interface language survives the stored-value round-trip', () => {
+    for (const language of INTERFACE_LANGUAGE_OPTIONS) {
+      expect(convertDetectedLanguage(language.code)).toBe(language.code)
+    }
+  })
+})
+
+describe('normalizeInterfaceLanguage', () => {
+  test('keeps every listed language as it is', () => {
+    for (const language of INTERFACE_LANGUAGE_OPTIONS) {
+      expect(normalizeInterfaceLanguage(language.code)).toBe(language.code)
+    }
+  })
+
+  test('falls back to English for an empty or unknown value', () => {
+    expect(normalizeInterfaceLanguage(undefined)).toBe('en')
+    expect(normalizeInterfaceLanguage(null)).toBe('en')
+    expect(normalizeInterfaceLanguage('')).toBe('en')
+    expect(normalizeInterfaceLanguage('pt-BR')).toBe('en')
+  })
+})
+
+describe('toIntlLocale', () => {
+  test('turns every interface language into a valid Intl tag', () => {
+    for (const language of INTERFACE_LANGUAGE_OPTIONS) {
+      const tag = toIntlLocale(language.code)
+      expect(tag).toBeTruthy()
+      expect(new Intl.NumberFormat(tag).resolvedOptions().locale).toBe(tag)
+    }
+  })
+
+  test('maps the camelCase Chinese codes and drops an unusable value', () => {
+    expect(toIntlLocale('zhCN')).toBe('zh-CN')
+    expect(toIntlLocale('zhTW')).toBe('zh-TW')
+    expect(toIntlLocale('not-a-locale-!!')).toBeUndefined()
+    expect(toIntlLocale(undefined)).toBeUndefined()
   })
 })
