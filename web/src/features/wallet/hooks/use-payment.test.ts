@@ -41,9 +41,30 @@ describe('payment amount routing', () => {
         calls.push('pancake')
         return { success: true, data: '4' }
       },
+      nowPayments: async () => {
+        calls.push('nowpayments')
+        return { success: true, data: '5' }
+      },
     })
 
     expect(amount).toBe(18.75)
     expect(calls).toEqual(['waffo:120'])
+  })
+
+  test('uses the NOWPayments amount calculator', async () => {
+    const calls: string[] = []
+    const amount = await requestPaymentAmount(25, PAYMENT_TYPES.NOWPAYMENTS, {
+      regular: async () => ({ success: true, data: '1' }),
+      stripe: async () => ({ success: true, data: '2' }),
+      waffo: async () => ({ success: true, data: '3' }),
+      waffoPancake: async () => ({ success: true, data: '4' }),
+      nowPayments: async (request) => {
+        calls.push(`nowpayments:${request.amount}`)
+        return { success: true, data: '25.00' }
+      },
+    })
+
+    expect(amount).toBe(25)
+    expect(calls).toEqual(['nowpayments:25'])
   })
 })

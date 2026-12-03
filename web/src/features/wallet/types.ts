@@ -59,6 +59,14 @@ export type WaffoPancakePaymentResponse = ApiResponse<
     }
   | string
 >
+export type NowPaymentsPaymentResponse = ApiResponse<
+  | {
+      checkout_url?: string
+      invoice_id?: string | number
+      order_id?: string
+    }
+  | string
+>
 
 /**
  * Creem product configuration
@@ -150,6 +158,10 @@ export interface TopupInfo {
   enable_waffo_pancake_topup?: boolean
   /** Minimum topup amount for Waffo Pancake */
   waffo_pancake_min_topup?: number
+  /** Whether NOWPayments topup is enabled */
+  enable_nowpayments_topup?: boolean
+  /** Minimum topup amount for NOWPayments */
+  nowpayments_min_topup?: number
   /** Whether redemption code usage is enabled */
   enable_redemption?: boolean
   /** Whether compliance confirmation has been completed */
@@ -200,6 +212,14 @@ export interface WaffoPaymentRequest {
  * Waffo Pancake payment request parameters
  */
 export interface WaffoPancakePaymentRequest {
+  /** Topup amount */
+  amount: number
+}
+
+/**
+ * NOWPayments payment request parameters
+ */
+export interface NowPaymentsPaymentRequest {
   /** Topup amount */
   amount: number
 }

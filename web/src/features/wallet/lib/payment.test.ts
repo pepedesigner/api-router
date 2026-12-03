@@ -21,6 +21,7 @@ import { describe, expect, test } from 'vitest'
 import { PAYMENT_TYPES } from '../constants'
 import {
   dispatchSelectedPayment,
+  isNowPaymentsPayment,
   isStripePayment,
   isWaffoPayment,
   isWaffoPancakePayment,
@@ -32,6 +33,8 @@ describe('payment type classification', () => {
     expect(isWaffoPayment(PAYMENT_TYPES.WAFFO_PANCAKE)).toBe(false)
     expect(isWaffoPancakePayment(PAYMENT_TYPES.WAFFO_PANCAKE)).toBe(true)
     expect(isWaffoPancakePayment(PAYMENT_TYPES.WAFFO)).toBe(false)
+    expect(isNowPaymentsPayment(PAYMENT_TYPES.NOWPAYMENTS)).toBe(true)
+    expect(isNowPaymentsPayment(PAYMENT_TYPES.STRIPE)).toBe(false)
     expect(isStripePayment(PAYMENT_TYPES.STRIPE)).toBe(true)
   })
 })
@@ -56,6 +59,10 @@ describe('payment dispatch', () => {
           calls.push('pancake')
           return false
         },
+        nowPayments: async () => {
+          calls.push('nowpayments')
+          return false
+        },
       }
     )
 
@@ -76,10 +83,35 @@ describe('payment dispatch', () => {
           return true
         },
         waffoPancake: async () => false,
+        nowPayments: async () => false,
       }
     )
 
     expect(success).toBe(false)
     expect(called).toBe(false)
+  })
+
+  test('routes NOWPayments through its hosted checkout processor', async () => {
+    const calls: string[] = []
+    const success = await dispatchSelectedPayment(
+      { name: 'NOWPayments', type: PAYMENT_TYPES.NOWPAYMENTS },
+      50,
+      null,
+      {
+        regular: async () => {
+          calls.push('regular')
+          return false
+        },
+        waffo: async () => false,
+        waffoPancake: async () => false,
+        nowPayments: async (amount) => {
+          calls.push(`nowpayments:${amount}`)
+          return true
+        },
+      }
+    )
+
+    expect(success).toBe(true)
+    expect(calls).toEqual(['nowpayments:50'])
   })
 })

@@ -53,6 +53,12 @@ const defaults: PaymentValues = {
   CreemWebhookSecret: '',
   CreemTestMode: false,
   CreemProducts: '[]',
+  NowPaymentsApiKey: '',
+  NowPaymentsIpnSecret: '',
+  NowPaymentsReturnURL: '',
+  NowPaymentsUnitPrice: 1,
+  NowPaymentsMinTopUp: 1,
+  NowPaymentsSandbox: false,
 }
 
 function PaymentFixture(props: { values: PaymentValues }) {

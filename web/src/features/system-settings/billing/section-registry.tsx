@@ -158,6 +158,12 @@ const BILLING_SECTIONS = [
           CreemWebhookSecret: settings.CreemWebhookSecret,
           CreemTestMode: settings.CreemTestMode,
           CreemProducts: settings.CreemProducts,
+          NowPaymentsApiKey: settings.NowPaymentsApiKey,
+          NowPaymentsIpnSecret: settings.NowPaymentsIpnSecret,
+          NowPaymentsReturnURL: settings.NowPaymentsReturnURL,
+          NowPaymentsUnitPrice: settings.NowPaymentsUnitPrice,
+          NowPaymentsMinTopUp: settings.NowPaymentsMinTopUp,
+          NowPaymentsSandbox: settings.NowPaymentsSandbox,
         }}
         waffoDefaultValues={{
           WaffoEnabled: settings.WaffoEnabled ?? false,

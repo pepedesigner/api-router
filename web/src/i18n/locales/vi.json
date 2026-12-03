@@ -7783,6 +7783,18 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom"
+    "Zoom": "Zoom",
+    "NOWPayments Gateway": "Cổng NOWPayments",
+    "Configuration for NOWPayments crypto payments": "Cấu hình thanh toán tiền mã hóa NOWPayments",
+    "Register this URL in NOWPayments → Settings → Payments → Instant payment notifications.": "Đăng ký URL này trong NOWPayments → Settings → Payments → Instant payment notifications.",
+    "NOWPayments Dashboard": "Bảng điều khiển NOWPayments",
+    "The Public Key shown in the NOWPayments dashboard is not the API key and is not used here.": "Public Key hiển thị trong bảng điều khiển NOWPayments không phải API key và không được dùng ở đây.",
+    "IPN Secret": "Mã bí mật IPN",
+    "Use the NOWPayments sandbox environment": "Dùng môi trường sandbox của NOWPayments",
+    "How much to charge for each US dollar of balance": "Số tiền thu cho mỗi đô la Mỹ số dư",
+    "Where buyers return after payment. Defaults to the wallet page.": "URL quay lại sau khi thanh toán. Mặc định là trang ví.",
+    "NOWPayments configuration is incomplete": "Cấu hình NOWPayments chưa đầy đủ",
+    "Payment callback address is not configured": "Địa chỉ callback thanh toán chưa được cấu hình",
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Tạo API key và mã bí mật IPN trong Settings → Payments rồi dán vào ô phía trên."
   }
 }

@@ -7783,6 +7783,18 @@
     "Zhipu": "智譜",
     "Zhipu GLM": "智譜GLM",
     "Zhipu V4": "智譜 V4",
-    "Zoom": "縮放"
+    "Zoom": "縮放",
+    "NOWPayments Gateway": "NOWPayments 閘道",
+    "Configuration for NOWPayments crypto payments": "NOWPayments 加密貨幣支付設定",
+    "Register this URL in NOWPayments → Settings → Payments → Instant payment notifications.": "在 NOWPayments → Settings → Payments → Instant payment notifications 中註冊此 URL。",
+    "NOWPayments Dashboard": "NOWPayments 主控台",
+    "The Public Key shown in the NOWPayments dashboard is not the API key and is not used here.": "NOWPayments 主控台顯示的 Public Key 不是 API Key，此處不使用。",
+    "IPN Secret": "IPN 金鑰",
+    "Use the NOWPayments sandbox environment": "使用 NOWPayments 沙盒環境",
+    "How much to charge for each US dollar of balance": "每 1 美元餘額收取多少金額",
+    "Where buyers return after payment. Defaults to the wallet page.": "支付完成後返回的位址。預設為錢包頁面。",
+    "NOWPayments configuration is incomplete": "NOWPayments 設定不完整",
+    "Payment callback address is not configured": "支付回呼位址未設定",
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "在 Settings → Payments 中建立 API Key 和 IPN 金鑰，然後貼到上方。"
   }
 }

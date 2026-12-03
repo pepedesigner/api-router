@@ -7783,6 +7783,18 @@
     "Zhipu": "Zhipu",
     "Zhipu GLM": "Zhipu GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "Zoom"
+    "Zoom": "Zoom",
+    "NOWPayments Gateway": "Passerelle NOWPayments",
+    "Configuration for NOWPayments crypto payments": "Configuration des paiements en cryptomonnaies NOWPayments",
+    "Register this URL in NOWPayments → Settings → Payments → Instant payment notifications.": "Enregistrez cette URL dans NOWPayments → Settings → Payments → Instant payment notifications.",
+    "NOWPayments Dashboard": "Tableau de bord NOWPayments",
+    "The Public Key shown in the NOWPayments dashboard is not the API key and is not used here.": "La Public Key affichée dans le tableau de bord NOWPayments n'est pas la clé API et n'est pas utilisée ici.",
+    "IPN Secret": "Secret IPN",
+    "Use the NOWPayments sandbox environment": "Utiliser l'environnement sandbox NOWPayments",
+    "How much to charge for each US dollar of balance": "Montant à facturer par dollar américain de solde",
+    "Where buyers return after payment. Defaults to the wallet page.": "URL de retour après paiement. Par défaut, la page du portefeuille.",
+    "NOWPayments configuration is incomplete": "La configuration NOWPayments est incomplète",
+    "Payment callback address is not configured": "L'adresse de callback de paiement n'est pas configurée",
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Créez la clé API et le secret IPN dans Settings → Payments, puis collez-les ci-dessus."
   }
 }

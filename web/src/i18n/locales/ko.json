@@ -7783,6 +7783,18 @@
     "Zhipu": "지푸",
     "Zhipu GLM": "지푸 GLM",
     "Zhipu V4": "Zhipu V4",
-    "Zoom": "줌"
+    "Zoom": "줌",
+    "NOWPayments Gateway": "NOWPayments 게이트웨이",
+    "Configuration for NOWPayments crypto payments": "NOWPayments 암호화폐 결제 설정",
+    "Register this URL in NOWPayments → Settings → Payments → Instant payment notifications.": "이 URL을 NOWPayments → Settings → Payments → Instant payment notifications에 등록하세요.",
+    "NOWPayments Dashboard": "NOWPayments 대시보드",
+    "The Public Key shown in the NOWPayments dashboard is not the API key and is not used here.": "NOWPayments 대시보드의 Public Key는 API 키가 아니며 여기서 사용되지 않습니다.",
+    "IPN Secret": "IPN 시크릿",
+    "Use the NOWPayments sandbox environment": "NOWPayments 샌드박스 환경 사용",
+    "How much to charge for each US dollar of balance": "잔액 1달러당 청구 금액",
+    "Where buyers return after payment. Defaults to the wallet page.": "결제 후 돌아갈 URL입니다. 기본값은 지갑 페이지입니다.",
+    "NOWPayments configuration is incomplete": "NOWPayments 설정이 불완전합니다",
+    "Payment callback address is not configured": "결제 콜백 주소가 설정되지 않았습니다",
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Settings → Payments에서 API 키와 IPN 시크릿을 만든 후 위에 붙여넣으세요."
   }
 }
