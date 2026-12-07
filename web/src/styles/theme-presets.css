@@ -30,11 +30,11 @@ For commercial licensing, please contact support@quantumnous.com
  * why the shared rule sits here instead of being repeated per preset.
  * ========================================================================== */
 [data-theme-preset] {
-  --stamp: var(--preset-accent, #1b5fc4);
+  --stamp: var(--preset-accent, #6d28d9);
 }
 
 .dark [data-theme-preset] {
-  --stamp: color-mix(in srgb, var(--preset-accent, #1b5fc4) 46%, #ffffff);
+  --stamp: color-mix(in srgb, var(--preset-accent, #6d28d9) 46%, #ffffff);
 }
 
 /* ── The house stamp (the default in theme.css) ────────────────────────── */
@@ -79,7 +79,7 @@ For commercial licensing, please contact support@quantumnous.com
 
 /* ── Deep lavender ─────────────────────────────────────────────────────── */
 [data-theme-preset='lavender-dream'] {
-  --preset-accent: #6d28d9;
+  --preset-accent: #8b5cf6;
 }
 
 /* ── Font axis ────────────────────────────────────────────────────────────

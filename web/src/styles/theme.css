@@ -161,7 +161,7 @@ For commercial licensing, please contact support@quantumnous.com
 
   /* The one accent. It appears where the product needs a marker — focus,
    * current item, the hover stamp, links, chart 1 — and nowhere else. */
-  --stamp: #1b5fc4;
+  --stamp: #6d28d9;
 
   /* One measure for every public sheet. The header and the page body read the
    * same value, so the mark always sits on the content's own edge instead of
@@ -280,7 +280,7 @@ For commercial licensing, please contact support@quantumnous.com
   color-scheme: dark;
   /* Surface: ink — the same sheet printed in reverse. Paper becomes type,
      ink becomes the stock, and the accent lifts so it still reads. */
-  --stamp: #5ea0ff;
+  --stamp: #a78bfa;
   --background: var(--ink-ground);
   --foreground: #f5f2ec;
 

@@ -842,7 +842,7 @@ For commercial licensing, please contact support@quantumnous.com
   --rule-color: #6f6a61;
 
   /* Inverted stock: paper becomes the type, ink becomes the ground. */
-  --stamp: #5ea0ff;
+  --stamp: #a78bfa;
   --background: var(--ink-ground);
   --foreground: #f5f2ec;
   --card: var(--ink-raised);

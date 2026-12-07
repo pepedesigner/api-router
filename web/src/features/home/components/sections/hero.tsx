@@ -162,7 +162,7 @@ export function Hero(props: HeroProps) {
               </span>
               <p className='text-muted-foreground text-xs leading-relaxed'>
                 {t(
-                  'Supports one-click configuration and perfectly adapts to NewAPI multi-protocol configuration.'
+                  'Supports one-click configuration and adapts to the gateway multi-protocol setup.'
                 )}
               </p>
             </div>

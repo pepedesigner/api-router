@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./docs/images/mark.png" width="88" alt="The API Router mark: a rounded ink tile with a stencilled A and an ink-blue crossbar">
+<img src="./docs/images/mark.png" width="88" alt="The API Router mark: a rounded ink tile with a stencilled A and a violet crossbar">
 
 # API Router
 
@@ -28,13 +28,13 @@ ink type, hairline rules, one accent stamp and two typefaces.
 ## Screenshots
 
 The marketing sheet and the operator console share one language: warm paper,
-ink type, hairline rules, one ink-blue accent stamp, and two typefaces. Screens
-below predate the current palette and corner radius; the structure is unchanged.
+ink type, hairline rules, one violet accent stamp and two typefaces. Screens
+below are from this tree; API keys are redacted.
 
 | | |
 | --- | --- |
 | ![Landing page](./docs/images/landing.png) | ![API keys](./docs/images/console-keys.png) |
-| **Landing** — paper stock, one accent, the rules carry the structure | **API keys** — a ruled table: 2px header rule, hairline rows, tabular numerals |
+| **Landing** — paper stock, one accent, the rules carry the structure | **API keys** — a ruled table: 2px header rule, hairline rows, tabular numerals, redacted keys |
 
 | |
 | --- |
@@ -90,7 +90,7 @@ tabular, so columns of quotas line up like a specimen sheet.
 
 <p align="center"><img src="./docs/images/mark.png" width="56" alt="The API Router mark"></p>
 
-The logo is a rounded ink tile with an **A** stencilled out of it and an ink-blue
+The logo is a rounded ink tile with an **A** stencilled out of it and a violet
 crossbar that keeps the counter open even at 16px in a browser tab.
 
 - **Cut, not drawn.** The letter is negative space inside the tile, so it never

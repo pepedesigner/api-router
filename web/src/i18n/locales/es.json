@@ -6392,7 +6392,7 @@
     "Supported variables": "Variables admitidas",
     "Supports `-thinking`, `-thinking-": "Soporta `-pensamiento`, `-pensamiento-",
     "Supports HTML markup or iframe embedding. Enter HTML code directly, or provide a complete URL to automatically embed it as an iframe.": "Admite marcado HTML o incrustación de iframe. Ingrese el código HTML directamente o proporcione una URL completa para incrustarlo automáticamente como un iframe.",
-    "Supports one-click configuration and perfectly adapts to NewAPI multi-protocol configuration.": "Admite configuración con un solo clic y se adapta perfectamente a la configuración multiprotocolo NewAPI.",
+    "Supports one-click configuration and adapts to the gateway multi-protocol setup.": "Admite configuración con un solo clic y se adapta perfectamente a la configuración multiprotocolo de la pasarela.",
     "Supports plugin extensions": "Admite extensiones de complementos",
     "Supports PNG, JPG, SVG, or WebP. Recommended size: 128×128 or smaller.": "Admite PNG, JPG, SVG o WebP. Tamaño recomendado: 128×128 o menor.",
     "Surprise me": "sorpréndeme",

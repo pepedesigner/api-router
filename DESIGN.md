@@ -39,7 +39,7 @@ Everything is printed on one of three stocks. Nothing else exists.
 | page (paper) | `#FBFAF8` warm white | The ground of every page, marketing and console alike. |
 | panel (raised paper) | `#FFFFFF` white | Cards, plates, tables, inputs, popovers — pinned onto the page. |
 | ink | `#141312` | Type and rules; the footer, the closing call-to-action, primary buttons. |
-| stamp | `#1B5FC4` | The one accent. A plate, a focus ring, the current nav item. |
+| stamp | `#6D28D9` | The one accent. A plate, a focus ring, the current nav item. |
 
 ```html
 <section data-surface="ink">
@@ -71,7 +71,7 @@ decorative hues in one table row is what "ugly" looked like.
 | `--paper` | `#FBFAF8` | The page ground |
 | `--paper-raised` | `#FFFFFF` | Panels |
 | `--ink` | `#141312` | Type, rules, primary plates |
-| `--stamp` | `#1B5FC4` | The accent: focus ring, current nav item, hover stamp, links |
+| `--stamp` | `#6D28D9` | The accent: focus ring, current nav item, hover stamp, links |
 | `--poster-blue` | `#2370E8` | Chart 1 |
 | `--poster-pink` | `#D873B3` | Chart 2 |
 | `--poster-lavender` | `#A98BF7` | Chart 3 |
@@ -357,7 +357,7 @@ cut out of it, and the accent in the crossbar.
 ```
 ╭─────────────╮   tile      #141312  (ink)
 │▓▓░░░░░░░░░░░│   letter    #FBFAF8  (paper, negative space)
-│▓▓░░░╭───╮░░░│   crossbar  #1B5FC4  (the one accent)
+│▓▓░░░╭───╮░░░│   crossbar  #6D28D9  (the one accent)
 │▓▓░░░╰───╯░░░│
 │▓▓░░░░░░░░░░░│
 ╰─────────────╯
@@ -366,9 +366,9 @@ cut out of it, and the accent in the crossbar.
 | Property | Value |
 | --- | --- |
 | Grid | 24 × 24 |
-| Tile | `rect 24×24`, corner radius `4.5` |
-| Letter | `M12 4.2 19 20H15.4L13.9 16.6H10.1L8.6 20H5Z M12 8.6 13.4 13.8H10.6Z`, subtracted (`fill-rule: evenodd`) |
-| Crossbar | `rect x=10.1 y=14.6 w=3.8 h=2` |
+| Tile | `rect 24×24`, corner radius `5` |
+| Letter | `M12 3.4 19.6 20.2H15.1L13.6 16.6H10.4L8.9 20.2H4.4Z M12 10.4 13.1 14.4H10.9Z`, subtracted (`fill-rule: evenodd`) |
+| Crossbar | `rect x=8.9 y=16.4 w=6.2 h=2.4` |
 | Tile fill | `currentColor` — inverts on ink surfaces |
 | Letter fill | `var(--background)` — the surface shows through the stencil |
 | Crossbar fill | `var(--stamp)` — the single accent; every preset reprints it |

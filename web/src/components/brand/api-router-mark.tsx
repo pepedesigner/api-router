@@ -64,13 +64,13 @@ export function ApiRouterMark({
       focusable='false'
     >
       {title ? <title id={titleId}>{title}</title> : null}
-      <rect width='24' height='24' rx='4.5' fill='currentColor' />
+      <rect width='24' height='24' rx='5' fill='currentColor' />
       <path
-        d='M12 4.2 19 20H15.4L13.9 16.6H10.1L8.6 20H5Z M12 8.6 13.4 13.8H10.6Z'
+        d='M12 3.4 19.6 20.2H15.1L13.6 16.6H10.4L8.9 20.2H4.4Z M12 10.4 13.1 14.4H10.9Z'
         fill='var(--background)'
         fillRule='evenodd'
       />
-      <rect x='10.1' y='14.6' width='3.8' height='2' fill='var(--stamp)' />
+      <rect x='8.9' y='16.4' width='6.2' height='2.4' fill='var(--stamp)' />
     </svg>
   )
 }

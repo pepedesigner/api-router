@@ -34,9 +34,9 @@ const PRESET_PAPER = '#FBFAF8'
 export const THEME_PRESETS = [
   {
     value: 'default',
-    name: 'Signal',
-    // The house stamp: an ink-blue plate on paper.
-    swatches: [PRESET_PAPER, '#1B5FC4'],
+    name: 'Iris',
+    // The house stamp: a violet plate on paper.
+    swatches: [PRESET_PAPER, '#6D28D9'],
   },
   {
     value: 'rose-garden',
@@ -81,7 +81,7 @@ export const THEME_PRESETS = [
   {
     value: 'lavender-dream',
     name: 'Lavender',
-    swatches: [PRESET_PAPER, '#6D28D9'],
+    swatches: [PRESET_PAPER, '#8B5CF6'],
   },
 ] as const
 
