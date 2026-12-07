@@ -33,7 +33,7 @@ function Switch({
       data-size={size}
       className={cn(
         /* A printed toggle, not a phone switch. Off is a hairline track with an ink
-         * square at the left; on is a solid ink track with a paper square at the
+         * knob at the left; on is a solid ink track with a paper knob at the
          * right. Both states are unmistakable, and the control is 20px tall so it
          * sits in the same rhythm as the 36-44px inputs beside it. */
         'peer group/switch focus-visible:outline-ring aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 data-checked:border-foreground data-checked:bg-foreground data-unchecked:border-input data-unchecked:bg-card relative inline-flex shrink-0 items-center rounded-md border transition-colors after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:outline-3 focus-visible:outline-offset-1 aria-invalid:outline-3 aria-invalid:outline-offset-1 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-5 data-[size=default]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-7',

@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils'
 const buttonVariants = cva(
   [
     // Poster button: a plate of solid ink, no shadow, no glow.
-    // The hover signal is a hard-edged blue stamp that wipes in from the left
+    // The hover signal is a hard-edged stamp that wipes in from the left
     // (see .poster-wipe in styles/index.css) rather than a colour fade.
     'group/button relative inline-flex shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors select-none',
     'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
@@ -37,7 +37,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Solid ink. On hover it becomes a blue plate with paper type.
+        // Solid ink. On hover it becomes a stamp plate with paper type.
         default:
           'poster-wipe bg-primary text-primary-foreground hover:text-paper',
         // Hairline rectangle that inverts to solid ink on hover.

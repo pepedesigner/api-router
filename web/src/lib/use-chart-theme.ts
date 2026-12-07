@@ -25,7 +25,7 @@ import {
 } from '@/lib/chart-theme'
 
 /**
- * Lazy-load VChart's `ThemeManager`, register the Sodium poster themes and make
+ * Lazy-load VChart's `ThemeManager`, register the poster themes and make
  * the one matching the resolved app theme current. Returns the theme name to
  * pass to `<VChart spec={{ theme }}>`, plus flags so consumers can defer chart
  * rendering until the theme is ready.

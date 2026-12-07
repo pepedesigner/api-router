@@ -279,10 +279,7 @@ function PresetConfig() {
                 aria-hidden='true'
                 className='absolute inset-0 rounded-md'
                 style={{
-                  background:
-                    preset.value === 'default'
-                      ? 'linear-gradient(135deg, oklch(0.68 0.2 25) 0%, oklch(0.8 0.17 85) 25%, oklch(0.72 0.18 155) 50%, oklch(0.66 0.19 245) 75%, oklch(0.68 0.2 315) 100%)'
-                      : `linear-gradient(135deg, ${preset.swatches[0]} 0%, ${preset.swatches[1] ?? preset.swatches[0]} 100%)`,
+                  background: `linear-gradient(135deg, ${preset.swatches[0]} 0%, ${preset.swatches[1] ?? preset.swatches[0]} 100%)`,
                 }}
               />
               <CircleCheck
@@ -385,12 +382,12 @@ const RADIUS_OPTIONS: {
   // CSS border-radius value used to render the visual preview corner.
   preview: string
 }[] = [
-  { value: 'default', label: 'Auto', preview: '1rem' },
+  { value: 'default', label: 'Auto', preview: '0.5rem' },
   { value: 'none', label: '0', preview: '0' },
-  { value: 'sm', label: '0.3', preview: '0.3rem' },
-  { value: 'md', label: '0.5', preview: '0.5rem' },
-  { value: 'lg', label: '0.75', preview: '0.75rem' },
-  { value: 'xl', label: '1.0', preview: '1rem' },
+  { value: 'sm', label: '0.15', preview: '0.15rem' },
+  { value: 'md', label: '0.3', preview: '0.3rem' },
+  { value: 'lg', label: '0.5', preview: '0.5rem' },
+  { value: 'xl', label: '0.75', preview: '0.75rem' },
 ]
 
 function RadiusConfig() {

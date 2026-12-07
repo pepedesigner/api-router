@@ -279,7 +279,7 @@ database volume) so state survives redeployment.
 API Router stands on the work of the [New API](https://github.com/QuantumNous/new-api)
 and [One API](https://github.com/songquanpeng/one-api) projects: the Go relay,
 channel abstraction, billing engine and operator tooling originate there. The
-Sodium interface layer, the `web/` console and its design system are the work of
+interface layer, the `web/` console and its design system are the work of
 this repository.
 
 Licensed under the **GNU Affero General Public License v3.0** — see

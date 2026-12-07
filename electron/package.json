@@ -1,5 +1,5 @@
 {
-  "name": "new-api-electron",
+  "name": "api-router-electron",
   "version": "1.0.0",
   "description": "API Router - AI gateway desktop application",
   "main": "main.js",

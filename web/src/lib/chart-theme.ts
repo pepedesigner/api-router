@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 /**
- * VChart themes for the Sodium design system.
+ * VChart themes for the design system.
  *
  * VChart ships its own `light` / `dark` palettes, which are a different colour
  * language from the poster swatches. Charts therefore sit outside the design

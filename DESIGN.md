@@ -209,7 +209,7 @@ panel.
 
 ### Buttons
 
-A right-angled plate. Primary is solid ink; on hover a hard-edged blue stamp
+A rounded plate. Primary is solid ink; on hover a hard-edged stamp
 wipes in from the left using `.poster-wipe` (`steps(6)`, 220ms). Outline inverts
 to solid ink on hover. No scale, no shadow, no glow. Pressing translates 1px.
 

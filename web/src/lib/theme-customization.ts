@@ -32,57 +32,17 @@ For commercial licensing, please contact support@quantumnous.com
 const PRESET_PAPER = '#FBFAF8'
 
 export const THEME_PRESETS = [
-  {
-    value: 'default',
-    name: 'Iris',
-    // The house stamp: a violet plate on paper.
-    swatches: [PRESET_PAPER, '#6D28D9'],
-  },
-  {
-    value: 'rose-garden',
-    name: 'Rose',
-    swatches: [PRESET_PAPER, '#B23A6A'],
-  },
-  {
-    value: 'anthropic',
-    name: 'Clay',
-    swatches: [PRESET_PAPER, '#B04A24'],
-  },
-  {
-    value: 'simple-large',
-    name: 'Ink blue',
-    swatches: [PRESET_PAPER, '#1B5FC4'],
-  },
-  {
-    value: 'underground',
-    name: 'Violet',
-    swatches: [PRESET_PAPER, '#6D4AA8'],
-  },
-  {
-    value: 'lake-view',
-    name: 'Teal',
-    swatches: [PRESET_PAPER, '#0E7C6B'],
-  },
-  {
-    value: 'sunset-glow',
-    name: 'Burnt orange',
-    swatches: [PRESET_PAPER, '#C2410C'],
-  },
-  {
-    value: 'forest-whisper',
-    name: 'Forest',
-    swatches: [PRESET_PAPER, '#1F6B4A'],
-  },
-  {
-    value: 'ocean-breeze',
-    name: 'Cobalt',
-    swatches: [PRESET_PAPER, '#1D4ED8'],
-  },
-  {
-    value: 'lavender-dream',
-    name: 'Lavender',
-    swatches: [PRESET_PAPER, '#8B5CF6'],
-  },
+  // The house stamp: a violet plate on paper.
+  { value: 'default', swatches: [PRESET_PAPER, '#6D28D9'] },
+  { value: 'rose-garden', swatches: [PRESET_PAPER, '#B23A6A'] },
+  { value: 'anthropic', swatches: [PRESET_PAPER, '#B04A24'] },
+  { value: 'simple-large', swatches: [PRESET_PAPER, '#1B5FC4'] },
+  { value: 'underground', swatches: [PRESET_PAPER, '#6D4AA8'] },
+  { value: 'lake-view', swatches: [PRESET_PAPER, '#0E7C6B'] },
+  { value: 'sunset-glow', swatches: [PRESET_PAPER, '#C2410C'] },
+  { value: 'forest-whisper', swatches: [PRESET_PAPER, '#1F6B4A'] },
+  { value: 'ocean-breeze', swatches: [PRESET_PAPER, '#1D4ED8'] },
+  { value: 'lavender-dream', swatches: [PRESET_PAPER, '#8B5CF6'] },
 ] as const
 
 export type ThemePreset = (typeof THEME_PRESETS)[number]['value']
@@ -93,9 +53,9 @@ export type ContentLayout = 'full' | 'centered'
 /**
  * Font axis for the theme.
  *
- * - `default` — use the browser's sans-serif unless the active preset
- *   specifies its own font (Anthropic uses serif).
- * - `sans` — explicitly use Public Sans.
+ * - `default` — follow the active preset's face (Public Sans, or serif for
+ *   the Anthropic preset).
+ * - `sans` — opt into the browser's own sans instead of the product face.
  * - `serif` — use Lora + CJK fallbacks. Monospace contexts keep their
  *   own family via Tailwind preflight and `.font-mono`.
  */

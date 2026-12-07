@@ -221,7 +221,7 @@ export function ViewLogsDialog({
           {t('Deployment logs')}
         </>
       }
-      contentClassName='flex h-[calc(100dvh-2rem)] flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-md max-sm:p-4 sm:h-[80vh] sm:max-w-4xl'
+      contentClassName='flex h-[calc(100dvh-2rem)] flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:p-4 sm:h-[80vh] sm:max-w-4xl'
       titleClassName='flex items-center gap-2'
       contentHeight='min(72vh, 720px)'
       bodyClassName='space-y-4'

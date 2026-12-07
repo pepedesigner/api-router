@@ -32,6 +32,7 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
@@ -317,7 +318,7 @@ export function EmailSettingsSection({
                         {...field}
                         autoComplete='off'
                         disabled={isSaving}
-                        placeholder='New API'
+                        placeholder={DEFAULT_SYSTEM_NAME}
                       />
                     </FormControl>
                     <FormDescription>
@@ -546,7 +547,7 @@ export function EmailSettingsSection({
                     <FormControl>
                       <Input
                         autoComplete='off'
-                        placeholder={t('New API &lt;noreply@example.com&gt;')}
+                        placeholder={t('noreply@example.com')}
                         {...field}
                         onChange={(event) => field.onChange(event.target.value)}
                       />

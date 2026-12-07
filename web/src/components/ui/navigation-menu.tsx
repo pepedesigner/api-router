@@ -174,7 +174,7 @@ function NavigationMenuIndicator({
       )}
       {...props}
     >
-      <div className='bg-border border-border relative top-[60%] h-2 w-2 rotate-45 rounded-md border' />
+      <div className='bg-border border-border relative top-[60%] h-2 w-2 rotate-45 rounded-none border' />
     </NavigationMenuPrimitive.Icon>
   )
 }
