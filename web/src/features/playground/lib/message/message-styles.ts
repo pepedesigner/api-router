@@ -42,7 +42,7 @@ export function getMessageContentStyles() {
     // Assistant response: flat reading surface using the active UI font axis.
     'group-[.is-assistant]:bg-transparent',
     'group-[.is-assistant]:p-0',
-    'group-[.is-assistant]:rounded-none',
+    'group-[.is-assistant]:rounded-md',
     'group-[.is-assistant]:overflow-visible',
     'group-[.is-assistant]:[font-family:var(--font-body)]',
     'group-[.is-assistant]:text-foreground/90',

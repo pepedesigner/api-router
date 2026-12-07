@@ -19,10 +19,9 @@ For commercial licensing, please contact support@quantumnous.com
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-/* Poster faces: Inter Tight for structure, JetBrains Mono for every numeral,
+/* Poster faces: Public Sans for structure, JetBrains Mono for every numeral,
  * quota and token count. Self-hosted so the grid metrics never shift on a
  * cold cache. */
-@import '@fontsource-variable/inter-tight';
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/public-sans';
 /* Editorial serif (Lora) backing the `serif` font axis and the Anthropic
@@ -800,22 +799,22 @@ For commercial licensing, please contact support@quantumnous.com
   color: var(--fg);
 }
 
-[data-surface='sodium'] {
+[data-surface='stamp'] {
   /* The accent plate. The only surface that is a colour, and it is small:
    * a brand block, a callout, a stat. Type on it is paper. */
-  --bg: var(--sodium);
+  --bg: var(--stamp);
   --fg: var(--paper-raised);
-  --rule-color: color-mix(in srgb, var(--paper-raised) 55%, var(--sodium));
+  --rule-color: color-mix(in srgb, var(--paper-raised) 55%, var(--stamp));
 
   --foreground: var(--paper-raised);
-  --card: color-mix(in srgb, var(--paper-raised) 12%, var(--sodium));
+  --card: color-mix(in srgb, var(--paper-raised) 12%, var(--stamp));
   --card-foreground: var(--paper-raised);
   --popover: var(--paper-raised);
   --popover-foreground: var(--ink);
-  --muted: color-mix(in srgb, var(--paper-raised) 18%, var(--sodium));
-  --muted-foreground: color-mix(in srgb, var(--paper-raised) 78%, var(--sodium));
-  --border: color-mix(in srgb, var(--paper-raised) 55%, var(--sodium));
-  --input: color-mix(in srgb, var(--paper-raised) 70%, var(--sodium));
+  --muted: color-mix(in srgb, var(--paper-raised) 18%, var(--stamp));
+  --muted-foreground: color-mix(in srgb, var(--paper-raised) 78%, var(--stamp));
+  --border: color-mix(in srgb, var(--paper-raised) 55%, var(--stamp));
+  --input: color-mix(in srgb, var(--paper-raised) 70%, var(--stamp));
 }
 
 [data-surface='paper'] {
@@ -843,7 +842,7 @@ For commercial licensing, please contact support@quantumnous.com
   --rule-color: #6f6a61;
 
   /* Inverted stock: paper becomes the type, ink becomes the ground. */
-  --sodium: #ff64b4;
+  --stamp: #5ea0ff;
   --background: var(--ink-ground);
   --foreground: #f5f2ec;
   --card: var(--ink-raised);
@@ -861,7 +860,7 @@ For commercial licensing, please contact support@quantumnous.com
   --border: #2f2b26;
   --rule: #6f6a61;
   --input: #443e36;
-  --ring: var(--sodium);
+  --ring: var(--stamp);
 }
 
 /* --- Rules ---------------------------------------------------------------
@@ -1061,7 +1060,7 @@ For commercial licensing, please contact support@quantumnous.com
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--sodium);
+  background-color: var(--stamp);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -1129,9 +1128,10 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 /* --- Plate --------------------------------------------------------------
- * A framed paper panel: 1px ink rule, no radius, no shadow. */
+ * A framed paper panel: 1px ink rule, the shared radius, no shadow. */
 .poster-plate {
   border: 1px solid var(--border);
   background-color: var(--card);
   color: var(--card-foreground);
+  border-radius: var(--radius-md);
 }

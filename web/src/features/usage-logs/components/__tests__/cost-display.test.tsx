@@ -142,7 +142,7 @@ describe('log cost display', () => {
     /* A numeral never gets its own frame: a bordered bubble around every cost
      * made each value size itself, so no two decimal points lined up. */
     expect(amount.closest('[data-slot="status-badge"]')).toHaveClass(
-      'rounded-none',
+      'rounded-md',
       'tabular-nums',
       'font-mono'
     )

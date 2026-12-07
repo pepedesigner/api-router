@@ -388,8 +388,8 @@ export function SyncWizardDialog(props: {
             aria-current={step === index ? 'step' : undefined}
             className={
               step === index
-                ? 'border-primary bg-primary/5 rounded-none border p-2 text-sm font-medium'
-                : 'text-muted-foreground rounded-none border p-2 text-sm'
+                ? 'border-primary bg-primary/5 rounded-md border p-2 text-sm font-medium'
+                : 'text-muted-foreground rounded-md border p-2 text-sm'
             }
           >
             {index + 1}. {t(label)}

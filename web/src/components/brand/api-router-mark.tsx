@@ -20,7 +20,7 @@ import { useId } from 'react'
 
 import { cn } from '@/lib/utils'
 
-type PeperouterMarkProps = {
+type ApiRouterMarkProps = {
   /** Rendered edge length in px. The mark is drawn on a 24-unit square. */
   size?: number
   /** Accessible name. Omit when the mark sits next to the wordmark. */
@@ -29,27 +29,27 @@ type PeperouterMarkProps = {
 }
 
 /**
- * The Peperouter mark: a printed tile with a stencilled **P**.
+ * The API Router mark: a stencilled **A** on a rounded plate, its crossbar
+ * stamped in the accent.
  *
- * The construction is the interface's own rules applied to a letterform:
+ * The construction follows the interface's own rules:
  *
- *   1. A square plate. Zero radius, no gradient, no glow.
- *   2. The letter is *cut out* of the plate rather than drawn on it, so the
- *      counter and the bowl stay open at 16px — where a stroked bold P closes
- *      up into a blob.
- *   3. The stem is the one accent. A single 4-unit bar of `--sodium`, the same
- *      colour that marks the current nav item inside the product.
+ *   1. A rounded tile — the same corner the rest of the product carries.
+ *   2. The letter is *cut out* of the tile rather than drawn on it, so the
+ *      counter stays open at 16px.
+ *   3. The crossbar is the one accent, drawn in `--stamp` — the same colour
+ *      that marks focus and the current nav item.
  *
  * The plate is `currentColor` and the letter is `--background`, so on paper the
  * mark is an ink tile with a paper letter, and on ink stock (the footer) it
  * inverts by itself — one asset, both stocks, and every accent preset
  * reprints it.
  */
-export function PeperouterMark({
+export function ApiRouterMark({
   size = 24,
   title,
   className,
-}: PeperouterMarkProps) {
+}: ApiRouterMarkProps) {
   const titleId = useId()
 
   return (
@@ -64,13 +64,13 @@ export function PeperouterMark({
       focusable='false'
     >
       {title ? <title id={titleId}>{title}</title> : null}
-      <rect width='24' height='24' fill='currentColor' />
+      <rect width='24' height='24' rx='4.5' fill='currentColor' />
       <path
-        d='M6 3H19V13H10V21H6Z M12 5H17V11H12Z'
+        d='M12 4.2 19 20H15.4L13.9 16.6H10.1L8.6 20H5Z M12 8.6 13.4 13.8H10.6Z'
         fill='var(--background)'
         fillRule='evenodd'
       />
-      <rect x='6' y='3' width='4' height='18' fill='var(--sodium)' />
+      <rect x='10.1' y='14.6' width='3.8' height='2' fill='var(--stamp)' />
     </svg>
   )
 }

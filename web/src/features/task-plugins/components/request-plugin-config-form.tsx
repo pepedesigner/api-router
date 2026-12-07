@@ -72,7 +72,7 @@ export function RequestPluginConfigForm(props: RequestPluginConfigFormProps) {
   }
 
   return (
-    <div className='divide-y rounded-none border'>
+    <div className='divide-y rounded-md border'>
       {entries.map(([name, field]) => {
         // A hidden field keeps its value for when it shows again.
         if (!requestPluginFieldVisible(field, properties, props.draft)) {

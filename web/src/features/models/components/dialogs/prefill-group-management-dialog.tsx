@@ -398,7 +398,7 @@ export function PrefillGroupManagementDialog({
         )}
         contentClassName={cn(
           'w-[calc(100vw-2rem)] sm:max-w-[52rem]',
-          isMobile && 'max-w-none rounded-none'
+          isMobile && 'max-w-none rounded-md'
         )}
         titleClassName='flex flex-wrap items-center gap-2 text-lg'
         descriptionClassName='text-sm leading-relaxed'
@@ -408,7 +408,7 @@ export function PrefillGroupManagementDialog({
           isMobile && 'pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]'
         )}
       >
-        <div className='bg-muted/30 flex flex-wrap items-center justify-between gap-3 rounded-none border p-2 text-sm'>
+        <div className='bg-muted/30 flex flex-wrap items-center justify-between gap-3 rounded-md border p-2 text-sm'>
           <div className='flex flex-wrap items-center gap-2'>
             <Button size='sm' onClick={onCreateGroup}>
               <Plus className='mr-2 h-4 w-4' />

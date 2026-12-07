@@ -1,8 +1,8 @@
-# The Sodium design system
+# The design system
 
 > A Swiss / international-poster language for a dense operator console.
 > Two stocks — paper and ink — one accent stamp, two line weights, two
-> typefaces, zero radius.
+> typefaces, one shared radius.
 
 This document is the contract. If a change makes the interface less like a
 printed sheet and more like a dashboard, it is the wrong change, regardless of
@@ -39,7 +39,7 @@ Everything is printed on one of three stocks. Nothing else exists.
 | page (paper) | `#FBFAF8` warm white | The ground of every page, marketing and console alike. |
 | panel (raised paper) | `#FFFFFF` white | Cards, plates, tables, inputs, popovers — pinned onto the page. |
 | ink | `#141312` | Type and rules; the footer, the closing call-to-action, primary buttons. |
-| stamp | `#C9168C` | The one accent. A plate, a focus ring, the current nav item. |
+| stamp | `#1B5FC4` | The one accent. A plate, a focus ring, the current nav item. |
 
 ```html
 <section data-surface="ink">
@@ -71,7 +71,7 @@ decorative hues in one table row is what "ugly" looked like.
 | `--paper` | `#FBFAF8` | The page ground |
 | `--paper-raised` | `#FFFFFF` | Panels |
 | `--ink` | `#141312` | Type, rules, primary plates |
-| `--sodium` | `#C9168C` | The accent: focus ring, current nav item, hover stamp, links, chart 1 |
+| `--stamp` | `#1B5FC4` | The accent: focus ring, current nav item, hover stamp, links |
 | `--poster-blue` | `#2370E8` | Chart 1 |
 | `--poster-pink` | `#D873B3` | Chart 2 |
 | `--poster-lavender` | `#A98BF7` | Chart 3 |
@@ -165,8 +165,8 @@ legibility of the very page the dialog is annotating.
 
 Two faces, no exceptions.
 
-- **Inter Tight** — `--font-display` / `--font-ui-sans`. Structure, headings,
-  labels, UI text. Negative tracking that tightens as size grows.
+- **Public Sans** — `--font-display` / `--font-ui-sans`. Structure, headings,
+  labels, UI text. Neutral grotesque, tight tracking at display sizes.
 - **JetBrains Mono** — `--font-mono`. Every numeral: quotas, token counts,
   balances, timestamps, IDs. Always tabular (`tnum`, `zero`) so columns align.
 
@@ -215,9 +215,9 @@ to solid ink on hover. No scale, no shadow, no glow. Pressing translates 1px.
 
 ### Cards
 
-`.poster-plate`: 1px ink border, paper fill, zero radius, no shadow. `CardHeader`
+`.poster-plate`: 1px ink border, paper fill, the shared radius, no shadow. `CardHeader`
 carries its own bottom rule so a card reads as a ruled specimen. Footers sit on
-a sodium-tinted band.
+a stamp-tinted band.
 
 ### Badges
 
@@ -351,54 +351,52 @@ is acceptable — a poster does not need to move to be read.
 
 ## 9. The mark
 
-The logo is a printed stamp, not an illustration: a square tile, a **P** cut out
-of it, and the accent in the stem.
+The logo is a printed stamp, not an illustration: a rounded ink tile, an **A**
+cut out of it, and the accent in the crossbar.
 
 ```
-┌─────────────┐   plate   #141312  (ink)
-│▓▓│░░░░░░░░░ │   letter  #FBFAF8  (paper, negative space)
-│▓▓│░░┌─────┐░│   stem    #C9168C  (the one accent)
-│▓▓│░░└─────┘░│
-│▓▓│░░░░░░░░░ │
-│▓▓└─────────┘
-│▓▓
-└─────────────┘
+╭─────────────╮   tile      #141312  (ink)
+│▓▓░░░░░░░░░░░│   letter    #FBFAF8  (paper, negative space)
+│▓▓░░░╭───╮░░░│   crossbar  #1B5FC4  (the one accent)
+│▓▓░░░╰───╯░░░│
+│▓▓░░░░░░░░░░░│
+╰─────────────╯
 ```
 
 | Property | Value |
 | --- | --- |
-| Grid | 24 × 24, tile covers `x 3–22`, `y 3–21` |
-| Plate | `M6 3H19V13H10V21H6Z` |
-| Counter | `M12 5H17V11H12Z`, subtracted (`fill-rule: evenodd`) |
-| Stem | `rect x=6 y=3 w=4 h=18` |
-| Plate fill | `currentColor` — inverts on ink surfaces |
+| Grid | 24 × 24 |
+| Tile | `rect 24×24`, corner radius `4.5` |
+| Letter | `M12 4.2 19 20H15.4L13.9 16.6H10.1L8.6 20H5Z M12 8.6 13.4 13.8H10.6Z`, subtracted (`fill-rule: evenodd`) |
+| Crossbar | `rect x=10.1 y=14.6 w=3.8 h=2` |
+| Tile fill | `currentColor` — inverts on ink surfaces |
 | Letter fill | `var(--background)` — the surface shows through the stencil |
-| Stem fill | `var(--sodium)` — the single accent; every preset reprints it |
+| Crossbar fill | `var(--stamp)` — the single accent; every preset reprints it |
 
-**Why a cut-out and not a letterform.** A drawn `P` needs one stroke weight, and
+**Why a cut-out and not a letterform.** A drawn `A` needs one stroke weight, and
 the weight that reads at 160px collapses the counter to a dot at 16px — the glyph
-turns into a flag. Cutting the letter out of the plate inverts the problem: the
+turns into a flag. Cutting the letter out of the tile inverts the problem: the
 counter is a hole, so it never fills in, and the tile gives the mark the same
-square footprint as every other element in the system.
+footprint as every other element in the system.
 
-**One asset, three formats.** `web/public/brand/peperouter-icon.svg` is the only
+**One asset, three formats.** `web/public/brand/api-router-icon.svg` is the only
 editable file; `logo.png` (512), `favicon.ico` (16/32/48) and
-`apple-touch-icon.png` (180) are rasterised from it, and `<PeperouterMark>`
-(`src/components/brand/peperouter-mark.tsx`) renders the same geometry inline so
+`apple-touch-icon.png` (180) are rasterised from it, and `<ApiRouterMark>`
+(`src/components/brand/api-router-mark.tsx`) renders the same geometry inline so
 the in-app mark follows the theme.
 
 ## 10. Where it lives
 
 | Path | Contents |
 | --- | --- |
-| `src/styles/theme.css` | Primitives, semantic tokens for light and dark, radius pinned to zero, type scale, Tailwind `@theme` bridge |
+| `src/styles/theme.css` | Primitives, semantic tokens for light and dark, the shared radius scale, type scale, Tailwind `@theme` bridge |
 | `src/styles/index.css` | Surfaces, rules, `.t-*` scale, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-figure`, `.poster-plate` |
 | `src/styles/theme-presets.css` | Preset axis (the accent stamp only), font axis, radius axis, density scale, content width |
 | `src/lib/chart-theme.ts` | VChart `poster-light` / `poster-dark` themes |
 | `src/lib/colors.ts` | The single mapping from semantic colour names to swatches, and the neutral return for hashed identity chips |
 | `src/components/ui/*` | Primitives rebuilt to the language |
-| `src/components/brand/peperouter-mark.tsx` | The mark as inline SVG, themed via `currentColor` + `var(--sodium)` |
-| `public/brand/peperouter-icon.svg` | The mark as a file — source for `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
+| `src/components/brand/api-router-mark.tsx` | The mark as inline SVG, themed via `currentColor` + `var(--stamp)` |
+| `public/brand/api-router-icon.svg` | The mark as a file — source for `logo.png`, `favicon.ico`, `apple-touch-icon.png` |
 
 ### Adding a surface or a rule
 
@@ -419,7 +417,8 @@ Console pages are not framed this way: they are clamped by the
 
 ### The one hard rule
 
-`--radius` is `0`. The whole `rounded-*` scale derives from it, so a stray
-`rounded-lg` renders square by construction. Never hard-code a pixel radius; if
-something genuinely must be round (a spinner), use `rounded-full` explicitly and
-justify it.
+`--radius` is the single source of the corner. The whole `rounded-*` scale
+derives from it, so a component that asks for `rounded-md` follows the theme
+instead of inventing its own corner. Never hard-code a pixel radius; if
+something genuinely must be a circle (a spinner, a status dot), use
+`rounded-full` explicitly and justify it.

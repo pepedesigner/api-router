@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
-import { PeperouterMark } from '@/components/brand/peperouter-mark'
+import { ApiRouterMark } from '@/components/brand/api-router-mark'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { DEFAULT_LOGO } from '@/lib/constants'
@@ -38,13 +38,13 @@ export function AuthLayout({ children }: AuthLayoutProps) {
     <img
       src={logo}
       alt={t('Logo')}
-      className='size-8 rounded-none object-cover'
+      className='size-8 rounded-md object-cover'
     />
   )
   if (loading) {
-    brandMark = <Skeleton className='absolute inset-0 rounded-none' />
+    brandMark = <Skeleton className='absolute inset-0 rounded-md' />
   } else if (!logo || logo === DEFAULT_LOGO) {
-    brandMark = <PeperouterMark size={32} />
+    brandMark = <ApiRouterMark size={32} />
   }
 
   return (

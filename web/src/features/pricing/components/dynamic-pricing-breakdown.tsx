@@ -352,7 +352,7 @@ export function DynamicPricingBreakdown({
       <section className={cn('min-w-0', !compact && 'py-4')}>
         {!compact && (
           <div className='mb-3 flex items-center gap-2'>
-            <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning inline-flex size-6 items-center justify-center rounded-none'>
+            <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning inline-flex size-6 items-center justify-center rounded-md'>
               <TagIcon className='size-3.5' />
             </span>
             <div>
@@ -471,7 +471,7 @@ export function DynamicPricingBreakdown({
     <section className={cn('min-w-0', !compact && 'py-3 sm:py-4')}>
       {!compact && !usageSchema && (
         <div className='mb-3 flex items-start gap-2 sm:mb-4'>
-          <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning mt-0.5 inline-flex size-6 items-center justify-center rounded-none'>
+          <span className='bg-warning/10 text-warning dark:bg-warning/20 dark:text-warning mt-0.5 inline-flex size-6 items-center justify-center rounded-md'>
             <TagIcon className='size-3.5' />
           </span>
           <div>
@@ -523,7 +523,7 @@ export function DynamicPricingBreakdown({
                 <div
                   key={`tier-mobile-${rowKey}`}
                   className={cn(
-                    'rounded-none border p-2',
+                    'rounded-md border p-2',
                     isMatched && 'border-success/40 bg-success/10'
                   )}
                 >
@@ -594,7 +594,7 @@ export function DynamicPricingBreakdown({
             })}
           </div>
           <StaticDataTable
-            className='hidden rounded-none border-0 sm:block'
+            className='hidden rounded-md border-0 sm:block'
             tableClassName={
               compact
                 ? '[&_td]:text-xs [&_td_*]:text-xs [&_th]:text-xs [&_th_*]:text-xs'
@@ -735,7 +735,7 @@ export function DynamicPricingBreakdown({
                 <li
                   key={`group-${rowKey}`}
                   className={cn(
-                    'bg-muted/50 flex items-center justify-between gap-3 rounded-none border border-transparent px-3 py-2',
+                    'bg-muted/50 flex items-center justify-between gap-3 rounded-md border border-transparent px-3 py-2',
                     isMatched && 'border-success/40 bg-success/10'
                   )}
                 >

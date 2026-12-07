@@ -94,7 +94,7 @@ export function PlaygroundInputTools({
 
   return (
     <>
-      <PromptInputTools className='rounded-none p-1'>
+      <PromptInputTools className='rounded-md p-1'>
         <Tooltip>
           <DropdownMenu>
             <TooltipTrigger

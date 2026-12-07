@@ -98,7 +98,7 @@ export function UptimeSparkline(props: UptimeSparklineProps) {
               render={
                 <div
                   className={cn(
-                    'rounded-none transition-opacity hover:opacity-80',
+                    'rounded-md transition-opacity hover:opacity-80',
                     barWidth,
                     containerHeight,
                     'flex items-end'
@@ -108,7 +108,7 @@ export function UptimeSparkline(props: UptimeSparklineProps) {
             >
               <div
                 className={cn(
-                  'w-full rounded-none',
+                  'w-full rounded-md',
                   getSuccessRateDotClass(day.uptime_pct),
                   heightFor(day.uptime_pct)
                 )}
@@ -177,7 +177,7 @@ export function UptimeStatusRow(props: {
   return (
     <div
       className={cn(
-        'border-border/60 bg-muted/30 flex flex-wrap items-center gap-3 rounded-none border px-3 py-2 sm:gap-4 sm:px-4',
+        'border-border/60 bg-muted/30 flex flex-wrap items-center gap-3 rounded-md border px-3 py-2 sm:gap-4 sm:px-4',
         props.className
       )}
     >

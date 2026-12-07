@@ -67,10 +67,10 @@ export function PanelWrapper(props: PanelWrapperProps) {
   const { t } = useTranslation()
   const resolvedEmptyMessage = props.emptyMessage ?? t('No data available')
   const height = props.height ?? 'h-64'
-  // A plate on paper: hairline frame, no elevation, right angles. This panel
-  // used to carry `rounded-2xl shadow-xs`, the last shadow in the product.
+  // A plate on paper: hairline frame, no elevation, the shared corner. This
+  // panel used to carry the last shadow in the product.
   const frameClassName = cn(
-    'overflow-hidden rounded-none border bg-card',
+    'overflow-hidden rounded-md border bg-card',
     props.className
   )
 

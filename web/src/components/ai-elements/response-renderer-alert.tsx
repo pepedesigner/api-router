@@ -136,7 +136,7 @@ export function renderBlockquote(
     return (
       <aside
         className={cn(
-          'my-4 rounded-none border px-4 py-3 text-sm',
+          'my-4 rounded-md border px-4 py-3 text-sm',
           '[&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
           config.className
         )}

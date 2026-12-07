@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 export const staticDataTableClassNames = {
   container: 'overflow-hidden rounded-md border',
   sectionContainer: 'border-border/60 rounded-lg',
-  embeddedContainer: 'rounded-none border-0',
+  embeddedContainer: 'rounded-md border-0',
   compactTable: 'text-sm',
   compactHeaderRow: 'hover:bg-transparent',
   mutedHeaderRow:

@@ -203,10 +203,10 @@ function AffinitySettings() {
                 className='gap-2 sm:grid-cols-3'
               >
                 {(['off', 'prefer', 'strict'] as const).map((mode) => (
-                  <div key={mode} className='rounded-none border'>
+                  <div key={mode} className='rounded-md border'>
                     <Label
                       htmlFor={`global-session-${mode}`}
-                      className='hover:bg-muted/30 flex h-full cursor-pointer items-center gap-3 rounded-none px-4 py-3 font-normal'
+                      className='hover:bg-muted/30 flex h-full cursor-pointer items-center gap-3 rounded-md px-4 py-3 font-normal'
                     >
                       <RadioGroupItem
                         id={`global-session-${mode}`}

@@ -411,7 +411,7 @@ function TaskMatrixGroup(props: TaskMatrixGroupProps) {
         render={
           <button
             type='button'
-            className='hover:bg-muted/40 flex w-full items-center justify-between rounded-none border px-3 py-2 text-left transition-colors'
+            className='hover:bg-muted/40 flex w-full items-center justify-between rounded-md border px-3 py-2 text-left transition-colors'
             aria-expanded={props.open}
           />
         }

@@ -21,7 +21,7 @@ import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useStatus } from '@/hooks/use-status'
-import { PeperouterMark } from '@/components/brand/peperouter-mark'
+import { ApiRouterMark } from '@/components/brand/api-router-mark'
 import { DEFAULT_LOGO, DEFAULT_SYSTEM_NAME } from '@/lib/constants'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { cn } from '@/lib/utils'
@@ -237,7 +237,7 @@ export function Footer(props: FooterProps) {
         )}
       >
         <div className='page-frame py-5'>
-          <div className='border-border flex flex-col items-center justify-between gap-4 rounded-none border px-4 py-4 sm:flex-row sm:px-5'>
+          <div className='border-border flex flex-col items-center justify-between gap-4 rounded-md border px-4 py-4 sm:flex-row sm:px-5'>
             <div
               className='custom-footer text-muted-foreground min-w-0 text-center text-sm sm:text-left'
               dangerouslySetInnerHTML={{ __html: footerHtml }}
@@ -266,12 +266,12 @@ export function Footer(props: FooterProps) {
           <div className='shrink-0'>
             <Link to='/' className='group flex items-center gap-2.5'>
               {usingHouseMark ? (
-                <PeperouterMark size={28} title={displayName} />
+                <ApiRouterMark size={28} title={displayName} />
               ) : (
                 <img
                   src={displayLogo}
                   alt={displayName}
-                  className='border-border size-7 rounded-none border object-contain'
+                  className='border-border size-7 rounded-md border object-contain'
                 />
               )}
               <span className='text-sm font-semibold tracking-tight'>

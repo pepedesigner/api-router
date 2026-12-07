@@ -168,7 +168,7 @@ export function ModelPricingPanel(props: {
         onDirtyChange={props.onDirtyChange}
         onSave={() => persist()}
         isSaving={save.isPending}
-        className='rounded-none border-0'
+        className='rounded-md border-0'
         scrollHeader={
           <>
             <div className='flex flex-wrap items-center justify-between gap-2'>

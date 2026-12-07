@@ -845,13 +845,13 @@ const ModelRatioVisualEditorComponent = forwardRef<
           />
 
           {!hasRows ? (
-            <div className='text-muted-foreground rounded-none border p-8 text-center'>
+            <div className='text-muted-foreground rounded-md border p-8 text-center'>
               {emptyStateText}
             </div>
           ) : (
             <DataTableView
               table={table}
-              containerClassName='min-h-0 flex-1 rounded-none'
+              containerClassName='min-h-0 flex-1 rounded-md'
               tableContainerClassName='h-full'
               tableClassName='min-w-[852px] table-fixed'
               tableHeaderClassName='[&_tr]:border-b-0'
@@ -926,7 +926,7 @@ const ModelRatioVisualEditorComponent = forwardRef<
               className='h-full min-h-0'
             />
           ) : (
-            <div className='bg-card text-muted-foreground flex h-full min-h-0 flex-col items-center justify-center gap-3 rounded-none border p-6 text-center'>
+            <div className='bg-card text-muted-foreground flex h-full min-h-0 flex-col items-center justify-center gap-3 rounded-md border p-6 text-center'>
               <div className='text-foreground text-base font-medium'>
                 {t('Select a model to edit pricing')}
               </div>

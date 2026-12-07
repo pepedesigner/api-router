@@ -170,7 +170,7 @@ export function NodeSyncIndicator(props: NodeSyncIndicatorProps) {
                     {problems.map((problem) => (
                       <li
                         key={problem.key}
-                        className='bg-destructive/5 rounded-none px-2 py-1.5'
+                        className='bg-destructive/5 rounded-md px-2 py-1.5'
                       >
                         <div className='font-medium'>{problem.label}</div>
                         <div className='text-muted-foreground break-words'>

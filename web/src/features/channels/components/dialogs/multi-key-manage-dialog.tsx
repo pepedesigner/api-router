@@ -418,7 +418,7 @@ export function MultiKeyManageDialog({
           )}
 
           {/* Table */}
-          <div className='min-h-0 flex-1 overflow-auto rounded-none border'>
+          <div className='min-h-0 flex-1 overflow-auto rounded-md border'>
             {isLoading && (
               <div className='flex items-center justify-center py-12'>
                 <Loader2 className='text-muted-foreground h-8 w-8 animate-spin' />
@@ -431,7 +431,7 @@ export function MultiKeyManageDialog({
             )}
             {!isLoading && !(keys.length === 0) && (
               <StaticDataTable
-                className='rounded-none border-0'
+                className='rounded-md border-0'
                 tableClassName='min-w-[800px]'
                 data={keys}
                 getRowKey={(key) => key.index}

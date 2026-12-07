@@ -72,7 +72,7 @@ export function DetailSection(props: {
       </Label>
       <div
         className={cn(
-          'min-w-0 space-y-1 overflow-hidden rounded-none border p-2.5 max-sm:p-2',
+          'min-w-0 space-y-1 overflow-hidden rounded-md border p-2.5 max-sm:p-2',
           isDanger
             ? 'border-destructive bg-destructive dark:border-destructive dark:bg-destructive/20'
             : 'bg-muted/30'

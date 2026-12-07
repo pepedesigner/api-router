@@ -30,14 +30,14 @@ For commercial licensing, please contact support@quantumnous.com
  * why the shared rule sits here instead of being repeated per preset.
  * ========================================================================== */
 [data-theme-preset] {
-  --sodium: var(--preset-accent, #c9168c);
+  --stamp: var(--preset-accent, #1b5fc4);
 }
 
 .dark [data-theme-preset] {
-  --sodium: color-mix(in srgb, var(--preset-accent, #c9168c) 46%, #ffffff);
+  --stamp: color-mix(in srgb, var(--preset-accent, #1b5fc4) 46%, #ffffff);
 }
 
-/* ── Sodium (the house stamp, also the default in theme.css) ────────────── */
+/* ── The house stamp (the default in theme.css) ────────────────────────── */
 [data-theme-preset='rose-garden'] {
   --preset-accent: #b23a6a;
 }
@@ -83,17 +83,16 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 /* ── Font axis ────────────────────────────────────────────────────────────
- * Presets never change the typeface; the poster language is Inter Tight for
+ * Presets never change the typeface; the product face is Public Sans for
  * structure and JetBrains Mono for data. The axis exists so a reader can opt
- * into the browser's system sans or the editorial serif when they need it,
+ * into a plain system sans or the editorial serif when they need it,
  * and the user's explicit choice always wins because these blocks sit after
  * the preset blocks. */
 [data-theme-font='system'] {
   --font-body: var(--font-ui-sans);
 }
 [data-theme-font='sans'] {
-  --font-ui-sans: var(--font-public-sans);
-  --font-body: var(--font-ui-sans);
+  --font-body: var(--font-system);
 }
 [data-theme-font='serif'] {
   --font-body: var(--font-serif);
@@ -134,9 +133,9 @@ For commercial licensing, please contact support@quantumnous.com
 }
 
 /* ── Border radius ──────────────────────────────────────────────────────
- * `none` is the poster default: a rectangle is a rectangle. The remaining
- * steps stay wired so an operator can deliberately round the product off
- * without forking the stylesheet. */
+ * The axis lets an operator pick the corner the whole product shares. `md`
+ * is the shipped default; `none` squares everything off for anyone who wants
+ * the print-landing look back. */
 [data-theme-radius='none'] {
   --radius: 0rem;
 }

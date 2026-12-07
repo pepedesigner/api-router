@@ -38,7 +38,7 @@ function Card({
       data-slot='card'
       data-size={size}
       className={cn(
-        'group/card bg-card text-card-foreground flex flex-col gap-0 overflow-hidden rounded-none border border-border text-sm has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0',
+        'group/card bg-card text-card-foreground flex flex-col gap-0 overflow-hidden rounded-md border border-border text-sm has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0',
         className
       )}
       {...props}

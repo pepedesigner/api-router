@@ -65,7 +65,7 @@ export function PluginReadmeSection(props: PluginReadmeSectionProps) {
     return (
       <section
         aria-label={t('Usage guide')}
-        className='min-w-0 space-y-2 rounded-none border p-4'
+        className='min-w-0 space-y-2 rounded-md border p-4'
       >
         {locale !== 'en' && query.data.locale === 'en' && (
           <p role='status' className='text-muted-foreground text-xs'>

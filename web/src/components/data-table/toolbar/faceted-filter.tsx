@@ -89,7 +89,7 @@ function DataTableFacetedFilterInner<TData, TValue>({
             <Separator orientation='vertical' className='mx-2 h-4' />
             <Badge
               variant='secondary'
-              className='rounded-none px-1 font-normal lg:hidden'
+              className='rounded-md px-1 font-normal lg:hidden'
             >
               {selectedValues.size}
             </Badge>
@@ -97,7 +97,7 @@ function DataTableFacetedFilterInner<TData, TValue>({
               {selectedValues.size > 2 ? (
                 <Badge
                   variant='secondary'
-                  className='rounded-none px-1 font-normal'
+                  className='rounded-md px-1 font-normal'
                 >
                   {selectedValues.size} {t('selected')}
                 </Badge>
@@ -108,7 +108,7 @@ function DataTableFacetedFilterInner<TData, TValue>({
                     <Badge
                       variant='secondary'
                       key={option.value}
-                      className='rounded-none px-1 font-normal'
+                      className='rounded-md px-1 font-normal'
                     >
                       {t(option.label)}
                     </Badge>
@@ -133,7 +133,7 @@ function DataTableFacetedFilterInner<TData, TValue>({
                   >
                     <div
                       className={cn(
-                        'border-primary flex size-4 items-center justify-center rounded-none border',
+                        'border-primary flex size-4 items-center justify-center rounded-md border',
                         isSelected
                           ? 'bg-primary text-primary-foreground'
                           : 'opacity-50 [&_svg]:invisible'

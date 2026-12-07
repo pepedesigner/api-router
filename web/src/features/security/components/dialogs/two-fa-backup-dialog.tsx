@@ -103,11 +103,11 @@ export function TwoFABackupDialog(props: TwoFABackupDialogProps) {
             )}
           </AlertDescription>
         </Alert>
-        <div className='grid grid-cols-2 gap-2 rounded-none border p-4'>
+        <div className='grid grid-cols-2 gap-2 rounded-md border p-4'>
           {backupCodes.map((code) => (
             <div
               key={code}
-              className='bg-muted rounded-none p-2 text-center font-mono text-sm'
+              className='bg-muted rounded-md p-2 text-center font-mono text-sm'
             >
               {code}
             </div>

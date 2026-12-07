@@ -69,7 +69,7 @@ const POSTER_CHART_INK = {
 } as const
 
 export const POSTER_CHART_FONT =
-  "'Inter Tight Variable', 'Inter Tight', 'JetBrains Mono Variable', system-ui, sans-serif"
+  "'Public Sans Variable', 'Public Sans', 'JetBrains Mono Variable', system-ui, sans-serif"
 
 /**
  * Build the VChart theme spec for one stock.

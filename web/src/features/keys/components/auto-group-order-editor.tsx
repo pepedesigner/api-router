@@ -166,12 +166,12 @@ export function AutoGroupOrderEditor(props: AutoGroupOrderEditorProps) {
               <span
                 data-slot='global-auto-order-chip'
                 title={option.desc}
-                className='bg-muted/30 flex min-w-0 items-center gap-1.5 rounded-none border px-2 py-1'
+                className='bg-muted/30 flex min-w-0 items-center gap-1.5 rounded-md border px-2 py-1'
               >
                 <span
                   data-slot='global-auto-order-index'
                   aria-hidden='true'
-                  className='bg-primary/10 text-primary flex size-4 shrink-0 items-center justify-center rounded-none text-[10px] font-semibold tabular-nums'
+                  className='bg-primary/10 text-primary flex size-4 shrink-0 items-center justify-center rounded-md text-[10px] font-semibold tabular-nums'
                 >
                   {index + 1}
                 </span>

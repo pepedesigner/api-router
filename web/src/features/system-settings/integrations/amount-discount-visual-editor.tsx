@@ -135,16 +135,16 @@ export function AmountDiscountVisualEditor({
       </div>
 
       {discounts.length === 0 ? (
-        <div className='text-muted-foreground rounded-none border p-6 text-center text-sm'>
+        <div className='text-muted-foreground rounded-md border p-6 text-center text-sm'>
           {t(
             'No discount tiers configured. Click "Add discount tier" to get started.'
           )}
         </div>
       ) : (
-        <div className='rounded-none border'>
+        <div className='rounded-md border'>
           {/* Desktop table view */}
           <StaticDataTable
-            className='hidden rounded-none border-0 sm:block'
+            className='hidden rounded-md border-0 sm:block'
             data={discounts}
             getRowKey={(discount) => discount.amount}
             columns={[

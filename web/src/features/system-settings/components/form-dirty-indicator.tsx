@@ -42,7 +42,7 @@ export function FormDirtyIndicator({
 
   return (
     <SettingsPageTitleStatusPortal>
-      <span className='bg-warning/10 text-warning ring-warning/20 dark:bg-warning/10 dark:text-warning dark:ring-warning/20 inline-flex h-5 items-center gap-1.5 rounded-none px-2 text-[11px] font-medium whitespace-nowrap ring-1 ring-inset'>
+      <span className='bg-warning/10 text-warning ring-warning/20 dark:bg-warning/10 dark:text-warning dark:ring-warning/20 inline-flex h-5 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium whitespace-nowrap ring-1 ring-inset'>
         <span className='bg-warning dark:bg-warning size-1.5 rounded-none' />
         {message ? t(message) : t('Unsaved changes')}
       </span>

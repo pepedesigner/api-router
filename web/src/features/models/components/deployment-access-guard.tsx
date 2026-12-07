@@ -141,7 +141,7 @@ export function DeploymentAccessGuard({
     return (
       <div className='mx-auto mt-8 max-w-md'>
         <div className='text-center'>
-          <div className='bg-warning/10 text-warning dark:bg-warning/20 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-none'>
+          <div className='bg-warning/10 text-warning dark:bg-warning/20 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-md'>
             <Server className='text-warning dark:text-warning h-8 w-8' />
           </div>
           <h3 className='mb-6 text-xl font-semibold'>
@@ -172,7 +172,7 @@ export function DeploymentAccessGuard({
     return (
       <div className='mx-auto mt-8 max-w-md'>
         <div className='text-center'>
-          <div className='bg-destructive/10 text-destructive dark:bg-destructive/20 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-none'>
+          <div className='bg-destructive/10 text-destructive dark:bg-destructive/20 mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-md'>
             <WifiOff className='text-destructive dark:text-destructive h-8 w-8' />
           </div>
           <h3 className='mb-6 text-xl font-semibold'>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="API Router">
+  <rect width="24" height="24" rx="4.5" fill="#141312"/>
+  <path d="M12 4.2 19 20H15.4L13.9 16.6H10.1L8.6 20H5Z M12 8.6 13.4 13.8H10.6Z"
+        fill="#FBFAF8" fill-rule="evenodd"/>
+  <rect x="10.1" y="14.6" width="3.8" height="2" fill="#1B5FC4"/>
+</svg>

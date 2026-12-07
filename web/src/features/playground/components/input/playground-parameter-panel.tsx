@@ -109,7 +109,7 @@ function PlaygroundParameterContent({
         return (
           <div
             className={cn(
-              'border-border/70 bg-background/60 grid gap-2 rounded-none border p-3 transition-opacity',
+              'border-border/70 bg-background/60 grid gap-2 rounded-md border p-3 transition-opacity',
               (!enabled || disabled) && 'opacity-55'
             )}
             key={control.key}
@@ -231,7 +231,7 @@ export function PlaygroundParameterPanel(props: PlaygroundParameterPanelProps) {
           </TooltipContent>
         </Tooltip>
         <SheetContent
-          className='max-h-[85vh] overflow-hidden rounded-none'
+          className='max-h-[85vh] overflow-hidden rounded-md'
           side='bottom'
         >
           <SheetHeader>

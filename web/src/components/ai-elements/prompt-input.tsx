@@ -300,7 +300,7 @@ export function PromptInputAttachment({
         render={
           <div
             className={cn(
-              'group border-border hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 relative flex h-8 cursor-default items-center gap-1.5 rounded-none border px-1.5 text-sm font-medium transition-all select-none',
+              'group border-border hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 relative flex h-8 cursor-default items-center gap-1.5 rounded-md border px-1.5 text-sm font-medium transition-all select-none',
               className
             )}
             key={data.id}
@@ -344,7 +344,7 @@ export function PromptInputAttachment({
       <PromptInputHoverCardContent className='w-auto p-2'>
         <div className='w-auto space-y-3'>
           {isImage && (
-            <div className='flex max-h-96 w-96 items-center justify-center overflow-hidden rounded-none border'>
+            <div className='flex max-h-96 w-96 items-center justify-center overflow-hidden rounded-md border'>
               <img
                 alt={filename || 'attachment preview'}
                 className='max-h-full max-w-full object-contain'
@@ -448,7 +448,7 @@ export type PromptInputProps = Omit<
   ) => void | Promise<void>
   /**
    * Optional className applied to the inner InputGroup wrapper
-   * (useful for layout or semantic radius utilities such as rounded-none).
+   * (useful for layout or semantic radius utilities such as rounded-md).
    */
   groupClassName?: string
 }

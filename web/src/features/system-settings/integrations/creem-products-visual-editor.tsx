@@ -171,16 +171,16 @@ export function CreemProductsVisualEditor({
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className='text-muted-foreground rounded-none border p-8 text-center text-sm'>
+        <div className='text-muted-foreground rounded-md border p-8 text-center text-sm'>
           {searchText
             ? t('No products match your search')
             : t('No products configured. Click "Add product" to get started.')}
         </div>
       ) : (
-        <div className='rounded-none border'>
+        <div className='rounded-md border'>
           {/* Desktop table view */}
           <StaticDataTable
-            className='hidden rounded-none border-0 md:block'
+            className='hidden rounded-md border-0 md:block'
             data={filteredProducts}
             getRowKey={(product) => product.productId}
             columns={[

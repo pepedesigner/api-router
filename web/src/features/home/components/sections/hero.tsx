@@ -91,7 +91,7 @@ export function Hero(props: HeroProps) {
           >
             <span
               aria-hidden
-              className='ring-border size-2 bg-[var(--sodium)] ring-1'
+              className='ring-border size-2 bg-[var(--stamp)] ring-1'
             />
             <span>{t('AI Application Infrastructure Foundation')}</span>
           </div>
@@ -102,7 +102,7 @@ export function Hero(props: HeroProps) {
           >
             {t('Unified API Gateway for')}
             <br />
-            <span className='text-[var(--sodium)]'>
+            <span className='text-[var(--stamp)]'>
               {t('Vast Range of AI Models')}
             </span>
           </h1>

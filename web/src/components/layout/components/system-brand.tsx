@@ -19,7 +19,7 @@ For commercial licensing, please contact support@quantumnous.com
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
-import { PeperouterMark } from '@/components/brand/peperouter-mark'
+import { ApiRouterMark } from '@/components/brand/api-router-mark'
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -66,18 +66,18 @@ export function SystemBrand(props: SystemBrandProps) {
         to='/'
         aria-label={t('Go to home')}
         className={cn(
-          'text-foreground inline-flex h-7 min-w-0 items-center gap-1.5 rounded-none px-1.5 text-sm font-medium transition-colors select-none',
+          'text-foreground inline-flex h-7 min-w-0 items-center gap-1.5 rounded-md px-1.5 text-sm font-medium transition-colors select-none',
           'hover:bg-accent focus-visible:ring-ring/40 focus-visible:ring-2'
         )}
       >
         {usingHouseMark ? (
-          <PeperouterMark size={20} title={name} />
+          <ApiRouterMark size={20} title={name} />
         ) : (
-          <div className='flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-none'>
+          <div className='flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md'>
             <img
               src={logo}
               alt={t('Logo')}
-              className='size-full rounded-none object-cover'
+              className='size-full rounded-md object-cover'
             />
           </div>
         )}
@@ -97,13 +97,13 @@ export function SystemBrand(props: SystemBrandProps) {
           render={<div />}
         >
           {usingHouseMark ? (
-            <PeperouterMark size={26} title={name} className='ms-0.5' />
+            <ApiRouterMark size={26} title={name} className='ms-0.5' />
           ) : (
-            <div className='flex aspect-square size-8 items-center justify-center overflow-hidden rounded-none'>
+            <div className='flex aspect-square size-8 items-center justify-center overflow-hidden rounded-md'>
               <img
                 src={logo}
                 alt={t('Logo')}
-                className='size-full rounded-none object-cover'
+                className='size-full rounded-md object-cover'
               />
             </div>
           )}

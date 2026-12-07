@@ -103,7 +103,7 @@ export function BillingHistoryDialog({
         description={t(
           'View your topup transaction records and payment history'
         )}
-        contentClassName='flex max-h-(--dialog-available-height) flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:p-4 sm:max-w-4xl'
+        contentClassName='flex max-h-(--dialog-available-height) flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-md max-sm:p-4 sm:max-w-4xl'
         contentHeight='auto'
         bodyClassName='space-y-3'
       >
@@ -153,7 +153,7 @@ export function BillingHistoryDialog({
                   (placeholder) => (
                     <div
                       key={placeholder}
-                      className='rounded-none border p-3 sm:p-4'
+                      className='rounded-md border p-3 sm:p-4'
                     >
                       <div className='flex items-start justify-between'>
                         <div className='flex-1 space-y-2'>
@@ -191,7 +191,7 @@ export function BillingHistoryDialog({
                   return (
                     <div
                       key={record.id}
-                      className='rounded-none border p-3 sm:p-4'
+                      className='rounded-md border p-3 sm:p-4'
                     >
                       {/* Header Row */}
                       <div className='flex items-start justify-between gap-2'>

@@ -245,12 +245,12 @@ function PricingRuleCard(
           aria-label={t('Pricing tier {{name}}', { name })}
         />
       }
-      className='bg-background data-open:border-info dark:data-open:border-info min-w-0 overflow-hidden rounded-none border'
+      className='bg-background data-open:border-info dark:data-open:border-info min-w-0 overflow-hidden rounded-md border'
     >
       <div className='flex items-start gap-1 p-3'>
         <CollapsibleTrigger
           aria-label={t('Edit pricing rule {{name}}', { name })}
-          className='flex min-w-0 flex-1 items-start gap-3 rounded-none text-left focus-visible:outline-2 focus-visible:outline-offset-2'
+          className='flex min-w-0 flex-1 items-start gap-3 rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2'
         >
           <Badge variant='secondary' className='mt-0.5 shrink-0 tabular-nums'>
             {props.number}

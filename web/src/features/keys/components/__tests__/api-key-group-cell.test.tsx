@@ -71,7 +71,7 @@ describe('API key group table cell', () => {
       .getByText('Auto')
       .closest<HTMLElement>('[data-slot="badge"]')
     expect(group).toBeInTheDocument()
-    expect(multiplier).toHaveClass('h-5', 'min-w-9', 'rounded-none')
+    expect(multiplier).toHaveClass('h-5', 'min-w-9', 'rounded-md')
     expect(multiplier).not.toHaveTextContent('Ratio')
     expect(container).not.toHaveTextContent('自动')
     expect(container.querySelector('[data-auto-group-frame]')).toBeNull()
@@ -112,7 +112,7 @@ describe('API key group table cell', () => {
         background,
         color,
         border,
-        'rounded-none',
+        'rounded-md',
         'tabular-nums',
         'h-5',
         'min-w-9'
@@ -129,7 +129,7 @@ describe('API key group table cell', () => {
     expect(screen.getByText('Inherited')).toBeInTheDocument()
     expect(screen.getByText('Inherited').parentElement).toHaveClass(
       'border-muted-foreground/30',
-      'rounded-none'
+      'rounded-md'
     )
     expect(screen.queryByText('1x')).not.toBeInTheDocument()
     await userEvent.tab()

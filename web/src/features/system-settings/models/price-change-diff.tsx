@@ -220,7 +220,7 @@ function PriceValues(props: {
                 <dd className='leading-5 font-medium break-all tabular-nums'>
                   {compared &&
                   compared.get(priceLineKey(group, line)) !== line.value ? (
-                    <mark className='bg-warning/25 rounded-none px-0.5 text-inherit'>
+                    <mark className='bg-warning/25 rounded-md px-0.5 text-inherit'>
                       {line.value}
                     </mark>
                   ) : (
@@ -255,7 +255,7 @@ export function PriceChangeCard(props: { row: ModelRow; onUndo: () => void }) {
   return (
     <section
       aria-label={t('Unsaved price changes')}
-      className='bg-muted/20 rounded-none border'
+      className='bg-muted/20 rounded-md border'
     >
       <div className='flex items-center justify-between gap-3 border-b px-3 py-2'>
         <div className='flex items-center gap-2 text-sm font-medium'>
@@ -316,7 +316,7 @@ export function PriceChangesDialog(props: {
       isLoading={props.isLoading}
       handleConfirm={props.onConfirm}
     >
-      <ul className='max-h-[60dvh] divide-y overflow-y-auto rounded-none border sm:hidden'>
+      <ul className='max-h-[60dvh] divide-y overflow-y-auto rounded-md border sm:hidden'>
         {props.rows.map((row) => {
           const kind = getPriceChangeKind(row)
           return (

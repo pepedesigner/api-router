@@ -219,7 +219,7 @@ export function UpdateConfigDialog({
       open={open}
       onOpenChange={onOpenChange}
       title={title}
-      contentClassName='max-h-(--dialog-available-height) overflow-y-auto max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:p-4 sm:max-w-3xl'
+      contentClassName='max-h-(--dialog-available-height) overflow-y-auto max-sm:w-screen max-sm:max-w-none max-sm:rounded-md max-sm:p-4 sm:max-w-3xl'
       contentHeight='auto'
       bodyClassName='space-y-4'
       footer={
@@ -350,7 +350,7 @@ export function UpdateConfigDialog({
                 )}
               />
 
-              <Collapsible className='rounded-none border p-3'>
+              <Collapsible className='rounded-md border p-3'>
                 <CollapsibleTrigger className='cursor-pointer text-sm'>
                   {t('Registry (optional)')}
                 </CollapsibleTrigger>
@@ -390,7 +390,7 @@ export function UpdateConfigDialog({
                 </CollapsibleContent>
               </Collapsible>
 
-              <Collapsible className='rounded-none border p-3'>
+              <Collapsible className='rounded-md border p-3'>
                 <CollapsibleTrigger className='cursor-pointer text-sm'>
                   {t('Environment variables')}
                 </CollapsibleTrigger>

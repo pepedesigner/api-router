@@ -197,7 +197,7 @@ function ResourceCell(props: ResourceCellProps) {
   return (
     <TooltipProvider delay={100}>
       <Tooltip>
-        <TooltipTrigger className='block w-full rounded-none text-left focus-visible:ring-2 focus-visible:outline-none'>
+        <TooltipTrigger className='block w-full rounded-md text-left focus-visible:ring-2 focus-visible:outline-none'>
           {content}
         </TooltipTrigger>
         <TooltipContent className='max-w-80'>{props.tooltip}</TooltipContent>
@@ -242,7 +242,7 @@ function SyncCell(props: SyncCellProps) {
   return (
     <TooltipProvider delay={100}>
       <Tooltip>
-        <TooltipTrigger className='inline-flex shrink-0 rounded-none focus-visible:ring-2 focus-visible:outline-none'>
+        <TooltipTrigger className='inline-flex shrink-0 rounded-md focus-visible:ring-2 focus-visible:outline-none'>
           <Badge
             variant='secondary'
             className={cn('gap-1.5', SYNC_BADGE_CLASS_NAME[state])}
@@ -305,7 +305,7 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
   const { t, i18n } = useTranslation()
 
   return (
-    <div className='overflow-x-auto rounded-none border'>
+    <div className='overflow-x-auto rounded-md border'>
       <Table className='min-w-[1340px]'>
         <TableHeader>
           <TableRow className='bg-muted/40 hover:bg-muted/40'>
@@ -371,7 +371,7 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                         {shouldConfigure && (
                           <Popover>
                             <PopoverTrigger
-                              className='inline-flex shrink-0 rounded-none focus-visible:ring-2 focus-visible:outline-none'
+                              className='inline-flex shrink-0 rounded-md focus-visible:ring-2 focus-visible:outline-none'
                               aria-label={t('Configure NODE_NAME')}
                             >
                               <Badge
@@ -400,7 +400,7 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                                   <div className='mb-1 font-medium'>
                                     {t('Example')}
                                   </div>
-                                  <code className='bg-muted block rounded-none px-2 py-1.5 font-mono text-[11px] break-all'>
+                                  <code className='bg-muted block rounded-md px-2 py-1.5 font-mono text-[11px] break-all'>
                                     NODE_NAME=new-api-master-1
                                   </code>
                                 </div>
@@ -447,7 +447,7 @@ function SystemInstancesList(props: SystemInstancesTableProps) {
                   <TooltipProvider delay={100}>
                     <Tooltip>
                       <TooltipTrigger
-                        className='inline-flex shrink-0 rounded-none focus-visible:ring-2 focus-visible:outline-none'
+                        className='inline-flex shrink-0 rounded-md focus-visible:ring-2 focus-visible:outline-none'
                         aria-label={t('Node role')}
                       >
                         <Badge variant='outline'>{roleLabel(instance)}</Badge>
@@ -664,7 +664,7 @@ export function SystemInstancesPanel() {
     instancesContent = (
       <div className='space-y-2 p-4 sm:p-5'>
         {INSTANCE_SKELETON_KEYS.map((key) => (
-          <Skeleton key={key} className='h-9 w-full rounded-none' />
+          <Skeleton key={key} className='h-9 w-full rounded-md' />
         ))}
       </div>
     )
@@ -686,7 +686,7 @@ export function SystemInstancesPanel() {
   } else if (instances.length === 0) {
     instancesContent = (
       <div className='px-4 py-10 text-center sm:px-5'>
-        <div className='bg-muted mx-auto mb-3 flex size-10 items-center justify-center rounded-none'>
+        <div className='bg-muted mx-auto mb-3 flex size-10 items-center justify-center rounded-md'>
           <ServerCog
             className='text-muted-foreground size-5'
             aria-hidden='true'
@@ -715,11 +715,11 @@ export function SystemInstancesPanel() {
 
   return (
     <>
-      <section className='bg-card overflow-hidden rounded-none border'>
+      <section className='bg-card overflow-hidden rounded-md border'>
         <div className='flex flex-col gap-3 border-b px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5'>
           <div className='min-w-0'>
             <div className='flex items-center gap-2'>
-              <span className='bg-muted text-muted-foreground inline-flex size-7 items-center justify-center rounded-none'>
+              <span className='bg-muted text-muted-foreground inline-flex size-7 items-center justify-center rounded-md'>
                 <ServerCog className='size-4' aria-hidden='true' />
               </span>
               <div className='min-w-0'>

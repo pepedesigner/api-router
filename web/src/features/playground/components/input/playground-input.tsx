@@ -96,7 +96,7 @@ export function PlaygroundInput({
     <div className='grid shrink-0 gap-4 px-4 md:px-1 md:pb-4'>
       <PromptInput
         className='relative'
-        groupClassName='bg-card rounded-none overflow-hidden border-border transition-colors duration-200 focus-within:border-rule'
+        groupClassName='bg-card rounded-md overflow-hidden border-border transition-colors duration-200 focus-within:border-rule'
         onSubmit={handleSubmit}
       >
         <PromptInputTextarea

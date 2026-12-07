@@ -27,7 +27,7 @@ const iconBadgeVariants = cva(
     variants: {
       tone: {
         neutral: 'bg-muted text-muted-foreground',
-        primary: 'bg-sodium/10 text-sodium',
+        primary: 'bg-stamp/10 text-stamp',
         success: 'bg-success/10 text-success',
         warning: 'bg-warning/10 text-warning',
         info: 'bg-info/10 text-info',
@@ -39,12 +39,12 @@ const iconBadgeVariants = cva(
         'chart-5': 'bg-muted text-muted-foreground',
       },
       size: {
-        xs: 'size-5 rounded-none [&>svg]:size-3',
-        sm: 'size-7 rounded-none [&>svg]:size-3.5',
-        md: 'size-8 rounded-none [&>svg]:size-4',
-        title: 'size-8 rounded-none sm:size-9 [&>svg]:size-4',
-        lg: 'size-10 rounded-none [&>svg]:size-5',
-        stat: 'size-5 rounded-none sm:size-7 [&>svg]:size-3 sm:[&>svg]:size-3.5',
+        xs: 'size-5 rounded-md [&>svg]:size-3',
+        sm: 'size-7 rounded-md [&>svg]:size-3.5',
+        md: 'size-8 rounded-md [&>svg]:size-4',
+        title: 'size-8 rounded-md sm:size-9 [&>svg]:size-4',
+        lg: 'size-10 rounded-md [&>svg]:size-5',
+        stat: 'size-5 rounded-md sm:size-7 [&>svg]:size-3 sm:[&>svg]:size-3.5',
       },
     },
     defaultVariants: {

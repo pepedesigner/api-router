@@ -61,7 +61,7 @@ function BrandLogo({
     >
       <div className='relative h-6 w-6'>
         {loading || !logoLoaded ? (
-          <Skeleton className='absolute inset-0 rounded-none' />
+          <Skeleton className='absolute inset-0 rounded-md' />
         ) : null}
         {displayLogo}
       </div>
@@ -263,7 +263,7 @@ export function MobileDrawer({
 
               {/* Navigation links */}
               <motion.div
-                className='border-border mb-4 flex flex-col rounded-none border text-sm'
+                className='border-border mb-4 flex flex-col rounded-md border text-sm'
                 variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
               >
                 {loading ? (

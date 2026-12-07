@@ -144,7 +144,7 @@ export function LogStatCards(props: LogStatCardsProps) {
   })
 
   return (
-    <div className='overflow-hidden rounded-none border'>
+    <div className='overflow-hidden rounded-md border'>
       <div className='divide-border/60 grid min-w-0 grid-cols-2 divide-x sm:grid-cols-3 lg:grid-cols-7'>
         {items.map((it, idx) => {
           const Icon = it.icon
@@ -200,7 +200,7 @@ export function LogStatCards(props: LogStatCardsProps) {
                 <IconBadge
                   tone={it.iconTone}
                   size='stat'
-                  className='size-4 rounded-none sm:size-7 sm:rounded-none [&>svg]:size-2.5 sm:[&>svg]:size-3.5'
+                  className='size-4 rounded-md sm:size-7 sm:rounded-md [&>svg]:size-2.5 sm:[&>svg]:size-3.5'
                 >
                   <Icon />
                 </IconBadge>

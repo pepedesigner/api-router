@@ -221,7 +221,7 @@ export function ViewLogsDialog({
           {t('Deployment logs')}
         </>
       }
-      contentClassName='flex h-[calc(100dvh-2rem)] flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-none max-sm:p-4 sm:h-[80vh] sm:max-w-4xl'
+      contentClassName='flex h-[calc(100dvh-2rem)] flex-col max-sm:w-screen max-sm:max-w-none max-sm:rounded-md max-sm:p-4 sm:h-[80vh] sm:max-w-4xl'
       titleClassName='flex items-center gap-2'
       contentHeight='min(72vh, 720px)'
       bodyClassName='space-y-4'
@@ -256,7 +256,7 @@ export function ViewLogsDialog({
             <Download className='mr-2 h-4 w-4' />
             {t('Download')}
           </Button>
-          <div className='col-span-2 flex items-center justify-between gap-2 rounded-none border px-3 py-1.5 sm:col-span-1'>
+          <div className='col-span-2 flex items-center justify-between gap-2 rounded-md border px-3 py-1.5 sm:col-span-1'>
             <span className='text-xs'>{t('Auto refresh')}</span>
             <Switch checked={autoRefresh} onCheckedChange={setAutoRefresh} />
           </div>
@@ -319,7 +319,7 @@ export function ViewLogsDialog({
       </div>
       <div
         ref={scrollRef}
-        className='bg-muted flex-1 overflow-auto rounded-none border p-3 sm:p-4'
+        className='bg-muted flex-1 overflow-auto rounded-md border p-3 sm:p-4'
         onScroll={(e) => {
           const target = e.target as HTMLDivElement
           const isAtBottom =

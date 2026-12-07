@@ -56,7 +56,7 @@ export function PluginTransformSection(props: {
   const scope = declaredPluginScope({ scope: props.scope })
   return (
     <section
-      className='space-y-4 rounded-none border p-4'
+      className='space-y-4 rounded-md border p-4'
       aria-label={t('Request processing')}
     >
       <h3 className='text-sm font-semibold'>{t('Request processing')}</h3>

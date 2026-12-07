@@ -49,7 +49,7 @@ const MOBILE_SKELETON_KEYS = [
 
 function RedemptionsMobileSkeleton() {
   return (
-    <div className='divide-border overflow-hidden rounded-none border'>
+    <div className='divide-border overflow-hidden rounded-md border'>
       {MOBILE_SKELETON_KEYS.map((key) => (
         <div
           key={key}
@@ -57,7 +57,7 @@ function RedemptionsMobileSkeleton() {
         >
           <div className='flex items-center justify-between'>
             <Skeleton className='h-4 w-32' />
-            <Skeleton className='h-5 w-16 rounded-none' />
+            <Skeleton className='h-5 w-16 rounded-md' />
           </div>
           <div className='flex items-center justify-between gap-3'>
             <Skeleton className='h-7 w-44' />
@@ -83,7 +83,7 @@ export function RedemptionsMobileList(props: RedemptionsMobileListProps) {
 
   if (!rows.length) {
     return (
-      <div className='rounded-none border p-8'>
+      <div className='rounded-md border p-8'>
         <Empty className='border-none p-0'>
           <EmptyHeader>
             <EmptyMedia variant='icon'>
@@ -102,7 +102,7 @@ export function RedemptionsMobileList(props: RedemptionsMobileListProps) {
   }
 
   return (
-    <div className='divide-border overflow-hidden rounded-none border'>
+    <div className='divide-border overflow-hidden rounded-md border'>
       {rows.map((row) => {
         const redemption = row.original
         const expired = isRedemptionExpired(

@@ -62,12 +62,12 @@ export function ChannelPriorityDropHint(props: {
       className={cn(
         'text-popover-foreground p-3',
         props.container.dataset.priorityView !== 'table' &&
-          'bg-popover rounded-none border '
+          'bg-popover rounded-md border '
       )}
     >
       <Badge
         variant={joining ? 'default' : 'warning'}
-        className='h-auto min-h-7 w-full justify-start gap-2 rounded-none px-2.5 py-1.5 text-sm leading-snug whitespace-normal'
+        className='h-auto min-h-7 w-full justify-start gap-2 rounded-md px-2.5 py-1.5 text-sm leading-snug whitespace-normal'
       >
         {joining ? (
           <Layers aria-hidden className='shrink-0' />

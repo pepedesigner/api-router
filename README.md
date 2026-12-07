@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./docs/images/mark.png" width="88" alt="The Peperouter mark: an ink tile with a stencilled P and a magenta stem">
+<img src="./docs/images/mark.png" width="88" alt="The API Router mark: a rounded ink tile with a stencilled A and an ink-blue crossbar">
 
-# Peperouter
+# API Router
 
-**An AI gateway for models, applications and agents — redrawn as a Swiss poster.**
+**An AI gateway for models, applications and agents — routed through one endpoint.**
 
 One endpoint for OpenAI, Anthropic, Google Gemini and every model behind them: routing, quotas, billing and audit in a single self-hosted binary.
 
@@ -14,27 +14,27 @@ One endpoint for OpenAI, Anthropic, Google Gemini and every model behind them: r
 
 ## What this repository is
 
-Peperouter is a self-hosted AI gateway. It speaks the four major text protocols
+API Router is a self-hosted AI gateway. It speaks the four major text protocols
 (OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, Gemini), routes
 requests across upstream channels with weights and failover, and accounts for
 every token in a currency you choose.
 
 It is built on the [New API](https://github.com/QuantumNous/new-api) /
 [One API](https://github.com/songquanpeng/one-api) lineage — the Go service,
-relay layer and operator features are theirs. **The interface in `web/` has been
-rebuilt from the ground up** on a new design system: *Sodium*, a Swiss /
-international-poster language. See [DESIGN.md](./DESIGN.md) for the full
-specification.
+relay layer and operator features are theirs. The interface in `web/` is
+organised by a design system documented in [DESIGN.md](./DESIGN.md): warm paper,
+ink type, hairline rules, one accent stamp and two typefaces.
 
 ## Screenshots
 
 The marketing sheet and the operator console share one language: warm paper,
-ink type, hairline rules, one accent stamp, and two typefaces.
+ink type, hairline rules, one ink-blue accent stamp, and two typefaces. Screens
+below predate the current palette and corner radius; the structure is unchanged.
 
 | | |
 | --- | --- |
 | ![Landing page](./docs/images/landing.png) | ![API keys](./docs/images/console-keys.png) |
-| **Landing** — paper stock, one accent, the rules carry the structure | **API keys** — a print table: 2px header rule, hairline rows, tabular numerals |
+| **Landing** — paper stock, one accent, the rules carry the structure | **API keys** — a ruled table: 2px header rule, hairline rows, tabular numerals |
 
 | |
 | --- |
@@ -73,14 +73,14 @@ If a thing looks detached, it is the wrong design.
 </td></tr>
 <tr><td>
 
-**Zero corner radius.**
-A rectangle is a rectangle. The entire radius scale is pinned to `0` in one
-place, so no component can drift.
+**One radius, everywhere.**
+A single `--radius` drives the whole scale, so cards, inputs, popovers and
+buttons share one corner and no component can drift.
 
 </td><td>
 
 **Two faces, no exceptions.**
-Inter Tight for structure, JetBrains Mono for every numeral. All figures are
+Public Sans for structure, JetBrains Mono for every numeral. All figures are
 tabular, so columns of quotas line up like a specimen sheet.
 
 </td></tr>
@@ -88,25 +88,24 @@ tabular, so columns of quotas line up like a specimen sheet.
 
 ### The mark
 
-<p align="center"><img src="./docs/images/mark.png" width="56" alt="The Peperouter mark"></p>
+<p align="center"><img src="./docs/images/mark.png" width="56" alt="The API Router mark"></p>
 
-The logo is built the way a printer would build it: a square ink tile, a **P**
-stencilled out of it, and the magenta stem that keeps the counter open even at
-16px in a browser tab.
+The logo is a rounded ink tile with an **A** stencilled out of it and an ink-blue
+crossbar that keeps the counter open even at 16px in a browser tab.
 
-- **Cut, not drawn.** The letter is negative space inside the plate, so it never
+- **Cut, not drawn.** The letter is negative space inside the tile, so it never
   needs a stroke weight that only works at one size — it is legible from a 16px
   favicon up to the sign-in screen.
-- **Self-inverting.** The plate is `currentColor` and the letter is the surface
+- **Self-inverting.** The tile is `currentColor` and the letter is the surface
   colour, so on an ink footer or in dark mode the same mark reprints itself
   without a second asset.
-- **One accent.** The stem is the only place in the product where the brand
+- **One accent.** The crossbar is the only place in the product where the brand
   colour is used structurally; every accent preset reprints the mark in its own
   hue.
 
-It ships as one source of truth, `web/public/brand/peperouter-icon.svg`, with
+It ships as one source of truth, `web/public/brand/api-router-icon.svg`, with
 rasterised `logo.png`, `favicon.ico` and `apple-touch-icon.png` beside it, and as
-the `<PeperouterMark>` React component for in-app use.
+the `<ApiRouterMark>` React component for in-app use.
 
 ## Capabilities
 
@@ -148,7 +147,7 @@ This starts a single instance with SQLite, bound to localhost:
 
 ```bash
 mkdir -p data
-docker run --name peperouter -d --restart unless-stopped \
+docker run --name api-router -d --restart unless-stopped \
   -p 127.0.0.1:3000:3000 \
   -e TZ=Asia/Shanghai \
   -v "$(pwd)/data:/data" \
@@ -165,7 +164,7 @@ Requires Go 1.26+ (see `go.mod`) and [Bun](https://bun.sh) 1.1+.
 
 ```bash
 # 1. Backend — SQLite by default, listens on :3000
-PORT=3000 SQLITE_PATH=./data/peperouter.db go run main.go
+PORT=3000 SQLITE_PATH=./data/api-router.db go run main.go
 
 # 2. Frontend dev server — proxies /api, /v1, /mj and /pg to :3000
 cd web
@@ -184,17 +183,17 @@ Open the URL printed by `rsbuild` (usually `http://localhost:3001`). Use
    subscription.
 3. Create an API key in the console with access to the same group and models.
 4. Point your client's base URL at `http://localhost:3000/v1` for
-   OpenAI-compatible clients, using the **Peperouter-issued key**.
+   OpenAI-compatible clients, using the **API Router-issued key**.
 
 ```bash
 # List the models this key can reach
-export PEPEROUTER_KEY="sk-..."
+export API_ROUTER_KEY="sk-..."
 curl --fail-with-body http://localhost:3000/v1/models \
-  -H "Authorization: Bearer ${PEPEROUTER_KEY}"
+  -H "Authorization: Bearer ${API_ROUTER_KEY}"
 
 # Then call Responses with an enabled model
 curl --fail-with-body http://localhost:3000/v1/responses \
-  -H "Authorization: Bearer ${PEPEROUTER_KEY}" \
+  -H "Authorization: Bearer ${API_ROUTER_KEY}" \
   -H "Content-Type: application/json" \
   -d '{"model":"your-enabled-model","input":"Hello!"}'
 ```
@@ -218,15 +217,15 @@ bun run test       # vitest
 
 | File | Responsibility |
 | --- | --- |
-| `web/src/styles/theme.css` | Poster primitives (paper, ink, the accent stamp, the six data swatches), the semantic token layer for light *and* dark, the type scale, and the radius scale pinned to zero |
+| `web/src/styles/theme.css` | Primitives (paper, ink, the accent stamp, the six data swatches), the semantic token layer for light *and* dark, the type scale, and the shared radius scale |
 | `web/src/styles/index.css` | The component vocabulary: surfaces, rules, `.t-*` type classes, `.poster-grid`, `.status-square`, `.poster-wipe`, `.poster-table`, `.poster-plate` |
 | `web/src/styles/theme-presets.css` | The preset axis — each preset is one accent stamp on the same paper, nothing else |
 | `web/src/components/ui/*` | Primitives rewritten to the language: square buttons with a stepped wipe, ruled cards, stamp badges, print tables, segmented tabs |
 
-**Surfaces are stock changes.** Add `data-surface="paper" | "ink" | "sodium"` to
+**Surfaces are stock changes.** Add `data-surface="paper" | "ink" | "stamp"` to
 any element and it remaps the semantic tokens for its whole subtree — colours,
 borders, muted text — so a component dropped onto ink needs no local overrides.
-`sodium` is the accent plate: the one surface that is a colour.
+`stamp` is the accent plate: the one surface that is a colour.
 
 **Motion is stepped.** Transitions use `steps()`, never eased curves, so motion
 reads as print registration. Everything is suppressed under
@@ -271,13 +270,13 @@ database volume) so state survives redeployment.
 
 ## Documentation and community
 
-- [DESIGN.md](./DESIGN.md) — the Sodium design system
+- [DESIGN.md](./DESIGN.md) — the design system
 - [`AGENTS.md`](./AGENTS.md), [`web/AGENTS.md`](./web/AGENTS.md) — repository conventions for contributors and coding agents
 - Upstream docs: [New API docs](https://docs.newapi.pro)
 
 ## Credits and license
 
-Peperouter stands on the work of the [New API](https://github.com/QuantumNous/new-api)
+API Router stands on the work of the [New API](https://github.com/QuantumNous/new-api)
 and [One API](https://github.com/songquanpeng/one-api) projects: the Go relay,
 channel abstraction, billing engine and operator tooling originate there. The
 Sodium interface layer, the `web/` console and its design system are the work of

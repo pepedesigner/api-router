@@ -41,7 +41,7 @@ function Command({
     <CommandPrimitive
       data-slot='command'
       className={cn(
-        'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-none! p-1',
+        'bg-popover text-popover-foreground flex size-full flex-col overflow-hidden rounded-md! p-1',
         className
       )}
       {...props}
@@ -71,7 +71,7 @@ function CommandDialog({
       </DialogHeader>
       <DialogContent
         className={cn(
-          'top-1/3 translate-y-0 overflow-hidden rounded-none! p-0',
+          'top-1/3 translate-y-0 overflow-hidden rounded-md! p-0',
           className
         )}
         showCloseButton={showCloseButton}
@@ -88,7 +88,7 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot='command-input-wrapper' className='p-1 pb-0'>
-      <InputGroup className='border-border! h-10! rounded-none! border-0 border-b bg-transparent! shadow-none! *:data-[slot=input-group-addon]:pl-3!'>
+      <InputGroup className='border-border! h-10! rounded-md! border-0 border-b bg-transparent! shadow-none! *:data-[slot=input-group-addon]:pl-3!'>
         <CommandPrimitive.Input
           data-slot='command-input'
           className={cn(
@@ -176,7 +176,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot='command-item'
       className={cn(
-        "group/command-item data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-none px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-none! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group/command-item data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-md! data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

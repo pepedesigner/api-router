@@ -48,24 +48,24 @@ const ACCENT_CLASSES: Record<
   // tabs, which made the first screen of the product a colour chart; the tab
   // label already says which protocol it is, so the accent only marks "active".
   emerald: {
-    activeText: 'text-[var(--sodium)]',
-    activeBorder: 'border-[var(--sodium)]',
-    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
+    activeText: 'text-[var(--stamp)]',
+    activeBorder: 'border-[var(--stamp)]',
+    badge: 'bg-[var(--stamp)]/12 text-[var(--stamp)]',
   },
   amber: {
-    activeText: 'text-[var(--sodium)]',
-    activeBorder: 'border-[var(--sodium)]',
-    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
+    activeText: 'text-[var(--stamp)]',
+    activeBorder: 'border-[var(--stamp)]',
+    badge: 'bg-[var(--stamp)]/12 text-[var(--stamp)]',
   },
   blue: {
-    activeText: 'text-[var(--sodium)]',
-    activeBorder: 'border-[var(--sodium)]',
-    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
+    activeText: 'text-[var(--stamp)]',
+    activeBorder: 'border-[var(--stamp)]',
+    badge: 'bg-[var(--stamp)]/12 text-[var(--stamp)]',
   },
   violet: {
-    activeText: 'text-[var(--sodium)]',
-    activeBorder: 'border-[var(--sodium)]',
-    badge: 'bg-[var(--sodium)]/12 text-[var(--sodium)]',
+    activeText: 'text-[var(--stamp)]',
+    activeBorder: 'border-[var(--stamp)]',
+    badge: 'bg-[var(--stamp)]/12 text-[var(--stamp)]',
   },
 }
 
@@ -209,7 +209,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
     <div className={cn('mx-auto w-full max-w-2xl', props.className)}>
       <div
         className={cn(
-          'overflow-hidden rounded-none border border-border bg-card'
+          'overflow-hidden rounded-md border border-border bg-card'
         )}
       >
         {/* Tab strip */}
@@ -240,7 +240,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
           <div className='ml-auto flex items-center gap-2 pr-2 sm:pr-3'>
             <span
               aria-hidden
-              className='ring-border inline-block size-2 bg-[var(--sodium)] ring-1'
+              className='ring-border inline-block size-2 bg-[var(--stamp)] ring-1'
             />
             <span className='text-foreground/40 font-mono text-[10px] tracking-wider uppercase'>
               200 ok
@@ -257,7 +257,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
         >
           <span
             className={cn(
-              'rounded-none px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider',
+              'rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider',
               accent.badge
             )}
           >
@@ -521,7 +521,7 @@ function StringText(props: { children: ReactNode }) {
 
 function NumberText(props: { children: ReactNode }) {
   return (
-    <span className='font-medium text-[var(--sodium)]'>{props.children}</span>
+    <span className='font-medium text-[var(--stamp)]'>{props.children}</span>
   )
 }
 

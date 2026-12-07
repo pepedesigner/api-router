@@ -37,7 +37,7 @@ export function CTA(props: CTAProps) {
 
   return (
     // Closing statement: a full-bleed ink plate, the inverted stock that ends
-    // the sheet. Type and rules are printed in sodium.
+    // the sheet. Type and rules are printed in the stamp colour.
     <section
       data-surface='ink'
       className='border-border relative z-10 overflow-hidden border-t-2 py-16 md:py-24'

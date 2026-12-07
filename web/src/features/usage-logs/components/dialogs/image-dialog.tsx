@@ -73,17 +73,17 @@ export function ImageDialog({
     >
       <ScrollArea className='max-h-[600px]'>
         <div className='py-4'>
-          <div className='bg-muted/50 relative flex min-h-[300px] items-center justify-center rounded-none border'>
+          <div className='bg-muted/50 relative flex min-h-[300px] items-center justify-center rounded-md border'>
             {/* Skeleton - show when loading or error */}
             {(isLoading || hasError) && (
-              <Skeleton className='absolute inset-0 h-full w-full rounded-none' />
+              <Skeleton className='absolute inset-0 h-full w-full rounded-md' />
             )}
 
             {/* Actual Image */}
             <img
               src={imageUrl}
               alt={t('Generated image')}
-              className={`max-h-[550px] w-full rounded-none object-contain ${
+              className={`max-h-[550px] w-full rounded-md object-contain ${
                 isLoading || hasError ? 'opacity-0' : 'opacity-100'
               }`}
               onLoad={handleImageLoad}
@@ -102,7 +102,7 @@ export function ImageDialog({
           </div>
 
           {/* Image URL */}
-          <div className='bg-muted mt-4 rounded-none p-3'>
+          <div className='bg-muted mt-4 rounded-md p-3'>
             <p className='text-muted-foreground font-mono text-xs break-all'>
               {imageUrl}
             </p>

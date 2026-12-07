@@ -74,7 +74,7 @@ export function LegalDocument({
         <div className='mx-auto max-w-2xl py-12'>
           <Card>
             <CardHeader className='flex flex-row items-center gap-4'>
-              <div className='bg-muted rounded-none p-2'>
+              <div className='bg-muted rounded-md p-2'>
                 <FileWarning className='text-muted-foreground h-5 w-5' />
               </div>
               <div className='space-y-1'>

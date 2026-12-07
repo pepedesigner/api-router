@@ -182,7 +182,7 @@ export const ModelPricingSheet = forwardRef<
           scrollHeader={scrollHeader}
           onSave={onSave}
           isSaving={isSaving}
-          className='h-full rounded-none border-0'
+          className='h-full rounded-md border-0'
         />
       </SheetContent>
     </Sheet>
@@ -871,7 +871,7 @@ export const ModelPricingEditorPanel = forwardRef<
   return (
     <div
       className={cn(
-        'bg-background flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-none border',
+        'bg-background flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-md border',
         className
       )}
     >
@@ -1075,7 +1075,7 @@ export const ModelPricingEditorPanel = forwardRef<
                         <Field
                           className={cn(
                             'min-w-0',
-                            embedded && 'rounded-none border p-3'
+                            embedded && 'rounded-md border p-3'
                           )}
                         >
                           <FieldLabel htmlFor={promptPriceId}>
@@ -1186,7 +1186,7 @@ export const ModelPricingEditorPanel = forwardRef<
 
               <aside
                 aria-label={t('Preview')}
-                className='bg-muted/20 min-w-0 rounded-none border @min-[960px]/pricing-editor:sticky @min-[960px]/pricing-editor:top-0'
+                className='bg-muted/20 min-w-0 rounded-md border @min-[960px]/pricing-editor:sticky @min-[960px]/pricing-editor:top-0'
               >
                 <div className='border-b px-3 py-2'>
                   <div className='text-sm font-medium'>

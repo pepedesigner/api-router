@@ -448,7 +448,7 @@ type GroupPricingGuideProps = {
 
 function GuideCodeBlock({ children }: { children: string }) {
   return (
-    <pre className='bg-muted/60 overflow-x-auto rounded-none border px-3 py-2 text-xs leading-6 whitespace-pre-wrap'>
+    <pre className='bg-muted/60 overflow-x-auto rounded-md border px-3 py-2 text-xs leading-6 whitespace-pre-wrap'>
       {children}
     </pre>
   )
@@ -463,7 +463,7 @@ function GuideStepRow({
 }) {
   return (
     <div className='flex items-start gap-2.5 text-sm leading-6'>
-      <span className='bg-muted text-muted-foreground mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-none text-xs font-medium'>
+      <span className='bg-muted text-muted-foreground mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-xs font-medium'>
         {chip}
       </span>
       <span className='text-muted-foreground min-w-0'>{children}</span>
@@ -566,7 +566,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
               )}
             </p>
 
-            <div className='overflow-hidden rounded-none border'>
+            <div className='overflow-hidden rounded-md border'>
               <div className='bg-muted/40 border-b px-3 py-1.5 text-xs font-medium'>
                 {t('Pricing groups')}
               </div>
@@ -598,7 +598,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
               </table>
             </div>
 
-            <div className='overflow-hidden rounded-none border'>
+            <div className='overflow-hidden rounded-md border'>
               <div className='bg-muted/40 border-b px-3 py-1.5 text-xs font-medium'>
                 {t('Special ratio rules')}
               </div>
@@ -620,7 +620,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
             </p>
 
             <div className='space-y-3'>
-              <div className='overflow-hidden rounded-none border'>
+              <div className='overflow-hidden rounded-md border'>
                 <div className='bg-muted/40 border-b px-3 py-2 text-sm font-medium'>
                   {t('Call 1: the token group is premium')}
                 </div>
@@ -643,7 +643,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
                 </div>
               </div>
 
-              <div className='overflow-hidden rounded-none border'>
+              <div className='overflow-hidden rounded-md border'>
                 <div className='bg-muted/40 border-b px-3 py-2 text-sm font-medium'>
                   {t('Call 2: the token group is default')}
                 </div>
@@ -666,7 +666,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
                 </div>
               </div>
 
-              <div className='overflow-hidden rounded-none border'>
+              <div className='overflow-hidden rounded-md border'>
                 <div className='bg-muted/40 border-b px-3 py-2 text-sm font-medium'>
                   {t('Call 3: the token has no group')}
                 </div>
@@ -691,7 +691,7 @@ function GroupPricingGuide({ open, onOpenChange }: GroupPricingGuideProps) {
             </div>
           </section>
 
-          <Accordion className='rounded-none border px-3'>
+          <Accordion className='rounded-md border px-3'>
             <AccordionItem value='groups'>
               <AccordionTrigger>{t('Pricing group example')}</AccordionTrigger>
               <AccordionContent className='space-y-3'>

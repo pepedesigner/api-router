@@ -108,7 +108,7 @@ export function TwoFASetupDialog(props: TwoFASetupDialogProps) {
         )}
         {props.initializing && (
           <div className='flex flex-col items-center justify-center gap-3 py-8'>
-            <div className='border-primary h-8 w-8 animate-spin rounded-none border-4 border-t-transparent' />
+            <div className='border-primary h-8 w-8 animate-spin rounded-md border-4 border-t-transparent' />
             <div className='text-muted-foreground text-sm'>
               {t('Setting up 2FA...')}
             </div>
@@ -131,10 +131,10 @@ export function TwoFASetupDialog(props: TwoFASetupDialogProps) {
                     'Scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, etc.)'
                   )}
                 </p>
-                <div className='flex justify-center rounded-none bg-white p-4'>
+                <div className='flex justify-center rounded-md bg-white p-4'>
                   <QRCodeSVG value={props.setupData.qr_code_data} size={200} />
                 </div>
-                <div className='bg-muted rounded-none p-3'>
+                <div className='bg-muted rounded-md p-3'>
                   <div className='flex items-center justify-between'>
                     <div>
                       <p className='text-muted-foreground text-xs'>
@@ -165,12 +165,12 @@ export function TwoFASetupDialog(props: TwoFASetupDialogProps) {
                     )}
                   </AlertDescription>
                 </Alert>
-                <div className='rounded-none border p-4'>
+                <div className='rounded-md border p-4'>
                   <div className='grid grid-cols-2 gap-2'>
                     {props.setupData.backup_codes.map((code) => (
                       <div
                         key={code}
-                        className='bg-muted rounded-none p-2 text-center font-mono text-sm'
+                        className='bg-muted rounded-md p-2 text-center font-mono text-sm'
                       >
                         {code}
                       </div>

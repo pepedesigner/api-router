@@ -187,7 +187,7 @@ export function MissingModelsDialog({
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className='flex-shrink-0 rounded-none border'>
+            <div className='flex-shrink-0 rounded-md border'>
               <div className='divide-y'>
                 {paginatedModels.map((modelName) => (
                   <div

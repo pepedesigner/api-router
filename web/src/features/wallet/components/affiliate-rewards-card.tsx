@@ -53,8 +53,8 @@ export function AffiliateRewardsCard({
             <Skeleton className='h-5 w-32' />
             <Skeleton className='mt-2 h-4 w-48' />
           </div>
-          <Skeleton className='h-14 rounded-none' />
-          <Skeleton className='h-10 rounded-none' />
+          <Skeleton className='h-14 rounded-md' />
+          <Skeleton className='h-10 rounded-md' />
         </CardContent>
       </Card>
     )

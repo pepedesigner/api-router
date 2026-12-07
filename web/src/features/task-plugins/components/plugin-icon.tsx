@@ -103,7 +103,7 @@ export function PluginIcon(props: PluginIconProps) {
     return (
       <span
         aria-hidden='true'
-        className='bg-muted/40 inline-flex shrink-0 items-center justify-center overflow-hidden rounded-none'
+        className='bg-muted/40 inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md'
         style={{ width: size, height: size }}
       >
         <img
@@ -122,7 +122,7 @@ export function PluginIcon(props: PluginIconProps) {
     <div
       aria-hidden='true'
       className={cn(
-        'flex items-center justify-center rounded-none font-semibold select-none',
+        'flex items-center justify-center rounded-md font-semibold select-none',
         textAvatarClass(descriptor.colorSeed)
       )}
       style={{

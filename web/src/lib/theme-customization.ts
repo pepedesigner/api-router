@@ -34,9 +34,9 @@ const PRESET_PAPER = '#FBFAF8'
 export const THEME_PRESETS = [
   {
     value: 'default',
-    name: 'Sodium',
-    // The house stamp: a deep magenta on paper.
-    swatches: [PRESET_PAPER, '#C9168C'],
+    name: 'Signal',
+    // The house stamp: an ink-blue plate on paper.
+    swatches: [PRESET_PAPER, '#1B5FC4'],
   },
   {
     value: 'rose-garden',

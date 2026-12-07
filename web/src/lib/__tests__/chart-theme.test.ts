@@ -54,8 +54,8 @@ describe('poster chart theme', () => {
     const { buildPosterChartTheme } = await loadModule()
     const theme = buildPosterChartTheme('light')
 
-    expect(theme.fontFamily).toContain('Inter Tight')
-    expect(theme.axis.label.style.fontFamily).toContain('Inter Tight')
+    expect(theme.fontFamily).toContain('Public Sans')
+    expect(theme.axis.label.style.fontFamily).toContain('Public Sans')
   })
 
   it('registers once per mode and makes the requested theme current', async () => {

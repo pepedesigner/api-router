@@ -177,7 +177,7 @@ function RadioGroupItem(props: {
     >
       <div
         className={cn(
-          'ring-border relative rounded-none ring-[1px]',
+          'ring-border relative rounded-md ring-[1px]',
           'group-data-checked:ring-primary group-data-checked:',
           'group-focus-visible:ring-2'
         )}
@@ -269,7 +269,7 @@ function PresetConfig() {
           >
             <div
               className={cn(
-                'ring-border relative h-12 rounded-none ring-[1px] transition',
+                'ring-border relative h-12 rounded-md ring-[1px] transition',
                 'group-data-checked:ring-primary group-data-checked:',
                 'group-focus-visible:ring-2',
                 'group-hover:ring-primary/60'
@@ -277,7 +277,7 @@ function PresetConfig() {
             >
               <div
                 aria-hidden='true'
-                className='absolute inset-0 rounded-none'
+                className='absolute inset-0 rounded-md'
                 style={{
                   background:
                     preset.value === 'default'
@@ -316,7 +316,7 @@ const FONT_OPTIONS: {
   preview?: string
 }[] = [
   { value: 'default', label: 'Auto', preview: undefined },
-  { value: 'sans', label: 'Sans', preview: 'var(--font-public-sans)' },
+  { value: 'sans', label: 'System', preview: 'var(--font-system)' },
   { value: 'serif', label: 'Serif', preview: 'var(--font-serif)' },
 ]
 
@@ -350,7 +350,7 @@ function FontConfig() {
           >
             <div
               className={cn(
-                'ring-border relative h-12 rounded-none ring-[1px] transition',
+                'ring-border relative h-12 rounded-md ring-[1px] transition',
                 'group-data-checked:ring-primary group-data-checked:',
                 'group-focus-visible:ring-2',
                 'group-hover:ring-primary/60'
@@ -420,7 +420,7 @@ function RadiusConfig() {
           >
             <div
               className={cn(
-                'ring-border relative h-12 rounded-none ring-[1px] transition',
+                'ring-border relative h-12 rounded-md ring-[1px] transition',
                 'group-data-checked:ring-primary group-data-checked:',
                 'group-focus-visible:ring-2',
                 'group-hover:ring-primary/60'
@@ -462,7 +462,7 @@ function ScalePreview(props: { rows: number; rowGap: string }) {
         (width) => (
           <span
             key={width}
-            className='bg-foreground/60 block h-[2px] rounded-none'
+            className='bg-foreground/60 block h-[2px] rounded-md'
             style={{ width: `${width}%` }}
           />
         )
@@ -507,7 +507,7 @@ function ScaleConfig() {
           >
             <div
               className={cn(
-                'ring-border relative h-12 rounded-none ring-[1px] transition',
+                'ring-border relative h-12 rounded-md ring-[1px] transition',
                 'group-data-checked:ring-primary group-data-checked:',
                 'group-focus-visible:ring-2',
                 'group-hover:ring-primary/60'
@@ -648,7 +648,7 @@ function ContentLayoutConfig() {
           >
             <div
               className={cn(
-                'ring-border relative h-12 rounded-none ring-[1px] transition',
+                'ring-border relative h-12 rounded-md ring-[1px] transition',
                 'group-data-checked:ring-primary group-data-checked:',
                 'group-focus-visible:ring-2',
                 'group-hover:ring-primary/60'
@@ -680,15 +680,15 @@ function ContentLayoutConfig() {
 function ContentLayoutPreview(props: { centered: boolean }) {
   return (
     <div aria-hidden='true' className='absolute inset-2 flex flex-col gap-1.5'>
-      <span className='bg-foreground/40 block h-1.5 w-full rounded-none' />
+      <span className='bg-foreground/40 block h-1.5 w-full rounded-md' />
       <div
         className={cn(
           'flex flex-1 flex-col gap-1',
           props.centered ? 'mx-auto w-1/2' : 'w-full'
         )}
       >
-        <span className='bg-foreground/60 block h-[2px] w-full rounded-none' />
-        <span className='bg-foreground/60 block h-[2px] w-3/4 rounded-none' />
+        <span className='bg-foreground/60 block h-[2px] w-full rounded-md' />
+        <span className='bg-foreground/60 block h-[2px] w-3/4 rounded-md' />
       </div>
     </div>
   )

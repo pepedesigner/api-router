@@ -236,7 +236,7 @@ export function CommonLogMobileCard<TData>(props: {
                   label={field.value}
                   copyable={false}
                   icon={KeyRound}
-                  className='border-border/60 bg-muted/30 text-foreground max-w-full rounded-none border px-1.5 py-0.5 text-sm'
+                  className='border-border/60 bg-muted/30 text-foreground max-w-full rounded-md border px-1.5 py-0.5 text-sm'
                 />
               )
             }
@@ -332,7 +332,7 @@ export function CommonLogMobileCard<TData>(props: {
           if (!open) setSelectedField(null)
         }}
         title={activeField?.label ?? t('Details')}
-        contentClassName='max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[85dvh] max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-none max-sm:pb-[max(1rem,env(safe-area-inset-bottom))] [&_[data-slot=dialog-close]]:size-11'
+        contentClassName='max-sm:top-auto max-sm:bottom-0 max-sm:max-h-[85dvh] max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-md max-sm:pb-[max(1rem,env(safe-area-inset-bottom))] [&_[data-slot=dialog-close]]:size-11'
         footer={
           activeField && (
             <CopyButton
@@ -348,7 +348,7 @@ export function CommonLogMobileCard<TData>(props: {
       >
         {activeField && (
           <div className='space-y-4'>
-            <p className='bg-muted rounded-none p-4 text-base [overflow-wrap:anywhere] whitespace-pre-wrap'>
+            <p className='bg-muted rounded-md p-4 text-base [overflow-wrap:anywhere] whitespace-pre-wrap'>
               {activeField.value}
             </p>
             {selectedField === 'model' && model.responseModel && (

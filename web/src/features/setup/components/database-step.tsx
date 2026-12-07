@@ -82,7 +82,7 @@ export function DatabaseStep({ status }: DatabaseStepProps) {
 
   return (
     <div className='space-y-4'>
-      <div className='bg-card flex items-center justify-between rounded-none border p-4'>
+      <div className='bg-card flex items-center justify-between rounded-md border p-4'>
         <div className='space-y-1'>
           <p className='text-muted-foreground text-sm font-medium'>
             {t('Detected database')}
@@ -119,7 +119,7 @@ export function DatabaseStep({ status }: DatabaseStepProps) {
               )}
             </p>
             {isElectron && electronDataDir && (
-              <p className='border-warning/30 mt-3 rounded-none border px-3 py-2 font-mono text-xs'>
+              <p className='border-warning/30 mt-3 rounded-md border px-3 py-2 font-mono text-xs'>
                 {t('Data directory:')} {electronDataDir}
               </p>
             )}

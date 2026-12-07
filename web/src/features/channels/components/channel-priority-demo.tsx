@@ -90,7 +90,7 @@ export function ChannelPriorityDemo(props: {
     <div>
       <div
         className={cn(
-          'mb-3 grid gap-1.5 rounded-none border p-3',
+          'mb-3 grid gap-1.5 rounded-md border p-3',
           same
             ? 'border-primary/30 bg-primary/5'
             : 'border-warning/40 bg-warning/5'
@@ -109,7 +109,7 @@ export function ChannelPriorityDemo(props: {
       <ol
         aria-label={card ? t('Card view') : t('Table view')}
         className={cn(
-          'bg-muted/30 relative m-0 list-none overflow-hidden rounded-none border p-0',
+          'bg-muted/30 relative m-0 list-none overflow-hidden rounded-md border p-0',
           card ? 'h-60' : 'h-52'
         )}
       >
@@ -118,7 +118,7 @@ export function ChannelPriorityDemo(props: {
             <li
               aria-hidden
               role='presentation'
-              className='absolute inset-x-3 top-35 h-13 rounded-none border border-dashed opacity-30'
+              className='absolute inset-x-3 top-35 h-13 rounded-md border border-dashed opacity-30'
             />
             <motion.li
               aria-hidden
@@ -136,7 +136,7 @@ export function ChannelPriorityDemo(props: {
             aria-hidden
             role='presentation'
             className={cn(
-              'absolute z-20 rounded-none bg-warning',
+              'absolute z-20 rounded-md bg-warning',
               card
                 ? 'top-3 left-1/2 h-24 w-0.5'
                 : 'inset-x-3 top-[4.5rem] h-0.5'
@@ -178,7 +178,7 @@ export function ChannelPriorityDemo(props: {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                'bg-background absolute top-3 left-3 flex min-w-0 rounded-none border',
+                'bg-background absolute top-3 left-3 flex min-w-0 rounded-md border',
                 layout,
                 peer && 'border-primary bg-primary/5',
                 target && same && 'border-primary',

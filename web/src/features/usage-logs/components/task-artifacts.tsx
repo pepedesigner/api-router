@@ -150,7 +150,7 @@ function ArtifactMedia(props: {
         src={props.mediaUrl}
         alt={props.artifact.key}
         loading='lazy'
-        className='max-h-[60vh] w-full rounded-none object-contain'
+        className='max-h-[60vh] w-full rounded-md object-contain'
         onError={props.onError}
       />
     )
@@ -161,7 +161,7 @@ function ArtifactMedia(props: {
         src={props.mediaUrl}
         controls
         preload='metadata'
-        className='max-h-[60vh] w-full rounded-none bg-black'
+        className='max-h-[60vh] w-full rounded-md bg-black'
         onError={props.onError}
       />
     )
@@ -217,7 +217,7 @@ function TaskArtifactCard(props: { artifact: TaskArtifact }) {
   let cardContent = (
     <div
       className={cn(
-        'bg-muted/40 text-muted-foreground flex items-center justify-center rounded-none',
+        'bg-muted/40 text-muted-foreground flex items-center justify-center rounded-md',
         isVisualArtifact ? 'aspect-video min-h-48' : 'min-h-20'
       )}
     >
@@ -318,7 +318,7 @@ function TaskArtifacts(props: TaskArtifactsProps) {
   if (artifactsQuery.isPending) {
     return (
       <div aria-label={t('Loading...')}>
-        <Skeleton className='aspect-video min-h-48 w-full rounded-none' />
+        <Skeleton className='aspect-video min-h-48 w-full rounded-md' />
       </div>
     )
   }
@@ -511,7 +511,7 @@ function LegacyVideoMedia(props: LegacyVideoMediaProps) {
       src={props.contentUrl}
       controls
       preload='metadata'
-      className='max-h-[60vh] w-full rounded-none bg-black'
+      className='max-h-[60vh] w-full rounded-md bg-black'
       onError={() => setMediaFailed(true)}
     />
   )

@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 
 /* ==========================================================================
- * POSTER DESIGN SYSTEM — "Sodium"
+ * POSTER DESIGN SYSTEM
  *
  * A Swiss / international-poster visual language, printed in two stocks:
  *
@@ -26,13 +26,13 @@ For commercial licensing, please contact support@quantumnous.com
  *     type and rules are ink. There is no coloured background anywhere —
  *     a saturated ground is a poster trick that stops working the moment it
  *     has to hold a table.
- *   · One accent. A single stamp colour (deep magenta by default) marks
+ *   · One accent. A single stamp colour (ink blue by default) marks
  *     focus, the current item, links and the hover stamp. Colour that means
  *     nothing is removed; every preset only changes this one swatch.
  *   · Two line weights. A hairline separates rows, inputs and panel edges;
  *     an ink rule frames section breaks and table heads. Never both.
- *   · Zero corner radius. Ever. A rectangle is a rectangle.
- *   · Two faces: Inter Tight for structure, JetBrains Mono for data.
+ *   · One shared corner radius, driven by `--radius`.
+ *   · Two faces: Public Sans for structure, JetBrains Mono for data.
  *   · Tabular numerals so columns of numbers line up like a specimen sheet.
  *   · Charts are the one place the full six-swatch set is allowed.
  *   · Motion is stepped (steps()), never eased, so it reads as print
@@ -43,10 +43,10 @@ For commercial licensing, please contact support@quantumnous.com
 
 @theme inline {
   --font-sans: var(--font-ui-sans);
-  /* Poster structural face. Inter Tight's narrow apertures hold up at the
-   * clamped display sizes used by the .t-h1 / .t-h2 scale. */
+  /* Structural face. Public Sans holds up at the clamped display sizes used
+   * by the .t-h1 / .t-h2 scale. */
   --font-display:
-    'Inter Tight Variable', 'Inter Tight', var(--font-ui-sans), sans-serif;
+    'Public Sans Variable', 'Public Sans', var(--font-ui-sans), sans-serif;
   --font-public-sans: 'Public Sans Variable', 'Public Sans', sans-serif;
   /* Data face. Every numeral in the product is table-figured and set in this
    * stack so counters, quotas and token counts align across rows. */
@@ -70,7 +70,7 @@ For commercial licensing, please contact support@quantumnous.com
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
   /* --- Poster primitives, exposed as Tailwind utilities ------------------ */
-  --color-sodium: var(--sodium);
+  --color-stamp: var(--stamp);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-poster-blue: var(--poster-blue);
@@ -127,9 +127,9 @@ For commercial licensing, please contact support@quantumnous.com
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Radius scale collapses to zero. Every `rounded-{sm,md,lg,xl,2xl,3xl,4xl}`
-   * in the codebase resolves to a right angle in one place, which is how the
-   * poster language stays consistent without touching hundreds of files. */
+  /* Radius scale derives from one `--radius`. Every `rounded-{sm,md,lg,xl,
+   * 2xl,3xl,4xl}` in the codebase resolves to that shared corner, which is how
+   * the whole product stays consistent without touching hundreds of files. */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -161,7 +161,7 @@ For commercial licensing, please contact support@quantumnous.com
 
   /* The one accent. It appears where the product needs a marker — focus,
    * current item, the hover stamp, links, chart 1 — and nowhere else. */
-  --sodium: #c9168c;
+  --stamp: #1b5fc4;
 
   /* One measure for every public sheet. The header and the page body read the
    * same value, so the mark always sits on the content's own edge instead of
@@ -180,16 +180,21 @@ For commercial licensing, please contact support@quantumnous.com
   --poster-gutter: 16px;
   --poster-margin: 24px;
 
-  /* Geometry: the whole radius scale is pinned to zero. */
-  --radius: 0rem;
+  /* Geometry: one radius drives the whole scale. */
+  --radius: 0.5rem;
   --app-header-height: 3.5rem;
   /* Static build-channel fallback consumed when JS hasn't booted yet. */
   --app-rev: '2k6e8r7p';
-  /* Inter Tight carries the poster structure; explicit Sans swaps it out. */
+  /* Public Sans carries the structure; the explicit font axis can still swap
+   * it out. */
   --font-ui-sans:
-    'Inter Tight Variable', 'Inter Tight', 'PingFang SC', 'Hiragino Sans GB',
+    'Public Sans Variable', 'Public Sans', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   --font-body: var(--font-ui-sans);
+  /* The browser's own sans, opt-in through the font axis. */
+  --font-system:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, system-ui, sans-serif;
 
   /* --- Surface: paper (the default stock) -------------------------------- */
   --background: var(--paper);
@@ -230,7 +235,7 @@ For commercial licensing, please contact support@quantumnous.com
   --border: #e2ddd4;
   --rule: var(--ink);
   --input: #cec8bc;
-  --ring: var(--sodium);
+  --ring: var(--stamp);
 
   --chart-1: var(--poster-blue);
   --chart-2: var(--poster-pink);
@@ -245,12 +250,12 @@ For commercial licensing, please contact support@quantumnous.com
   --sidebar-foreground: var(--ink);
   /* The current item is where the accent earns its keep: one block of stamp
    * colour per screen, everything else ink on paper. */
-  --sidebar-primary: var(--sodium);
+  --sidebar-primary: var(--stamp);
   --sidebar-primary-foreground: var(--paper-raised);
   --sidebar-accent: #ebe6df;
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--sodium);
+  --sidebar-ring: var(--stamp);
 
   --skeleton-base: #efeae3;
   --skeleton-highlight: #f8f5f0;
@@ -275,7 +280,7 @@ For commercial licensing, please contact support@quantumnous.com
   color-scheme: dark;
   /* Surface: ink — the same sheet printed in reverse. Paper becomes type,
      ink becomes the stock, and the accent lifts so it still reads. */
-  --sodium: #ff64b4;
+  --stamp: #5ea0ff;
   --background: var(--ink-ground);
   --foreground: #f5f2ec;
 
@@ -310,7 +315,7 @@ For commercial licensing, please contact support@quantumnous.com
    * #6f6a61 sat at 2.4:1 and read as a third, heavier hairline. */
   --rule: color-mix(in srgb, var(--paper) 76%, var(--ink-ground));
   --input: #443e36;
-  --ring: var(--sodium);
+  --ring: var(--stamp);
 
   --chart-1: #5ea0ff;
   --chart-2: #f0a2d6;
@@ -323,12 +328,12 @@ For commercial licensing, please contact support@quantumnous.com
 
   --sidebar: #171614;
   --sidebar-foreground: #f5f2ec;
-  --sidebar-primary: var(--sodium);
+  --sidebar-primary: var(--stamp);
   --sidebar-primary-foreground: var(--ink-ground);
   --sidebar-accent: #242220;
   --sidebar-accent-foreground: #f5f2ec;
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--sodium);
+  --sidebar-ring: var(--stamp);
 
   --skeleton-base: #232120;
   --skeleton-highlight: #302c27;
