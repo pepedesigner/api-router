@@ -16,12 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useQueryClient } from '@tanstack/react-query'
 import i18next from 'i18next'
 import { useState, useEffect, useCallback } from 'react'
 import { toast } from 'sonner'
 
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
-import { getSelf } from '@/lib/api'
+import { refreshSelf } from '@/lib/self-query'
 import { handleServerError } from '@/lib/handle-server-error'
 import {
   getServerMessage,
@@ -36,6 +37,7 @@ import { generateAffiliateLink } from '../lib'
 // ============================================================================
 
 export function useAffiliate() {
+  const queryClient = useQueryClient()
   const [affiliateCode, setAffiliateCode] = useState<string>('')
   const [affiliateLink, setAffiliateLink] = useState<string>('')
   const [loading, setLoading] = useState(true)
@@ -75,7 +77,7 @@ export function useAffiliate() {
         toast.success(
           getServerMessage(response) || i18next.t('Transfer successful')
         )
-        await getSelf()
+        await refreshSelf(queryClient)
         return true
       }
 
@@ -87,7 +89,7 @@ export function useAffiliate() {
     } finally {
       setTransferring(false)
     }
-  }, [])
+  }, [queryClient])
 
   useEffect(() => {
     fetchAffiliateCode()

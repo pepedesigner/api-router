@@ -742,7 +742,7 @@ const pluginRefreshLockSpace = 0x6e617069
 // WithPluginCredentialRefreshLock runs refresh while no other node or
 // goroutine refreshes a credential of the channel, so a refresh token goes out
 // once even when several nodes need a fresh credential at the same time. MySQL
-// holds a named lock and PostgreSQL a transaction advisory lock, each on a
+// holds a named lock and PostgreSQL a session advisory lock, each on a
 // connection of its own, and SQLite, which serves one node, a process lock.
 // None of them locks the channel row: no writer of the channel waits for the
 // network call refresh makes. ctx bounds the wait for the lock only.
@@ -768,12 +768,25 @@ func WithPluginCredentialRefreshLock(ctx context.Context, channelID int, refresh
 			return refresh()
 		})
 	case common.UsingMainDatabase(common.DatabaseTypePostgreSQL):
-		// The commit releases the lock; it must not fail because ctx ended
-		// while refresh ran.
-		return DB.Transaction(func(tx *gorm.DB) error {
-			if err := tx.WithContext(ctx).Exec("SELECT pg_advisory_xact_lock(?, ?)", pluginRefreshLockSpace, channelID).Error; err != nil {
+		// A session-level advisory lock on a dedicated connection mirrors the
+		// MySQL branch: the lock holder stays pinned to one connection, and
+		// refresh() runs outside a transaction so its network call does not
+		// pin a transaction (and its snapshot) for up to a minute. The writes
+		// refresh() makes therefore commit on their own, as they did before.
+		// lock_timeout makes the wait obey ctx, like GET_LOCK's wait argument.
+		return DB.WithContext(ctx).Connection(func(conn *gorm.DB) error {
+			waitMs := 0
+			if deadline, ok := ctx.Deadline(); ok {
+				waitMs = max(int(time.Until(deadline)/time.Millisecond), 0)
+			}
+			if err := conn.Exec("SELECT set_config('lock_timeout', ?, true)", fmt.Sprintf("%dms", waitMs)).Error; err != nil {
 				return err
 			}
+			if err := conn.WithContext(ctx).Exec("SELECT pg_advisory_lock(?, ?)", pluginRefreshLockSpace, channelID).Error; err != nil {
+				return ErrPluginRefreshLockTimeout
+			}
+			// Release through the same connection, whichever way refresh ended.
+			defer conn.WithContext(context.Background()).Exec("SELECT pg_advisory_unlock(?, ?)", pluginRefreshLockSpace, channelID)
 			return refresh()
 		})
 	default:

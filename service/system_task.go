@@ -332,8 +332,11 @@ func runWithLeaseHeartbeat(task *model.SystemTask, runnerID string, fn func(ctx 
 		}
 	}()
 
+	// Registered before fn runs, so the heartbeat goroutine is released even
+	// when fn panics.
+	defer close(done)
+
 	fn(ctx)
-	close(done)
 }
 
 func runLogCleanupTask(ctx context.Context, task *model.SystemTask, runnerID string) {

@@ -34,6 +34,7 @@ func GetAllRedemptions(startIdx int, num int) (redemptions []*Redemption, total 
 	defer func() {
 		if r := recover(); r != nil {
 			tx.Rollback()
+			panic(r)
 		}
 	}()
 
@@ -67,6 +68,7 @@ func SearchRedemptions(keyword string, status string, startIdx int, num int) (re
 	defer func() {
 		if r := recover(); r != nil {
 			tx.Rollback()
+			panic(r)
 		}
 	}()
 

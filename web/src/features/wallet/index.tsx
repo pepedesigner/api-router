@@ -16,13 +16,14 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useQueryClient } from '@tanstack/react-query'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { SectionPageLayout } from '@/components/layout'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
-import { getSelf } from '@/lib/api'
+import { refreshSelf } from '@/lib/self-query'
 
 import { AffiliateRewardsCard } from './components/affiliate-rewards-card'
 import { BillingHistoryDialog } from './components/dialogs/billing-history-dialog'
@@ -83,6 +84,7 @@ export function Wallet(props: WalletProps) {
 
   const { status } = useStatus()
   const { currency } = useSystemConfig()
+  const queryClient = useQueryClient()
   const { topupInfo, presetAmounts, loading: topupLoading } = useTopupInfo()
 
   // Calculate effective exchange rate - when display type is USD, use rate of 1
@@ -112,21 +114,20 @@ export function Wallet(props: WalletProps) {
   const { processing: nowPaymentsProcessing, processNowPaymentsPayment } =
     useNowPaymentsPayment()
 
-  // Fetch and refresh user data
+  // Fetch and refresh user data. Goes through the shared `self` query so the
+  // header, dashboard and profile see the same balance, and so a failed load
+  // surfaces to the user instead of rendering a zero balance.
   const fetchUser = useCallback(async () => {
+    setUserLoading(true)
     try {
-      setUserLoading(true)
-      const response = await getSelf()
-      if (response.success && response.data) {
-        setUser(response.data as UserWalletData)
+      const user = await refreshSelf(queryClient)
+      if (user) {
+        setUser(user as UserWalletData)
       }
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error('Failed to fetch user data:', error)
     } finally {
       setUserLoading(false)
     }
-  }, [])
+  }, [queryClient])
 
   useEffect(() => {
     fetchUser()

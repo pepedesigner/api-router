@@ -281,6 +281,7 @@ func (channel *Channel) UpdateAbilities(tx *gorm.DB) error {
 		defer func() {
 			if r := recover(); r != nil {
 				tx.Rollback()
+				panic(r)
 			}
 		}()
 	}

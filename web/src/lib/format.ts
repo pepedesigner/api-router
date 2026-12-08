@@ -166,11 +166,14 @@ export function getEditableQuotaStep(): number {
 // ============================================================================
 
 /**
- * Format Unix timestamp (seconds) to YYYY-MM-DD HH:mm:ss
+ * Format Unix timestamp (seconds) to YYYY-MM-DD HH:mm:ss.
+ *
+ * `-1` means "no timestamp" and is returned as a dash: a translation-free
+ * placeholder the caller can localise if it wants a word instead.
  */
 export function formatTimestamp(timestamp: number): string {
   if (timestamp === -1) {
-    return 'Never'
+    return '-'
   }
   return formatTimestampToDate(timestamp)
 }

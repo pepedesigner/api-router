@@ -161,17 +161,37 @@ export function hasToolSurcharge(other: LogOtherData | null): boolean {
 }
 
 /**
- * Parse the 'other' field from JSON string to object
+ * Parse the 'other' field from JSON string to object.
+ *
+ * A log row is rendered by ~8 different cells, each of which needs `other`.
+ * Parsing on every call re-runs `JSON.parse` eight times per row per render,
+ * which is the main cost of scrolling the log table. The row's `other` string
+ * is immutable once fetched, so a small bounded cache keyed by the raw string
+ * turns the repeat calls into lookups.
  */
+const LOG_OTHER_CACHE_LIMIT = 500
+const logOtherCache = new Map<string, LogOtherData | null>()
+
 export function parseLogOther(other: string): LogOtherData | null {
   if (!other) return null
+  if (logOtherCache.has(other)) {
+    return logOtherCache.get(other) ?? null
+  }
+  let parsed: LogOtherData | null
   try {
-    return JSON.parse(other) as LogOtherData
+    parsed = JSON.parse(other) as LogOtherData
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Failed to parse log other field:', error)
-    return null
+    parsed = null
   }
+  // Drop the oldest entry once the cache is full; rows scroll out of view.
+  if (logOtherCache.size >= LOG_OTHER_CACHE_LIMIT) {
+    const oldest = logOtherCache.keys().next().value
+    if (oldest !== undefined) logOtherCache.delete(oldest)
+  }
+  logOtherCache.set(other, parsed)
+  return parsed
 }
 
 export function getReasoningEffortVariant(

@@ -14,9 +14,12 @@ func Monitor() {
 	for {
 		percent, err := cpu.Percent(time.Second, false)
 		if err != nil {
-			panic(err)
+			// A monitoring hiccup must not take the gateway down.
+			SysLog(LogText("failed to read cpu usage: %s", err.Error()))
+			time.Sleep(30 * time.Second)
+			continue
 		}
-		if percent[0] > 80 {
+		if len(percent) > 0 && percent[0] > 80 {
 			fmt.Println(LogText("cpu usage too high"))
 			// write pprof file
 			if _, err := os.Stat("./pprof"); os.IsNotExist(err) {
@@ -34,6 +37,7 @@ func Monitor() {
 			err = pprof.StartCPUProfile(f)
 			if err != nil {
 				SysLog(LogText("failed to start pprof: %s", err.Error()))
+				f.Close()
 				continue
 			}
 			time.Sleep(10 * time.Second) // profile for 30 seconds

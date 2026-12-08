@@ -42,7 +42,8 @@ type LanguagePreferencesCardProps = {
 
 export function LanguagePreferencesCard(props: LanguagePreferencesCardProps) {
   const { t, i18n } = useTranslation()
-  const { auth } = useAuthStore()
+  const user = useAuthStore((state) => state.auth.user)
+  const setUser = useAuthStore((state) => state.auth.setUser)
   const [saving, setSaving] = useState(false)
 
   const savedLanguage = useMemo(() => {
@@ -72,13 +73,13 @@ export function LanguagePreferencesCard(props: LanguagePreferencesCardProps) {
         throw createServerError(response, t('Failed to update settings'))
       }
 
-      if (auth.user) {
+      if (user) {
         const existingSetting =
-          typeof auth.user.setting === 'string'
-            ? parseUserSettings(auth.user.setting)
-            : (auth.user.setting ?? {})
-        auth.setUser({
-          ...auth.user,
+          typeof user.setting === 'string'
+            ? parseUserSettings(user.setting)
+            : (user.setting ?? {})
+        setUser({
+          ...user,
           setting: JSON.stringify({
             ...existingSetting,
             language: nextLanguage,

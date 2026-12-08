@@ -1,6 +1,7 @@
 package controller
 
 import (
+	"sync"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
@@ -8,6 +9,7 @@ import (
 	"github.com/QuantumNous/new-api/model"
 	"github.com/QuantumNous/new-api/setting/operation_setting"
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 type Setup struct {
@@ -43,7 +45,15 @@ func GetSetup(c *gin.Context) {
 	})
 }
 
+// setupMutex serialises PostSetup. The endpoint is anonymous, so two
+// concurrent requests could both pass the root-exists check and each create a
+// root account.
+var setupMutex sync.Mutex
+
 func PostSetup(c *gin.Context) {
+	setupMutex.Lock()
+	defer setupMutex.Unlock()
+
 	// Check if setup is already completed
 	if constant.Setup {
 		common.ApiErrorT(c, "The system is already initialized")
@@ -96,7 +106,22 @@ func PostSetup(c *gin.Context) {
 			AccessToken: nil,
 			Quota:       100000000,
 		}
-		err = model.DB.Create(&rootUser).Error
+		// Re-check inside the transaction: a second instance (or a request that
+		// slipped past the in-process mutex) must not create a second root.
+		err = model.DB.Transaction(func(tx *gorm.DB) error {
+			// Query through tx, not the global handle, so the check sees the
+			// same transaction and cannot race with a concurrent create.
+			var count int64
+			if err := tx.Unscoped().Model(&model.User{}).
+				Where("role = ?", common.RoleRootUser).
+				Count(&count).Error; err != nil {
+				return err
+			}
+			if count > 0 {
+				return nil
+			}
+			return tx.Create(&rootUser).Error
+		})
 		if err != nil {
 			common.ApiErrorT(c, "Failed to create the administrator account: {{error}}", map[string]any{"error": err.Error()})
 			return
@@ -120,9 +145,6 @@ func PostSetup(c *gin.Context) {
 		return
 	}
 
-	// Update setup status
-	constant.Setup = true
-
 	setup := model.Setup{
 		Version:       common.Version,
 		InitializedAt: time.Now().Unix(),
@@ -132,6 +154,10 @@ func PostSetup(c *gin.Context) {
 		common.ApiErrorT(c, "Failed to initialize the system: {{error}}", map[string]any{"error": err.Error()})
 		return
 	}
+
+	// Only mark the process as initialised once the record is persisted, so a
+	// failed write cannot leave the in-memory flag ahead of the database.
+	constant.Setup = true
 
 	common.ApiSuccessT(c, "System initialized successfully", nil)
 }

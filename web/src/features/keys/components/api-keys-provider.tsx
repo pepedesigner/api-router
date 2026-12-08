@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import React, { useState, useCallback, useRef, useEffect } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import useDialogState from '@/hooks/use-dialog'
@@ -69,9 +70,17 @@ export function ApiKeysProvider({ children }: { children: React.ReactNode }) {
     copiedTimerRef.current = setTimeout(() => setCopiedKeyId(null), 2000)
   }, [])
 
+  const queryClient = useQueryClient()
+
   const triggerRefresh = useCallback(() => {
+    // Bump the local trigger for the keys table, and invalidate the console
+    // overview's key list so its "create a key" guide step flips to done
+    // without a reload.
     setRefreshTrigger((prev) => prev + 1)
-  }, [])
+    void queryClient.invalidateQueries({
+      queryKey: ['dashboard', 'overview', 'api-keys'],
+    })
+  }, [queryClient])
 
   const resolveRealKey = useCallback(
     async (id: number): Promise<string | null> => {

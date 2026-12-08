@@ -16,11 +16,12 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useQueryClient } from '@tanstack/react-query'
 import i18next from 'i18next'
 import { useState, useCallback } from 'react'
 import { toast } from 'sonner'
 
-import { getSelf } from '@/lib/api'
+import { refreshSelf } from '@/lib/self-query'
 import { formatQuota } from '@/lib/format'
 import { handleServerError } from '@/lib/handle-server-error'
 
@@ -31,6 +32,7 @@ import { redeemTopupCode } from '../api'
 // ============================================================================
 
 export function useRedemption() {
+  const queryClient = useQueryClient()
   const [redeeming, setRedeeming] = useState(false)
 
   const redeemCode = useCallback(async (code: string): Promise<boolean> => {
@@ -50,7 +52,7 @@ export function useRedemption() {
             quota: formatQuota(quotaAdded),
           })
         )
-        await getSelf()
+        await refreshSelf(queryClient)
         return true
       }
 
@@ -62,7 +64,7 @@ export function useRedemption() {
     } finally {
       setRedeeming(false)
     }
-  }, [])
+  }, [queryClient])
 
   return {
     redeeming,
