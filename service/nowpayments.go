@@ -153,32 +153,69 @@ func VerifyNowPaymentsIPNSignature(body []byte, signature string, secret string)
 	return hmac.Equal([]byte(expected), []byte(signature))
 }
 
-// canonicalNowPaymentsPayload serializes the top-level object with sorted keys
-// while preserving each value's raw JSON, so number formatting and string
-// escaping match what NOWPayments signed.
+// canonicalNowPaymentsPayload recursively serializes a JSON object with sorted
+// keys and no whitespace while preserving scalar JSON tokens, so number
+// formatting and string escaping match what NOWPayments signed.
 func canonicalNowPaymentsPayload(body []byte) ([]byte, error) {
-	var fields map[string]common.RawMessage
-	if err := common.Unmarshal(body, &fields); err != nil {
-		return nil, err
-	}
-	if fields == nil {
+	trimmed := bytes.TrimSpace(body)
+	if len(trimmed) == 0 || trimmed[0] != '{' {
 		return nil, fmt.Errorf("IPN body is not a JSON object")
 	}
 
 	var builder strings.Builder
-	builder.WriteByte('{')
-	for i, key := range slices.Sorted(maps.Keys(fields)) {
-		if i > 0 {
-			builder.WriteByte(',')
-		}
-		encodedKey, err := common.Marshal(key)
-		if err != nil {
-			return nil, err
-		}
-		builder.Write(encodedKey)
-		builder.WriteByte(':')
-		builder.Write(fields[key])
+	if err := writeCanonicalNowPaymentsJSON(&builder, trimmed); err != nil {
+		return nil, err
 	}
-	builder.WriteByte('}')
 	return []byte(builder.String()), nil
+}
+
+func writeCanonicalNowPaymentsJSON(builder *strings.Builder, raw []byte) error {
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) == 0 {
+		return fmt.Errorf("empty JSON value")
+	}
+
+	switch trimmed[0] {
+	case '{':
+		var fields map[string]common.RawMessage
+		if err := common.Unmarshal(trimmed, &fields); err != nil {
+			return err
+		}
+		builder.WriteByte('{')
+		for i, key := range slices.Sorted(maps.Keys(fields)) {
+			if i > 0 {
+				builder.WriteByte(',')
+			}
+			encodedKey, err := common.Marshal(key)
+			if err != nil {
+				return err
+			}
+			builder.Write(encodedKey)
+			builder.WriteByte(':')
+			if err := writeCanonicalNowPaymentsJSON(builder, fields[key]); err != nil {
+				return err
+			}
+		}
+		builder.WriteByte('}')
+		return nil
+	case '[':
+		var items []common.RawMessage
+		if err := common.Unmarshal(trimmed, &items); err != nil {
+			return err
+		}
+		builder.WriteByte('[')
+		for i, item := range items {
+			if i > 0 {
+				builder.WriteByte(',')
+			}
+			if err := writeCanonicalNowPaymentsJSON(builder, item); err != nil {
+				return err
+			}
+		}
+		builder.WriteByte(']')
+		return nil
+	default:
+		builder.Write(trimmed)
+		return nil
+	}
 }

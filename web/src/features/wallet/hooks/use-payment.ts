@@ -84,7 +84,8 @@ export async function requestPaymentAmount(
     return 0
   }
 
-  return Number.parseFloat(response.data)
+  const parsed = Number.parseFloat(response.data)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
 }
 
 export function usePayment() {

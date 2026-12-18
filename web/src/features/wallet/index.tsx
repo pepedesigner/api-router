@@ -16,14 +16,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ErrorState } from '@/components/error-state'
 import { SectionPageLayout } from '@/components/layout'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
-import { refreshSelf } from '@/lib/self-query'
+import { refreshSelf, selfQueryOptions } from '@/lib/self-query'
 
 import { AffiliateRewardsCard } from './components/affiliate-rewards-card'
 import { BillingHistoryDialog } from './components/dialogs/billing-history-dialog'
@@ -63,8 +64,6 @@ interface WalletProps {
 
 export function Wallet(props: WalletProps) {
   const { t } = useTranslation()
-  const [user, setUser] = useState<UserWalletData | null>(null)
-  const [userLoading, setUserLoading] = useState(true)
   const [topupAmount, setTopupAmount] = useState(0)
   const [selectedPreset, setSelectedPreset] = useState<number | null>(null)
   const [selectedPaymentMethod, setSelectedPaymentMethod] =
@@ -114,24 +113,16 @@ export function Wallet(props: WalletProps) {
   const { processing: nowPaymentsProcessing, processNowPaymentsPayment } =
     useNowPaymentsPayment()
 
-  // Fetch and refresh user data. Goes through the shared `self` query so the
-  // header, dashboard and profile see the same balance, and so a failed load
-  // surfaces to the user instead of rendering a zero balance.
-  const fetchUser = useCallback(async () => {
-    setUserLoading(true)
-    try {
-      const user = await refreshSelf(queryClient)
-      if (user) {
-        setUser(user as UserWalletData)
-      }
-    } finally {
-      setUserLoading(false)
-    }
-  }, [queryClient])
+  // Subscribe to the shared `self` query so the header, dashboard, profile and
+  // wallet read the same balance, and a failed initial load surfaces an error
+  // instead of rendering a zero balance.
+  const selfQuery = useQuery(selfQueryOptions)
+  const user = (selfQuery.data as UserWalletData | undefined) ?? null
+  const userLoading = selfQuery.isPending
 
-  useEffect(() => {
-    fetchUser()
-  }, [fetchUser])
+  const fetchUser = useCallback(async () => {
+    await refreshSelf(queryClient)
+  }, [queryClient])
 
   useEffect(() => {
     if (props.initialShowHistory) {
@@ -186,9 +177,11 @@ export function Wallet(props: WalletProps) {
         return
       }
 
-      // Calculate payment amount and show confirmation dialog
-      await calculatePaymentAmount(topupAmount, method.type)
-      setConfirmDialogOpen(true)
+      // Calculate payment amount and show confirmation dialog only when valid
+      const calculated = await calculatePaymentAmount(topupAmount, method.type)
+      if (Number.isFinite(calculated) && calculated > 0) {
+        setConfirmDialogOpen(true)
+      }
     } finally {
       setPaymentLoading(null)
     }
@@ -268,8 +261,13 @@ export function Wallet(props: WalletProps) {
     setPaymentLoading(loadingKey)
 
     try {
-      await calculatePaymentAmount(topupAmount, PAYMENT_TYPES.WAFFO)
-      setConfirmDialogOpen(true)
+      const calculated = await calculatePaymentAmount(
+        topupAmount,
+        PAYMENT_TYPES.WAFFO
+      )
+      if (Number.isFinite(calculated) && calculated > 0) {
+        setConfirmDialogOpen(true)
+      }
     } finally {
       setPaymentLoading(null)
     }
@@ -293,7 +291,16 @@ export function Wallet(props: WalletProps) {
         <SectionPageLayout.Title>{t('Wallet')}</SectionPageLayout.Title>
         <SectionPageLayout.Content>
           <div className='mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
-            <WalletStatsCard user={user} loading={userLoading} />
+            {selfQuery.isError && !user ? (
+              <ErrorState
+                description={selfQuery.error?.message}
+                onRetry={() => {
+                  void selfQuery.refetch()
+                }}
+              />
+            ) : (
+              <WalletStatsCard user={user} loading={userLoading} />
+            )}
 
             <div
               className={

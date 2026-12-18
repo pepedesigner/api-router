@@ -2,6 +2,7 @@ package model
 
 import (
 	"maps"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -583,9 +584,13 @@ func updateOptionMap(key string, value string) (err error) {
 	case "NowPaymentsReturnURL":
 		setting.NowPaymentsReturnURL = value
 	case "NowPaymentsUnitPrice":
-		setting.NowPaymentsUnitPrice, _ = strconv.ParseFloat(value, 64)
+		if parsed, err := strconv.ParseFloat(value, 64); err == nil && !math.IsNaN(parsed) && !math.IsInf(parsed, 0) && parsed > 0 {
+			setting.NowPaymentsUnitPrice = parsed
+		}
 	case "NowPaymentsMinTopUp":
-		setting.NowPaymentsMinTopUp, _ = strconv.Atoi(value)
+		if parsed, err := strconv.Atoi(value); err == nil && parsed >= 1 {
+			setting.NowPaymentsMinTopUp = parsed
+		}
 	case "NowPaymentsSandbox":
 		setting.NowPaymentsSandbox = value == "true"
 	case "WaffoEnabled":

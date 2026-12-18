@@ -15,6 +15,10 @@ import (
 
 var expectedKeys = []string{"alibaba", "doubao", "google", "hailuo", "jimeng", "kling", "sora", "sunoapi", "vertex-ai", "vidu", "xai"}
 
+// Built-in hybrid provider+task plugins that combine relay routes with task protocols
+// (rather than claiming openai_responses for every model).
+var providerTaskKeys = []string{"kie"}
+
 // The built-in request processing plugins and the stage hooks each exports.
 var requestPluginHooks = map[string][]string{
 	"auto-reasoning":     {"request"},
@@ -161,11 +165,24 @@ func TestBuiltInTaskPluginResponsesAndUsageContracts(t *testing.T) {
 			actualKeys = append(actualKeys, entry.Name())
 		}
 	}
-	// Every other directory holds a request processing plugin, which has no
-	// task part.
-	allKeys := slices.Concat(expectedKeys, slices.Collect(maps.Keys(requestPluginHooks)))
+	// Every other directory holds a hybrid provider+task plugin or a request
+	// processing plugin.
+	allKeys := slices.Concat(expectedKeys, providerTaskKeys, slices.Collect(maps.Keys(requestPluginHooks)))
 	slices.Sort(allKeys)
 	assert.Equal(t, allKeys, actualKeys)
+
+	for _, key := range providerTaskKeys {
+		t.Run(key, func(t *testing.T) {
+			plugin, found := generation.Get(key)
+			require.True(t, found, "factory plugin was excluded from the active generation")
+			assert.NotEmpty(t, plugin.Meta.Relay)
+			assert.NotEmpty(t, plugin.Meta.Routes)
+			assert.NotEmpty(t, plugin.Meta.UsageProfiles)
+			for _, hook := range []string{"extractUsage", "extractUsageOnComplete", "listArtifacts", "buildContentRequest"} {
+				assert.True(t, plugin.Engine.HasExport(hook), hook)
+			}
+		})
+	}
 
 	for _, key := range expectedKeys {
 		t.Run(key, func(t *testing.T) {

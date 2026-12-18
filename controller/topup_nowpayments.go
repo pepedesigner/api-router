@@ -32,8 +32,9 @@ func RequestNowPaymentsAmount(c *gin.Context) {
 		return
 	}
 
-	if req.Amount < int64(setting.NowPaymentsMinTopUp) {
-		paymentError(c, common.NewMessage("Top-up amount cannot be less than {{min}}", map[string]any{"min": setting.NowPaymentsMinTopUp}))
+	minTopUp := getNowPaymentsMinTopUp()
+	if req.Amount < minTopUp {
+		paymentError(c, common.NewMessage("Top-up amount cannot be less than {{min}}", map[string]any{"min": minTopUp}))
 		return
 	}
 	id := c.GetInt("id")
@@ -48,7 +49,7 @@ func RequestNowPaymentsAmount(c *gin.Context) {
 	}
 
 	payMoney := getNowPaymentsPayMoney(req.Amount, group)
-	if payMoney <= 0.01 {
+	if payMoney < 0.01 {
 		paymentError(c, common.NewMessage("Payment amount is too low"))
 		return
 	}
@@ -56,11 +57,22 @@ func RequestNowPaymentsAmount(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"message": "success", "data": fmt.Sprintf("%.2f", payMoney)})
 }
 
-func getNowPaymentsPayMoney(amount int64, group string) float64 {
-	dAmount := decimal.NewFromInt(amount)
+func getNowPaymentsMinTopUp() int64 {
+	minTopUp := setting.NowPaymentsMinTopUp
 	if operation_setting.GetQuotaDisplayType() == operation_setting.QuotaDisplayTypeTokens {
-		dAmount = dAmount.Div(decimal.NewFromFloat(common.QuotaPerUnit))
+		dMinTopUp := decimal.NewFromInt(int64(minTopUp))
+		dQuotaPerUnit := decimal.NewFromFloat(common.QuotaPerUnit)
+		quota, err := common.WalletQuotaFromDecimalStrict(dMinTopUp.Mul(dQuotaPerUnit))
+		if err != nil {
+			return common.MaxWalletQuota
+		}
+		return int64(quota)
 	}
+	return int64(minTopUp)
+}
+
+func getNowPaymentsPayMoney(amount int64, group string) float64 {
+	dAmount := decimal.NewFromInt(normalizeNowPaymentsTopUpAmount(amount))
 
 	topupGroupRatio := common.GetTopupGroupRatio(group)
 	if topupGroupRatio == 0 {
@@ -104,8 +116,9 @@ func RequestNowPaymentsPay(c *gin.Context) {
 		paymentError(c, common.NewMessage("Invalid parameters"))
 		return
 	}
-	if req.Amount < int64(setting.NowPaymentsMinTopUp) {
-		paymentError(c, common.NewMessage("Top-up amount cannot be less than {{min}}", map[string]any{"min": setting.NowPaymentsMinTopUp}))
+	minTopUp := getNowPaymentsMinTopUp()
+	if req.Amount < minTopUp {
+		paymentError(c, common.NewMessage("Top-up amount cannot be less than {{min}}", map[string]any{"min": minTopUp}))
 		return
 	}
 	id := c.GetInt("id")
@@ -143,11 +156,14 @@ func RequestNowPaymentsPay(c *gin.Context) {
 		returnURL = callbackBase + "/wallet"
 	}
 
+	priceAmount := decimal.NewFromFloat(payMoney).Round(2)
+	invoiceMoney := priceAmount.InexactFloat64()
+
 	tradeNo := fmt.Sprintf("NOWPAYMENTS-%d-%d-%s", id, time.Now().UnixMilli(), randstr.String(6))
 	topUp := &model.TopUp{
 		UserId:          id,
 		Amount:          normalizeNowPaymentsTopUpAmount(req.Amount),
-		Money:           payMoney,
+		Money:           invoiceMoney,
 		TradeNo:         tradeNo,
 		PaymentMethod:   model.PaymentMethodNowPayments,
 		PaymentProvider: model.PaymentProviderNowPayments,
@@ -160,9 +176,8 @@ func RequestNowPaymentsPay(c *gin.Context) {
 		return
 	}
 
-	priceAmount := decimal.NewFromFloat(payMoney).Round(2)
 	invoice, err := service.CreateNowPaymentsInvoice(c.Request.Context(), setting.NowPaymentsApiKey, setting.NowPaymentsSandbox, service.NowPaymentsInvoiceParams{
-		PriceAmount:      priceAmount.InexactFloat64(),
+		PriceAmount:      invoiceMoney,
 		PriceCurrency:    "usd",
 		OrderID:          tradeNo,
 		OrderDescription: "Wallet top-up",
@@ -205,7 +220,7 @@ func NowPaymentsWebhook(c *gin.Context) {
 
 	signature := c.GetHeader("x-nowpayments-sig")
 	if !service.VerifyNowPaymentsIPNSignature(body, signature, setting.NowPaymentsIpnSecret) {
-		logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook signature verification failed path=%q client_ip=%s signature=%q", c.Request.RequestURI, c.ClientIP(), signature))
+		logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook signature verification failed path=%q client_ip=%s signature_len=%d", c.Request.RequestURI, c.ClientIP(), len(signature)))
 		c.String(http.StatusUnauthorized, "invalid signature")
 		return
 	}
@@ -233,8 +248,15 @@ func NowPaymentsWebhook(c *gin.Context) {
 		if status == "expired" {
 			target = common.TopUpStatusExpired
 		}
-		if err := model.UpdatePendingTopUpStatus(tradeNo, model.PaymentProviderNowPayments, target); err != nil && !errors.Is(err, model.ErrTopUpStatusInvalid) {
-			logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook failed to mark order %s trade_no=%s error=%q", status, tradeNo, err.Error()))
+		if err := model.UpdatePendingTopUpStatus(tradeNo, model.PaymentProviderNowPayments, target); err != nil {
+			if errors.Is(err, model.ErrTopUpNotFound) || errors.Is(err, model.ErrPaymentMethodMismatch) || errors.Is(err, model.ErrTopUpStatusInvalid) {
+				logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook ignored status update trade_no=%s status=%s reason=%q", tradeNo, status, err.Error()))
+				c.String(http.StatusOK, "OK")
+				return
+			}
+			logger.LogError(c.Request.Context(), common.LogText("NOWPayments webhook failed to mark order %s trade_no=%s error=%q", status, tradeNo, err.Error()))
+			c.String(http.StatusInternalServerError, "retry")
+			return
 		}
 		c.String(http.StatusOK, "OK")
 		return
@@ -246,10 +268,15 @@ func NowPaymentsWebhook(c *gin.Context) {
 		return
 	}
 
-	topUp := model.GetTopUpByTradeNo(tradeNo)
-	if topUp == nil {
-		logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook order not found trade_no=%s client_ip=%s", tradeNo, c.ClientIP()))
-		c.String(http.StatusOK, "OK")
+	topUp, err := model.GetTopUpByTradeNoWithError(tradeNo)
+	if err != nil {
+		if errors.Is(err, model.ErrTopUpNotFound) {
+			logger.LogWarn(c.Request.Context(), common.LogText("NOWPayments webhook order not found trade_no=%s client_ip=%s", tradeNo, c.ClientIP()))
+			c.String(http.StatusOK, "OK")
+			return
+		}
+		logger.LogError(c.Request.Context(), common.LogText("NOWPayments webhook failed to load order trade_no=%s client_ip=%s error=%q", tradeNo, c.ClientIP(), err.Error()))
+		c.String(http.StatusInternalServerError, "retry")
 		return
 	}
 	if topUp.PaymentProvider != model.PaymentProviderNowPayments {
@@ -257,12 +284,12 @@ func NowPaymentsWebhook(c *gin.Context) {
 		c.String(http.StatusOK, "OK")
 		return
 	}
-	if event.PriceCurrency != "" && !strings.EqualFold(event.PriceCurrency, "usd") {
+	if !strings.EqualFold(strings.TrimSpace(event.PriceCurrency), "usd") {
 		logger.LogError(c.Request.Context(), common.LogText("NOWPayments webhook price currency mismatch trade_no=%s price_currency=%s client_ip=%s", tradeNo, event.PriceCurrency, c.ClientIP()))
 		c.String(http.StatusOK, "OK")
 		return
 	}
-	if event.PriceAmount > 0 && event.PriceAmount+0.01 < topUp.Money {
+	if event.PriceAmount <= 0 || event.PriceAmount+0.01 < topUp.Money {
 		logger.LogError(c.Request.Context(), common.LogText("NOWPayments webhook underpaid trade_no=%s price_amount=%.2f expected=%.2f client_ip=%s", tradeNo, event.PriceAmount, topUp.Money, c.ClientIP()))
 		c.String(http.StatusOK, "OK")
 		return

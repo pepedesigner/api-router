@@ -393,13 +393,13 @@ export function WaffoPancakeSettingsSection({
           <ul className='list-inside list-disc space-y-1'>
             <li>
               {t('Webhook URL (Test):')}{' '}
-              <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+              <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                 {'<ServerAddress>/api/waffo-pancake/webhook/test'}
               </code>
             </li>
             <li>
               {t('Webhook URL (Production):')}{' '}
-              <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+              <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                 {'<ServerAddress>/api/waffo-pancake/webhook/prod'}
               </code>
             </li>

@@ -42,6 +42,17 @@ func TestVerifyNowPaymentsIPNSignature(t *testing.T) {
 		assert.False(t, VerifyNowPaymentsIPNSignature([]byte(body), "", secret))
 		assert.False(t, VerifyNowPaymentsIPNSignature([]byte(body), signature, " "))
 	})
+
+	t.Run("recursively sorts nested objects and strips whitespace", func(t *testing.T) {
+		nested := `{
+			"order_id": "NP-2",
+			"fee": { "serviceFee": 0.1, "currency": "btc", "depositFee": 0 },
+			"items": [ { "b": 2, "a": 1 } ]
+		}`
+		expectedCanonical := `{"fee":{"currency":"btc","depositFee":0,"serviceFee":0.1},"items":[{"a":1,"b":2}],"order_id":"NP-2"}`
+		nestedSig := signNowPaymentsCanonical(t, expectedCanonical, secret)
+		assert.True(t, VerifyNowPaymentsIPNSignature([]byte(nested), nestedSig, secret))
+	})
 }
 
 func TestCreateNowPaymentsInvoice(t *testing.T) {

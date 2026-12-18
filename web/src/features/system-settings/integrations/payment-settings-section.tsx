@@ -1469,17 +1469,17 @@ export function PaymentSettingsSection({
                   <ul className='list-inside list-disc space-y-1'>
                     <li>
                       {t('Webhook URL:')}{' '}
-                      <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+                      <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                         {'<ServerAddress>/api/stripe/webhook'}
                       </code>
                     </li>
                     <li>
                       {t('Required events:')}{' '}
-                      <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+                      <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                         {t('checkout.session.completed')}
                       </code>{' '}
                       {t('and')}{' '}
-                      <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+                      <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                         {t('checkout.session.expired')}
                       </code>
                     </li>
@@ -1661,7 +1661,7 @@ export function PaymentSettingsSection({
                   <ul className='list-inside list-disc space-y-1'>
                     <li>
                       {t('Webhook URL:')}{' '}
-                      <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+                      <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                         {'<ServerAddress>/api/creem/webhook'}
                       </code>
                     </li>
@@ -1825,7 +1825,7 @@ export function PaymentSettingsSection({
                   <ul className='list-inside list-disc space-y-1'>
                     <li>
                       {t('Webhook URL:')}{' '}
-                      <code className='bg-info dark:bg-info rounded px-1 py-0.5 text-xs'>
+                      <code className='bg-info/15 text-info rounded px-1 py-0.5 text-xs'>
                         {'<ServerAddress>/api/nowpayments/webhook'}
                       </code>
                     </li>

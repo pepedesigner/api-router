@@ -25,7 +25,15 @@ import {
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
-import { afterAll, afterEach, beforeEach, expect, test, vi } from 'vitest'
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  expect,
+  test,
+  vi,
+} from 'vitest'
 
 import en from '@/i18n/locales/en.json'
 import zh from '@/i18n/locales/zh.json'
@@ -100,12 +108,17 @@ const plugin = {
 const previousConfig = useSystemConfigStore.getState().config
 let client: QueryClient
 const i18n = createInstance()
-beforeEach(async () => {
+beforeAll(async () => {
   await i18n.init({
     lng: 'en',
     resources: { en },
     interpolation: { escapeValue: false },
   })
+})
+beforeEach(async () => {
+  if (i18n.language !== 'en') {
+    await i18n.changeLanguage('en')
+  }
   useSystemConfigStore
     .getState()
     .setConfig({ currency: { ...DEFAULT_CURRENCY_CONFIG } })

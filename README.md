@@ -113,10 +113,10 @@ the `<ApiRouterMark>` React component for in-app use.
 | --- | --- |
 | Model access | Use OpenAI Chat Completions, Responses, Anthropic Messages and Gemini APIs; stream responses and use tools, reasoning and multimodal inputs where the upstream supports them |
 | Routing | Configure model mappings, channel priorities and weights, retries, channel affinity and multiple upstream keys |
-| Usage and costs | Manage quotas, subscriptions, usage logs, cache accounting and expression-based pricing for different usage tiers |
+| Usage and costs | Manage quotas, subscriptions, usage logs, cache accounting, expression-based pricing for different usage tiers, and wallet top-ups (Stripe, Epay, Creem, Waffo Pancake, and NOWPayments hosted crypto invoices) |
 | Access control | Manage users, groups, fine-grained permissions and key restrictions; OAuth/OIDC, passkeys, two-factor authentication and session management |
-| Asynchronous tasks | Extend image, video and other task APIs with JavaScript plugins, including task status and output retrieval |
-| Web console | Configure channels and models, inspect usage and audit logs, and try models in the playground — in English, Simplified Chinese, Traditional Chinese, French, Japanese, Russian and Vietnamese |
+| Asynchronous tasks | Extend image, video, audio and hybrid provider APIs with JavaScript plugins (including built-in Kling, Sora, Vidu, Doubao, Alibaba, Hailuo, Jimeng, Suno, Google, Vertex AI, xAI and Kie AI), with task status polling and output retrieval |
+| Web console | Configure channels and models, inspect usage and audit logs, and try models in the playground — in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, Russian and Vietnamese |
 
 ### Protocols and endpoints
 
@@ -208,8 +208,8 @@ cd web
 bun install
 bun run dev        # dev server with API proxy
 bun run build      # production bundle
-bun run typecheck  # bun check -b
 bun run lint       # oxlint
+bun run lint:plugins # oxlint on plugins/
 bun run test       # vitest
 ```
 

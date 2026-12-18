@@ -46,7 +46,9 @@ async function fetchSelf(): Promise<SelfUser> {
   if (!response?.success || !response.data) {
     throw new Error(response?.message || 'Failed to load the current user')
   }
-  return response.data as SelfUser
+  const user = response.data as SelfUser
+  syncSelfToAuthStore(user)
+  return user
 }
 
 export const selfQueryOptions = queryOptions({

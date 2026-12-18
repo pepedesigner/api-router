@@ -105,15 +105,15 @@ func CheckSetup() {
 			if err != nil {
 				common.SysLog(common.LogText("failed to create setup record: %s", err.Error()))
 			}
-			constant.Setup = true
+			constant.SetSetup(true)
 		} else {
 			common.SysLog(common.LogText("system is not initialized and no root user exists"))
-			constant.Setup = false
+			constant.SetSetup(false)
 		}
 	} else {
 		// Setup record exists, system is initialized
 		common.SysLog(common.LogText("system is already initialized at: %s", time.Unix(setup.InitializedAt, 0).String()))
-		constant.Setup = true
+		constant.SetSetup(true)
 	}
 }
 

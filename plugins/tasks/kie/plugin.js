@@ -102,10 +102,33 @@ const AUDIO_MODELS = [
   "google/gemini-3-8-flash-lite-tts", "google/gemini-3-8-flash-tts", "nvidia/nemotron-3-5-transcribe"
 ];
 
+const CHAT_MODELS = [].concat(
+  CLAUDE_MODELS,
+  CODEX_MODELS,
+  GROK_MODELS,
+  OPENAI_RESPONSES_MODELS,
+  GEMINI_NATIVE_MODELS,
+  OPENAI_CHAT_MODELS
+);
+
+function buildModelSet(list) {
+  const set = {};
+  for (let i = 0; i < list.length; i++) {
+    set[list[i].toLowerCase()] = true;
+  }
+  return set;
+}
+
+const VIDEO_MODEL_SET = buildModelSet(VIDEO_MODELS);
+const IMAGE_MODEL_SET = buildModelSet(IMAGE_MODELS);
+const AUDIO_MODEL_SET = buildModelSet(AUDIO_MODELS);
+
 // Accepts the requested duration or, when the client leaves it out, the shortest
 // clip most video models produce. Task expressions settle on the delivered usage
 // afterwards, so a longer upstream clip is billed from extractUsageOnComplete.
 const DEFAULT_VIDEO_SECONDS = 5;
+const MAX_VIDEO_SECONDS = 3600;
+const MAX_IMAGE_COUNT = 128;
 
 export const meta = {
   apiVersion: 1,
@@ -190,6 +213,10 @@ export const meta = {
   },
   usageProfiles: [
     {
+      models: CHAT_MODELS,
+      schema: {},
+    },
+    {
       models: VIDEO_MODELS,
       schema: {
         seconds: { type: "number", unit: "second", description: { en: "Video generation unit price", zh: "视频生成单价" } },
@@ -201,8 +228,8 @@ export const meta = {
         image_count: {
           type: "number",
           unit: "count",
-          unitLabel: { en: "image", zh: "\u5f20" },
-          description: { en: "Image generation unit price", zh: "\u56fe\u7247\u751f\u6210\u5355\u4ef7" },
+          unitLabel: { en: "image", zh: "张" },
+          description: { en: "Image generation unit price", zh: "图片生成单价" },
         },
       },
     },
@@ -212,8 +239,8 @@ export const meta = {
         audio_count: {
           type: "number",
           unit: "count",
-          unitLabel: { en: "clip", zh: "\u6bb5" },
-          description: { en: "Speech generation unit price", zh: "\u8bed\u97f3\u751f\u6210\u5355\u4ef7" },
+          unitLabel: { en: "clip", zh: "段" },
+          description: { en: "Audio generation unit price", zh: "音频生成单价" },
         },
       },
     },
@@ -225,15 +252,17 @@ function trimmed(value) {
 }
 
 function positive(value) {
+  if (typeof value === "boolean" || value === null || value === undefined || value === "") return 0;
   const number = Number(value);
   return Number.isFinite(number) && number > 0 ? number : 0;
 }
 
 function taskKind(model) {
-  const name = trimmed(model);
-  if (VIDEO_MODELS.indexOf(name) >= 0) return "video";
-  if (IMAGE_MODELS.indexOf(name) >= 0) return "image";
-  if (AUDIO_MODELS.indexOf(name) >= 0) return "audio";
+  const name = trimmed(model).toLowerCase();
+  if (!name) return "";
+  if (VIDEO_MODEL_SET[name]) return "video";
+  if (IMAGE_MODEL_SET[name]) return "image";
+  if (AUDIO_MODEL_SET[name]) return "audio";
   return "";
 }
 
@@ -242,7 +271,7 @@ function taskKind(model) {
 function authorization(ctx) {
   const header = trimmed(ctx.authHeader);
   if (!header) return "Bearer " + trimmed(ctx.apiKey);
-  return header.indexOf("Bearer ") === 0 ? header : "Bearer " + header;
+  return /^bearer\s+/i.test(header) ? header : "Bearer " + header;
 }
 
 function jsonBody(ctx) {
@@ -250,6 +279,58 @@ function jsonBody(ctx) {
   const body = ctx.body.value;
   if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("request body must be an object");
   return body;
+}
+
+function requestFields(ctx) {
+  if (ctx.body && ctx.body.kind === "json") {
+    const body = ctx.body.value;
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("request body must be an object");
+    return body;
+  }
+  if (ctx.body && ctx.body.kind === "multipart") {
+    const req = {};
+    const fields = ctx.body.fields || {};
+    for (const name of Object.keys(fields)) {
+      if (fields[name].length > 1) throw new Error(name + " must be provided once");
+      req[name] = fields[name][0];
+    }
+    return req;
+  }
+  throw new Error("JSON or multipart body required");
+}
+
+function gcd(a, b) {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x || 1;
+}
+
+function toAspectRatio(size) {
+  const s = trimmed(size);
+  if (!s) return "";
+  if (/^\d+:\d+$/.test(s)) return s;
+  const match = /^(\d+)\s*[xX*]\s*(\d+)$/.exec(s);
+  if (!match) return s;
+  const w = Number(match[1]);
+  const h = Number(match[2]);
+  if (!w || !h) return "";
+  const d = gcd(w, h);
+  return String(w / d) + ":" + String(h / d);
+}
+
+function stripCallbackFields(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+  for (const key of Object.keys(obj)) {
+    const normalized = key.replace(/[^a-z]/gi, "").toLowerCase();
+    if (normalized === "callbackurl") {
+      delete obj[key];
+    }
+  }
 }
 
 function taskInput(body) {
@@ -270,7 +351,7 @@ function resultUrls(record) {
   if (typeof parsed === "string" && trimmed(parsed)) {
     try {
       parsed = JSON.parse(parsed);
-    } catch (error) {
+    } catch (e) {
       parsed = null;
     }
   }
@@ -280,7 +361,7 @@ function resultUrls(record) {
       return trimmed(url);
     })
     .filter(function (url) {
-      return url.indexOf("http://") === 0 || url.indexOf("https://") === 0;
+      return /^https?:\/\/[^/\s]+/i.test(url);
     });
 }
 
@@ -292,29 +373,41 @@ const POLL_STATUS = {
   fail: "FAILURE",
 };
 
+const HOST_TO_KIE_STATE = {
+  NOT_START: "waiting",
+  SUBMITTED: "waiting",
+  QUEUED: "queuing",
+  IN_PROGRESS: "generating",
+  SUCCESS: "success",
+  FAILURE: "fail",
+};
+
 export const native = {
   decodeCreateTask(ctx) {
     const body = jsonBody(ctx);
     const model = trimmed(body.model);
     if (!model) throw new Error("model is required");
-    const kind = taskKind(model);
-    if (!kind) throw new Error("model is not served by this plugin: " + model);
     const input = body.input;
     if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("input is required");
-    return { kind: "submit", model: model, action: kind, requestBody: body };
+    return { kind: "submit", model: model, action: taskKind(model), requestBody: body };
   },
   renderTaskCreated(ctx, task) {
     return { code: 200, msg: "success", data: { taskId: task.task_id } };
   },
   renderTaskRecord(ctx, task) {
     const record = recordOf(task.data);
+    const hostState = HOST_TO_KIE_STATE[trimmed(task.status).toUpperCase()] || "waiting";
     if (Object.keys(record).length === 0) {
-      return { code: 200, msg: "success", data: { taskId: task.task_id, state: trimmed(task.status).toLowerCase() } };
+      return { code: 200, msg: "success", data: { taskId: task.task_id, state: hostState } };
     }
-    return { code: 200, msg: "success", data: record };
+    const out = Object.assign({}, record);
+    if (!trimmed(out.state) || (hostState === "fail" && trimmed(out.state).toLowerCase() !== "fail")) {
+      out.state = hostState;
+    }
+    return { code: 200, msg: "success", data: out };
   },
   error(ctx, error) {
-    return { code: 400, msg: error.message };
+    return { code: (error && error.httpStatus) || 400, msg: error.message };
   },
 };
 
@@ -323,15 +416,19 @@ export function buildSubmitRequest(ctx) {
   body.model = trimmed(ctx.upstreamModel || ctx.model);
   // The gateway polls recordInfo itself; a client callback would bypass polling,
   // settlement and the artifact addresses.
-  delete body.callBackUrl;
+  stripCallbackFields(body);
+  if (body.input && typeof body.input === "object" && !Array.isArray(body.input)) {
+    body.input = Object.assign({}, body.input);
+    stripCallbackFields(body.input);
+  }
   return {
     url: ctx.baseUrl + CREATE_TASK_PATH,
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: authorization(ctx) },
     body: body,
     // A channel model mapping may point at an id this plugin does not list, so
-    // the action follows the client-facing model first.
-    action: taskKind(ctx.model) || taskKind(body.model),
+    // check both client-facing and upstream model names.
+    action: taskKind(ctx.model) || taskKind(body.model) || "video",
   };
 }
 
@@ -352,7 +449,7 @@ export function buildQueryRequest(ctx) {
   };
 }
 
-export function parseTaskResult(ctx, body, response) {
+export function parseTaskResult(ctx, body) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { status: "UNKNOWN" };
   const code = Number(body.code);
   if (code !== 200) {
@@ -364,9 +461,17 @@ export function parseTaskResult(ctx, body, response) {
   const status = POLL_STATUS[trimmed(record.state).toLowerCase()];
   if (!status) return { status: "UNKNOWN" };
   const result = { taskId: ctx.taskId, status: status, progress: "", reason: "", data: body };
-  const progress = Number(record.progress);
-  if (Number.isFinite(progress) && progress >= 0 && progress <= 100) result.progress = String(Math.round(progress)) + "%";
-  if (status === "SUCCESS") result.url = resultUrls(record)[0] || "";
+  const rawProgress = record.progress;
+  if (rawProgress !== null && rawProgress !== undefined && trimmed(rawProgress) !== "") {
+    const progress = Number(rawProgress);
+    if (Number.isFinite(progress) && progress >= 0 && progress <= 100) {
+      result.progress = String(Math.round(progress)) + "%";
+    }
+  }
+  if (status === "SUCCESS") {
+    if (!result.progress) result.progress = "100%";
+    result.url = resultUrls(record)[0] || "";
+  }
   if (status === "FAILURE") result.reason = trimmed(record.failMsg) || trimmed(record.failCode) || "task failed";
   return result;
 }
@@ -375,22 +480,26 @@ export function extractUsage(ctx) {
   if (ctx.usagePurpose === "billing_ratios") return null;
   const kind = taskKind(ctx.upstreamModel) || taskKind(ctx.model);
   const input = taskInput(ctx.requestBody);
-  if (kind === "image") return { image_count: 1 };
+  if (kind === "image") {
+    const n = Math.floor(positive(input.n) || positive(input.num_images) || 1);
+    return { image_count: Math.min(Math.max(n, 1), MAX_IMAGE_COUNT) };
+  }
   if (kind === "audio") return { audio_count: 1 };
-  const seconds = positive(input.duration) || positive(input.seconds) || positive(input.video_length) || DEFAULT_VIDEO_SECONDS;
-  return { seconds: seconds };
+  const rawSeconds = positive(input.duration) || positive(input.seconds) || positive(input.video_length) || DEFAULT_VIDEO_SECONDS;
+  return { seconds: Math.min(rawSeconds, MAX_VIDEO_SECONDS) };
 }
 
 export function extractUsageOnComplete(task, result, data) {
-  const kind = taskKind(task.upstreamModel) || taskKind(task.model);
+  if (!result || result.status !== "SUCCESS") return null;
+  const kind = taskKind(task.upstreamModel) || taskKind(task.model) || trimmed(task.action);
   const record = recordOf(data);
   if (kind === "image") {
     const count = resultUrls(record).length;
-    return { image_count: count > 0 ? count : 1 };
+    return { image_count: Math.min(count > 0 ? count : 1, MAX_IMAGE_COUNT) };
   }
   if (kind === "audio") return { audio_count: 1 };
   const seconds = positive(record.seconds) || positive(record.duration);
-  return seconds ? { seconds: seconds } : null;
+  return seconds ? { seconds: Math.min(seconds, MAX_VIDEO_SECONDS) } : null;
 }
 
 function artifactType(kind) {
@@ -399,15 +508,17 @@ function artifactType(kind) {
 
 export function listArtifacts(task) {
   if (task.status !== "SUCCESS") return [];
-  const kind = artifactType(taskKind(task.model));
-  return resultUrls(recordOf(task.data)).map(function (url, index) {
+  const record = recordOf(task.data);
+  const kind = artifactType(trimmed(task.action) || taskKind(record.model));
+  return resultUrls(record).map(function (url, index) {
     return { key: "result-" + index, type: kind };
   });
 }
 
 export function buildContentRequest(ctx) {
-  const index = Number(trimmed(ctx.artifactKey).replace("result-", ""));
-  const url = Number.isInteger(index) ? resultUrls(recordOf(ctx.data))[index] : "";
+  const match = /^result-(\d+)$/.exec(trimmed(ctx.artifactKey));
+  const index = match ? Number(match[1]) : -1;
+  const url = index >= 0 ? resultUrls(recordOf(ctx.data))[index] : "";
   if (!url) throw new Error("artifact_not_found");
   return { url: url, method: ctx.clientRequest.method, credentialless: true };
 }
@@ -415,14 +526,15 @@ export function buildContentRequest(ctx) {
 export const protocols = {
   openai_video: {
     decodeRequest(ctx) {
-      const body = jsonBody(ctx);
+      const body = requestFields(ctx);
       const model = trimmed(ctx.model);
       const prompt = trimmed(body.prompt);
       if (!prompt) throw new Error("prompt is required");
       const input = { prompt: prompt };
       const seconds = positive(body.seconds) || positive(body.duration);
-      if (seconds) input.duration = seconds;
-      if (trimmed(body.size)) input.aspect_ratio = trimmed(body.size);
+      if (seconds) input.duration = Math.min(seconds, MAX_VIDEO_SECONDS);
+      const aspectRatio = toAspectRatio(body.size);
+      if (aspectRatio) input.aspect_ratio = aspectRatio;
       return { kind: "submit", model: model, action: "video", requestBody: { model: model, input: input } };
     },
     render(ctx, task) {
@@ -431,12 +543,20 @@ export const protocols = {
   },
   openai_image: {
     decodeRequest(ctx) {
-      const body = jsonBody(ctx);
+      const body = requestFields(ctx);
+      if (body.stream !== undefined && body.stream !== false && body.stream !== "false") {
+        throw new Error("stream is not supported for Kie AI image models");
+      }
+      if (body.response_format !== undefined && body.response_format !== "url") {
+        throw new Error("only response_format=url is supported for Kie AI image models");
+      }
       const model = trimmed(ctx.model);
       const prompt = trimmed(body.prompt);
       if (!prompt) throw new Error("prompt is required");
       const input = { prompt: prompt };
       if (trimmed(body.size)) input.size = trimmed(body.size);
+      const count = Math.floor(positive(body.n));
+      if (count > 0) input.n = Math.min(count, MAX_IMAGE_COUNT);
       return { kind: "submit", model: model, action: "image", requestBody: { model: model, input: input } };
     },
     render(ctx, task) {

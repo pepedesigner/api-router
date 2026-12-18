@@ -817,6 +817,20 @@ For commercial licensing, please contact support@quantumnous.com
   --input: color-mix(in srgb, var(--paper-raised) 70%, var(--stamp));
 }
 
+.dark [data-surface='stamp'] {
+  /* In dark mode --stamp is lifted for legibility on dark grounds, so type on
+   * a stamp plate uses dark ink instead of paper. */
+  --fg: var(--ink-ground);
+  --rule-color: color-mix(in srgb, var(--ink-ground) 45%, var(--stamp));
+  --foreground: var(--ink-ground);
+  --card: color-mix(in srgb, var(--ink-ground) 10%, var(--stamp));
+  --card-foreground: var(--ink-ground);
+  --muted: color-mix(in srgb, var(--ink-ground) 16%, var(--stamp));
+  --muted-foreground: color-mix(in srgb, var(--ink-ground) 75%, var(--stamp));
+  --border: color-mix(in srgb, var(--ink-ground) 40%, var(--stamp));
+  --input: color-mix(in srgb, var(--ink-ground) 55%, var(--stamp));
+}
+
 [data-surface='paper'] {
   --bg: var(--paper);
   --fg: var(--ink);
@@ -839,7 +853,7 @@ For commercial licensing, please contact support@quantumnous.com
 [data-surface='ink'] {
   --bg: var(--ink-ground);
   --fg: #f5f2ec;
-  --rule-color: #6f6a61;
+  --rule-color: #8c867c;
 
   /* Inverted stock: paper becomes the type, ink becomes the ground. */
   --stamp: #a78bfa;
@@ -858,7 +872,7 @@ For commercial licensing, please contact support@quantumnous.com
   --primary: #f5f2ec;
   --primary-foreground: var(--ink-ground);
   --border: #2f2b26;
-  --rule: #6f6a61;
+  --rule: #8c867c;
   --input: #443e36;
   --ring: var(--stamp);
 }

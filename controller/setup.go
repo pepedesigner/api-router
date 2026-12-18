@@ -1,13 +1,14 @@
 package controller
 
 import (
+	"errors"
+	"strings"
 	"sync"
 	"time"
 
 	"github.com/QuantumNous/new-api/common"
 	"github.com/QuantumNous/new-api/constant"
 	"github.com/QuantumNous/new-api/model"
-	"github.com/QuantumNous/new-api/setting/operation_setting"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
@@ -27,10 +28,11 @@ type SetupRequest struct {
 }
 
 func GetSetup(c *gin.Context) {
+	isSetup := constant.IsSetup()
 	setup := Setup{
-		Status: constant.Setup,
+		Status: isSetup,
 	}
-	if constant.Setup {
+	if isSetup {
 		c.JSON(200, gin.H{
 			"success": true,
 			"data":    setup,
@@ -50,12 +52,15 @@ func GetSetup(c *gin.Context) {
 // root account.
 var setupMutex sync.Mutex
 
+var errSetupAlreadyInitialized = errors.New("system already initialized")
+
 func PostSetup(c *gin.Context) {
 	setupMutex.Lock()
 	defer setupMutex.Unlock()
 
-	// Check if setup is already completed
-	if constant.Setup {
+	// Check if setup is already completed (both in memory and in DB for multi-instance deployments)
+	if constant.IsSetup() || model.GetSetup() != nil {
+		constant.SetSetup(true)
 		common.ApiErrorT(c, "The system is already initialized")
 		return
 	}
@@ -72,6 +77,11 @@ func PostSetup(c *gin.Context) {
 
 	// If root doesn't exist, validate and create admin account
 	if !rootExists {
+		req.Username = strings.TrimSpace(req.Username)
+		if req.Username == "" {
+			common.ApiErrorT(c, "Invalid parameters")
+			return
+		}
 		// Validate username length: max 12 characters to align with model.User validation
 		if len(req.Username) > 12 {
 			common.ApiErrorT(c, "Username must be {{max}} characters or fewer", map[string]any{"max": 12})
@@ -107,10 +117,9 @@ func PostSetup(c *gin.Context) {
 			Quota:       100000000,
 		}
 		// Re-check inside the transaction: a second instance (or a request that
-		// slipped past the in-process mutex) must not create a second root.
+		// slipped past the in-process mutex) must not create a second root or
+		// overwrite site options.
 		err = model.DB.Transaction(func(tx *gorm.DB) error {
-			// Query through tx, not the global handle, so the check sees the
-			// same transaction and cannot race with a concurrent create.
 			var count int64
 			if err := tx.Unscoped().Model(&model.User{}).
 				Where("role = ?", common.RoleRootUser).
@@ -118,21 +127,21 @@ func PostSetup(c *gin.Context) {
 				return err
 			}
 			if count > 0 {
-				return nil
+				return errSetupAlreadyInitialized
 			}
 			return tx.Create(&rootUser).Error
 		})
 		if err != nil {
+			if errors.Is(err, errSetupAlreadyInitialized) {
+				common.ApiErrorT(c, "The system is already initialized")
+				return
+			}
 			common.ApiErrorT(c, "Failed to create the administrator account: {{error}}", map[string]any{"error": err.Error()})
 			return
 		}
 	}
 
-	// Set operation modes
-	operation_setting.SelfUseModeEnabled = req.SelfUseModeEnabled
-	operation_setting.DemoSiteEnabled = req.DemoSiteEnabled
-
-	// Save operation modes to database for persistence
+	// Save operation modes to database for persistence (UpdateOption updates in-memory state after DB write succeeds)
 	err = model.UpdateOption("SelfUseModeEnabled", boolToString(req.SelfUseModeEnabled))
 	if err != nil {
 		common.ApiErrorT(c, "Failed to save the self-use mode setting: {{error}}", map[string]any{"error": err.Error()})
@@ -157,7 +166,7 @@ func PostSetup(c *gin.Context) {
 
 	// Only mark the process as initialised once the record is persisted, so a
 	// failed write cannot leave the in-memory flag ahead of the database.
-	constant.Setup = true
+	constant.SetSetup(true)
 
 	common.ApiSuccessT(c, "System initialized successfully", nil)
 }
