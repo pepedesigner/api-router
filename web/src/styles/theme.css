@@ -201,6 +201,7 @@ For commercial licensing, please contact support@quantumnous.com
   /* --- Surface: paper (the default stock) -------------------------------- */
   --background: var(--paper);
   --foreground: var(--ink);
+  --stamp-foreground: var(--paper-raised);
   /* Panels are a brighter sheet pinned onto the page. */
   --card: var(--paper-raised);
   --card-foreground: var(--ink);
@@ -293,6 +294,7 @@ For commercial licensing, please contact support@quantumnous.com
 
   --primary: #f5f2ec;
   --primary-foreground: var(--ink-ground);
+  --stamp-foreground: var(--ink-ground);
   --secondary: #232120;
   --secondary-foreground: #f5f2ec;
 

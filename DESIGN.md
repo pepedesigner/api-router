@@ -261,7 +261,7 @@ one that needs 170px to say "2026-11-08 07:14".
 ### Inputs
 
 44px minimum height (36px in dense toolbars), 1px ink border, paper fill, no ring.
-Focus is a 3px blue outline at 3px offset, on every interactive element in the
+Focus is a 3px accent outline at 3px offset, on every interactive element in the
 product — the same treatment, everywhere, unmistakable on both stocks.
 
 Auth plates are the one place the field height is not negotiable: an empty form

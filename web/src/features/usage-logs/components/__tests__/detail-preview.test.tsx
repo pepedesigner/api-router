@@ -22,7 +22,14 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import {
@@ -111,7 +118,7 @@ const i18n = createInstance()
 beforeAll(async () => {
   await i18n.init({
     lng: 'en',
-    resources: { en },
+    resources: { en, zh },
     interpolation: { escapeValue: false },
   })
 })
@@ -131,6 +138,7 @@ beforeEach(async () => {
   )
 })
 afterEach(() => {
+  cleanup()
   client.clear()
   useSystemConfigStore.getState().setConfig(previousConfig)
 })
@@ -443,7 +451,9 @@ test('task log prices use localized unit labels from pricing metadata', async ()
     matched_tier: 'images',
   })
   expect(preview).toHaveTextContent('images · images $0.25/image')
-  await act(() => i18n.changeLanguage('zh-CN'))
+  await act(async () => {
+    await i18n.changeLanguage('zh-CN')
+  })
   expect(
     screen.getByRole('button', { name: /images · images/ })
   ).toHaveTextContent('images · images $0.25/张')

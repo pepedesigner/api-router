@@ -130,8 +130,20 @@ export function PublicHeader(props: PublicHeaderProps) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    if (!mobileOpen) {
+      return () => {
+        document.body.style.overflow = ''
+      }
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKeyDown)
     }
   }, [mobileOpen])
 
@@ -206,6 +218,7 @@ export function PublicHeader(props: PublicHeaderProps) {
           )}
         >
           <nav
+            aria-label={t('Primary navigation')}
             className={cn(
               'flex items-center justify-between gap-2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               scrolled
@@ -266,6 +279,7 @@ export function PublicHeader(props: PublicHeaderProps) {
                     to={link.href}
                     title={t(link.title)}
                     disabled={link.disabled}
+                    aria-current={isActive ? 'page' : undefined}
                     onClick={(event) => handleNavLinkClick(event, link)}
                     className={cn(
                       'rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors duration-200',
@@ -310,7 +324,8 @@ export function PublicHeader(props: PublicHeaderProps) {
             </div>
 
             {/* Mobile: compact actions + hamburger */}
-            <div className='flex shrink-0 items-center gap-2 lg:hidden'>
+            <div className='flex shrink-0 items-center gap-1.5 lg:hidden'>
+              {showLanguageSwitcher && <LanguageSwitcher />}
               {showThemeSwitch && <ThemeSwitch />}
               {showAuthButtons && !loading && isAuthenticated && (
                 <ProfileDropdown />
@@ -321,6 +336,8 @@ export function PublicHeader(props: PublicHeaderProps) {
                 size='icon'
                 className='size-9'
                 onClick={() => setMobileOpen((v) => !v)}
+                aria-expanded={mobileOpen}
+                aria-controls='public-mobile-nav'
                 aria-label={t('Toggle navigation menu')}
               >
                 <div className='relative size-4'>
@@ -351,6 +368,9 @@ export function PublicHeader(props: PublicHeaderProps) {
 
       {/* Mobile full-screen overlay */}
       <div
+        id='public-mobile-nav'
+        aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
         className={cn(
           'bg-background fixed inset-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:pointer-events-none lg:hidden',
           mobileOpen
@@ -359,7 +379,10 @@ export function PublicHeader(props: PublicHeaderProps) {
         )}
       >
         <div className='flex h-full flex-col justify-between px-8 pt-20 pb-10'>
-          <nav className='flex flex-col gap-1'>
+          <nav
+            aria-label={t('Mobile navigation')}
+            className='flex flex-col gap-1'
+          >
             {links.map((link, i) => {
               const isActive = pathname === link.href
               const linkClassName = cn(
@@ -395,6 +418,7 @@ export function PublicHeader(props: PublicHeaderProps) {
                   key={`${link.title}:${link.href}`}
                   to={link.href}
                   disabled={link.disabled}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={(event) => handleNavLinkClick(event, link, true)}
                   className={linkClassName}
                   style={transitionStyle}

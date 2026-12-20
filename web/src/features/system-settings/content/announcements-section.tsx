@@ -103,7 +103,7 @@ const typeOptions = [
   {
     value: 'default',
     label: 'Default',
-    color: 'bg-gray-500',
+    color: 'bg-neutral',
     badgeVariant: 'neutral' as const,
   },
   {

@@ -20,6 +20,8 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 import { ApiRouterMark } from '@/components/brand/api-router-mark'
+import { LanguageSwitcher } from '@/components/language-switcher'
+import { ThemeSwitch } from '@/components/theme-switch'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { DEFAULT_LOGO } from '@/lib/constants'
@@ -48,7 +50,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   }
 
   return (
-    <div className='relative grid h-svh max-w-none'>
+    <div className='relative grid min-h-svh max-w-none pb-12'>
       <Link
         to='/'
         className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
@@ -57,19 +59,23 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         {loading ? (
           <Skeleton className='h-6 w-24' />
         ) : (
-          <h1 className='text-xl font-medium'>{systemName}</h1>
+          <span className='text-xl font-medium'>{systemName}</span>
         )}
       </Link>
+      <div className='absolute top-4 right-4 z-10 flex items-center gap-1 sm:top-8 sm:right-8'>
+        <LanguageSwitcher />
+        <ThemeSwitch />
+      </div>
       {/* The sheet, not a floating column: the form is a stamped plate with a
        * 2px ink rule across its head, the same object as a dialog. */}
-      <div className='container flex items-start justify-center pt-24 sm:pt-[17vh]'>
+      <main className='container flex items-start justify-center pt-24 sm:pt-[17vh]'>
         {/* A fixed top offset keeps the head rule on the same line across
          *  sign-in, sign-up and forgot-password, so moving between them does
          *  not jump the whole form. */}
         <div className='border-border bg-card rule-t-strong mx-auto flex w-full flex-col space-y-2 border px-5 py-6 sm:w-[480px] sm:px-8 sm:py-8 [&_input]:h-11'>
           {children}
         </div>
-      </div>
+      </main>
     </div>
   )
 }

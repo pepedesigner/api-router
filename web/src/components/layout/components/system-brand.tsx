@@ -71,7 +71,7 @@ export function SystemBrand(props: SystemBrandProps) {
         )}
       >
         {usingHouseMark ? (
-          <ApiRouterMark size={20} title={name} />
+          <ApiRouterMark size={20} />
         ) : (
           <div className='flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md'>
             <img
@@ -97,7 +97,7 @@ export function SystemBrand(props: SystemBrandProps) {
           render={<div />}
         >
           {usingHouseMark ? (
-            <ApiRouterMark size={26} title={name} className='ms-0.5' />
+            <ApiRouterMark size={26} className='ms-0.5' />
           ) : (
             <div className='flex aspect-square size-8 items-center justify-center overflow-hidden rounded-md'>
               <img

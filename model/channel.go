@@ -777,11 +777,19 @@ func WithPluginCredentialRefreshLock(ctx context.Context, channelID int, refresh
 		return DB.WithContext(ctx).Connection(func(conn *gorm.DB) error {
 			waitMs := 0
 			if deadline, ok := ctx.Deadline(); ok {
-				waitMs = max(int(time.Until(deadline)/time.Millisecond), 0)
+				remaining := time.Until(deadline)
+				if remaining <= 0 {
+					return ErrPluginRefreshLockTimeout
+				}
+				waitMs = max(int(remaining/time.Millisecond), 1)
 			}
-			if err := conn.Exec("SELECT set_config('lock_timeout', ?, true)", fmt.Sprintf("%dms", waitMs)).Error; err != nil {
+			// set_config with is_local=false persists on this dedicated session so
+			// the following autocommit pg_advisory_lock observes the timeout; reset
+			// it before returning the connection to the pool.
+			if err := conn.Exec("SELECT set_config('lock_timeout', ?, false)", fmt.Sprintf("%dms", waitMs)).Error; err != nil {
 				return err
 			}
+			defer conn.WithContext(context.Background()).Exec("RESET lock_timeout")
 			if err := conn.WithContext(ctx).Exec("SELECT pg_advisory_lock(?, ?)", pluginRefreshLockSpace, channelID).Error; err != nil {
 				return ErrPluginRefreshLockTimeout
 			}

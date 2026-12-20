@@ -33,6 +33,10 @@
             : 'light'
         }
         document.documentElement.classList.add(theme)
+        var meta = document.querySelector("meta[name='theme-color']")
+        if (meta) {
+          meta.setAttribute('content', theme === 'dark' ? '#12110f' : '#fbfaf8')
+        }
       })()
     </script>
     <!--umami-->

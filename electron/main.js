@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, Tray, Menu, shell } = require('electron');
+const { app, BrowserWindow, dialog, Tray, Menu, shell, nativeTheme } = require('electron');
 const { spawn } = require('child_process');
 const path = require('path');
 const http = require('http');
@@ -15,7 +15,7 @@ const DEV_FRONTEND_PORT = 5173; // Rsbuild dev server port
 function saveAndOpenErrorLog() {
   try {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const logFileName = `new-api-crash-${timestamp}.log`;
+    const logFileName = `api-router-crash-${timestamp}.log`;
     const logDir = app.getPath('logs');
     const logFilePath = path.join(logDir, logFileName);
     
@@ -392,6 +392,8 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1080,
     height: 720,
+    show: false,
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#12110f' : '#fbfaf8',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
@@ -399,6 +401,12 @@ function createWindow() {
     },
     title: 'API Router',
     icon: path.join(__dirname, 'icon.png')
+  });
+
+  mainWindow.once('ready-to-show', () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.show();
+    }
   });
 
   mainWindow.loadURL(`http://127.0.0.1:${loadPort}`);

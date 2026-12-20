@@ -14,7 +14,11 @@ cp ../new-api-macos ../new-api
 ```
 
 **Option B: Build from source (requires Go)**
-TODO
+```bash
+# From repository root: build frontend bundle and Go binary
+cd web && bun install && bun run build && cd ..
+CGO_ENABLED=0 go build -o new-api .
+```
 
 ### 2. Electron Dependencies
 ```bash

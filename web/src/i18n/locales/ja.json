@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "1つのAPI",
     "footer.columns.related.title": "関連プロジェクト",
     "footer.defaultCopyright": "すべての権利を留保します。",
-    "footer.new\u0061pi.projectAttributionSuffix": "すべての権利を留保します。プロジェクトコントリビューターにより設計・開発されています。",
+    "footer.newapi.projectAttributionSuffix": "すべての権利を留保します。プロジェクトコントリビューターにより設計・開発されています。",
     "For a stronger password": "より強いパスワードにするには",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "高度なカスタムチャネルでは、プロトコル変換を行わない /v1/responses ルートにのみ適用されます。",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "2025 年 5 月 10 日以降に追加されたチャネルの場合、デプロイ時にモデル名から「.」を削除する必要はありません",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "支払い完了後の戻り先 URL。既定ではウォレットページです。",
     "NOWPayments configuration is incomplete": "NOWPayments の設定が不完全です",
     "Payment callback address is not configured": "決済コールバック URL が設定されていません",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Settings → Payments で API キーと IPN シークレットを作成し、上に貼り付けてください。"
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Settings → Payments で API キーと IPN シークレットを作成し、上に貼り付けてください。",
+    "(Chat)": "(チャット)",
+    "Primary navigation": "メインナビゲーション",
+    "Mobile navigation": "モバイルナビゲーション",
+    "Chat preset: {{name}}": "チャットプリセット: {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "チャットリンクを生成できません。API キーをご確認ください。",
+    "Minimum top-up amount is {{min}}": "最小チャージ金額は {{min}} です"
   }
 }

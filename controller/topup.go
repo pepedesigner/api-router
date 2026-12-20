@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -497,6 +498,19 @@ func EpayNotify(c *gin.Context) {
 		// 数据库行锁 + 事务内状态校验保证（多实例部署下同样安全）。
 		LockOrder(verifyInfo.ServiceTradeNo)
 		defer UnlockOrder(verifyInfo.ServiceTradeNo)
+
+		if topUp, lookupErr := model.GetTopUpByTradeNoWithError(verifyInfo.ServiceTradeNo); lookupErr == nil && topUp != nil && topUp.Money > 0 && verifyInfo.Money != "" {
+			paidAmount, parseErr := decimal.NewFromString(strings.TrimSpace(verifyInfo.Money))
+			expectedAmount := decimal.NewFromFloat(topUp.Money)
+			if parseErr != nil || !paidAmount.IsPositive() || paidAmount.Add(decimal.NewFromFloat(0.005)).LessThan(expectedAmount) {
+				logger.LogError(c.Request.Context(), common.LogText("Epay callback amount mismatch trade_no=%s paid=%q expected=%.2f client_ip=%s", verifyInfo.ServiceTradeNo, verifyInfo.Money, topUp.Money, c.ClientIP()))
+				if _, writeErr := c.Writer.Write([]byte("fail")); writeErr != nil {
+					logger.LogError(c.Request.Context(), common.LogText("Epay webhook failed to write response trade_no=%s client_ip=%s error=%q", verifyInfo.ServiceTradeNo, c.ClientIP(), writeErr.Error()))
+				}
+				return
+			}
+		}
+
 		alreadyDone, err := model.RechargeEpay(verifyInfo.ServiceTradeNo, verifyInfo.Type, c.ClientIP())
 		if err != nil {
 			switch {

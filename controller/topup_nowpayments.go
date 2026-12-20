@@ -289,7 +289,9 @@ func NowPaymentsWebhook(c *gin.Context) {
 		c.String(http.StatusOK, "OK")
 		return
 	}
-	if event.PriceAmount <= 0 || event.PriceAmount+0.01 < topUp.Money {
+	paidAmount := decimal.NewFromFloat(event.PriceAmount)
+	expectedAmount := decimal.NewFromFloat(topUp.Money)
+	if !paidAmount.IsPositive() || paidAmount.Add(decimal.NewFromFloat(0.005)).LessThan(expectedAmount) {
 		logger.LogError(c.Request.Context(), common.LogText("NOWPayments webhook underpaid trade_no=%s price_amount=%.2f expected=%.2f client_ip=%s", tradeNo, event.PriceAmount, topUp.Money, c.ClientIP()))
 		c.String(http.StatusOK, "OK")
 		return

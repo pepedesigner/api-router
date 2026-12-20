@@ -113,10 +113,10 @@ the `<ApiRouterMark>` React component for in-app use.
 | --- | --- |
 | Model access | Use OpenAI Chat Completions, Responses, Anthropic Messages and Gemini APIs; stream responses and use tools, reasoning and multimodal inputs where the upstream supports them |
 | Routing | Configure model mappings, channel priorities and weights, retries, channel affinity and multiple upstream keys |
-| Usage and costs | Manage quotas, subscriptions, usage logs, cache accounting, expression-based pricing for different usage tiers, and wallet top-ups (Stripe, Epay, Creem, Waffo Pancake, and NOWPayments hosted crypto invoices) |
-| Access control | Manage users, groups, fine-grained permissions and key restrictions; OAuth/OIDC, passkeys, two-factor authentication and session management |
-| Asynchronous tasks | Extend image, video, audio and hybrid provider APIs with JavaScript plugins (including built-in Kling, Sora, Vidu, Doubao, Alibaba, Hailuo, Jimeng, Suno, Google, Vertex AI, xAI and Kie AI), with task status polling and output retrieval |
-| Web console | Configure channels and models, inspect usage and audit logs, and try models in the playground — in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, Russian and Vietnamese |
+| Usage and costs | Manage quotas, subscriptions, usage logs, cache accounting, expression-based pricing for different usage tiers, and wallet top-ups (Stripe, Epay, Creem, Waffo / Waffo Pancake, and NOWPayments hosted crypto invoices) with atomic idempotent settlement and callback amount verification |
+| Access control | Manage users, groups, fine-grained permissions and key restrictions; OAuth/OIDC, passkeys, two-factor authentication, session management and rate-limited initial setup |
+| Asynchronous tasks | Extend image, video, audio and hybrid provider APIs with JavaScript plugins (including built-in Kling, Sora, Vidu, Doubao, Alibaba, Hailuo, Jimeng, Suno, Google, Vertex AI, xAI and Kie AI), with task status polling, billing-multiplier bounds and output retrieval |
+| Web console & desktop | Configure channels and models, inspect usage and audit logs, and try models in the playground — WCAG AA paper/ink contrast, keyboard-accessible navigation, 9 languages (English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, French, Russian and Vietnamese), plus an optional Electron desktop wrapper |
 
 ### Protocols and endpoints
 
@@ -143,15 +143,17 @@ version you deploy.
 
 ### Try locally with Docker
 
-This starts a single instance with SQLite, bound to localhost:
+Build the image from this repository (compiles the `web/` console and Go binary) and start a single instance with SQLite bound to localhost:
 
 ```bash
+docker build -t api-router:local .
+
 mkdir -p data
 docker run --name api-router -d --restart unless-stopped \
   -p 127.0.0.1:3000:3000 \
   -e TZ=Asia/Shanghai \
   -v "$(pwd)/data:/data" \
-  calciumion/new-api:latest
+  api-router:local
 ```
 
 Open [http://localhost:3000](http://localhost:3000) and complete the setup
@@ -173,7 +175,8 @@ bun run dev
 ```
 
 Open the URL printed by `rsbuild` (usually `http://localhost:3001`). Use
-`bun run build` to produce the static bundle the Go binary serves.
+`bun run build` to produce the static bundle the Go binary serves. For the
+desktop wrapper, see [electron/README.md](./electron/README.md).
 
 ### Make your first request
 
@@ -198,6 +201,17 @@ curl --fail-with-body http://localhost:3000/v1/responses \
   -d '{"model":"your-enabled-model","input":"Hello!"}'
 ```
 
+## Repository layout
+
+| Path | Responsibility |
+| --- | --- |
+| `router/`, `controller/`, `service/`, `model/`, `relay/` | Go gateway, upstream relay, payment settlement, auth and billing |
+| `relaykit/` | Standalone Go module for protocol DTOs and cross-protocol conversion |
+| `tokenkit/` | Standalone Go module for text and image token counting and estimation |
+| `plugins/tasks/` | Built-in JavaScript task plugins (Kling, Sora, Vidu, Doubao, Alibaba, Hailuo, Jimeng, Suno, Google, Vertex AI, xAI, Kie AI) |
+| `web/` | React 19 operator console and public site (Rsbuild, Tailwind CSS v4, Base UI) |
+| `electron/` | Native desktop wrapper with system tray and theme-matched launch background |
+
 ## Frontend
 
 The console is a React 19 application: TanStack Router + Query + Table, Tailwind
@@ -206,11 +220,12 @@ CSS v4, Base UI primitives, built with Rsbuild.
 ```bash
 cd web
 bun install
-bun run dev        # dev server with API proxy
-bun run build      # production bundle
-bun run lint       # oxlint
+bun run dev          # dev server with API proxy
+bun run build        # production bundle
+bun x tsc -b --noEmit # TypeScript type check
+bun run lint         # oxlint
 bun run lint:plugins # oxlint on plugins/
-bun run test       # vitest
+bun run test -- --run # vitest
 ```
 
 ### Where the design lives
@@ -224,8 +239,9 @@ bun run test       # vitest
 
 **Surfaces are stock changes.** Add `data-surface="paper" | "ink" | "stamp"` to
 any element and it remaps the semantic tokens for its whole subtree — colours,
-borders, muted text — so a component dropped onto ink needs no local overrides.
-`stamp` is the accent plate: the one surface that is a colour.
+borders, rules, `--stamp-foreground`, muted text — so a component dropped onto
+ink needs no local overrides and stays WCAG AA legible under every accent
+preset. `stamp` is the accent plate: the one surface that is a colour.
 
 **Motion is stepped.** Transitions use `steps()`, never eased curves, so motion
 reads as print registration. Everything is suppressed under
@@ -249,7 +265,7 @@ Read [DESIGN.md](./DESIGN.md) before changing anything visual.
 docker compose up -d
 ```
 
-`docker-compose.yml` ships a MySQL and a Redis service alongside the app. See
+`docker-compose.yml` ships a PostgreSQL and a Redis service alongside the app (with a commented-out MySQL option). See
 [`.env.example`](./.env.example) for every knob; the ones that matter first:
 
 | Variable | Purpose |
@@ -270,7 +286,11 @@ database volume) so state survives redeployment.
 
 ## Documentation and community
 
+- [Repository](https://github.com/pepedesigner/api-router) — source code, issues and releases
 - [DESIGN.md](./DESIGN.md) — the design system
+- [Task Plugin API v1](./docs/plugin-api/v1.md) — authoring and billing conventions for JavaScript task plugins
+- [RelayKit](./relaykit/README.md) — standalone protocol conversion module
+- [Electron desktop wrapper](./electron/README.md) — building and running the desktop app
 - [`AGENTS.md`](./AGENTS.md), [`web/AGENTS.md`](./web/AGENTS.md) — repository conventions for contributors and coding agents
 - Upstream docs: [New API docs](https://docs.newapi.pro)
 

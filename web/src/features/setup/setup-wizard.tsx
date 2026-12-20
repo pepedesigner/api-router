@@ -23,9 +23,11 @@ import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 
+import { ApiRouterMark } from '@/components/brand/api-router-mark'
 import { ErrorState } from '@/components/error-state'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { LoadingState } from '@/components/loading-state'
+import { ThemeSwitch } from '@/components/theme-switch'
 import {
   Card,
   CardContent,
@@ -37,6 +39,7 @@ import {
 import { Form } from '@/components/ui/form'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
+import { DEFAULT_LOGO } from '@/lib/constants'
 import { handleServerError } from '@/lib/handle-server-error'
 import { accountPasswordSchema } from '@/lib/password-policy'
 import { requireServerSuccess } from '@/lib/server-error-message'
@@ -282,24 +285,28 @@ export function SetupWizard() {
     mutation.mutate(payload)
   }
 
+  let brandMark = (
+    <img
+      src={logo}
+      alt={t('System logo')}
+      className='h-12 w-12 rounded-md object-cover'
+    />
+  )
+  if (systemConfigLoading) {
+    brandMark = <Skeleton className='absolute inset-0 rounded-md' />
+  } else if (!logo || logo === DEFAULT_LOGO) {
+    brandMark = <ApiRouterMark size={48} />
+  }
+
   return (
-    <div className='bg-muted/40 relative min-h-svh py-10'>
-      <div className='absolute top-4 right-4 sm:top-6 sm:right-6'>
+    <div className='bg-background relative min-h-svh py-10'>
+      <div className='absolute top-4 right-4 flex items-center gap-1 sm:top-6 sm:right-6'>
         <LanguageSwitcher />
+        <ThemeSwitch />
       </div>
-      <div className='container mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6'>
+      <main className='container mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6'>
         <div className='flex flex-col items-center gap-3'>
-          <div className='relative h-12 w-12'>
-            {systemConfigLoading ? (
-              <Skeleton className='absolute inset-0 rounded-md' />
-            ) : (
-              <img
-                src={logo}
-                alt={t('System logo')}
-                className='h-12 w-12 rounded-md object-cover'
-              />
-            )}
-          </div>
+          <div className='relative h-12 w-12'>{brandMark}</div>
           {systemConfigLoading ? (
             <Skeleton className='h-7 w-40' />
           ) : (
@@ -396,7 +403,7 @@ export function SetupWizard() {
             </CardFooter>
           )}
         </Card>
-      </div>
+      </main>
     </div>
   )
 }

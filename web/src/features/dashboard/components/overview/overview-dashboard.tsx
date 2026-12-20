@@ -284,14 +284,11 @@ function RequestPreview(props: {
         )}
       </div>
 
-      {/* The request is set as a printed ink block: paper type on ink stock,
-       * flat, no window chrome and no animation. */}
-      <div
-        data-surface='ink'
-        className='flex min-h-0 flex-1 flex-col gap-1 overflow-hidden px-3 py-3 font-mono text-[0.6875rem] leading-5'
-      >
+      {/* Set on muted paper stock so the snippet reads as a printed specimen
+       * inside the card without introducing a jarring black slab in light mode. */}
+      <div className='bg-muted/70 text-foreground/90 flex min-h-0 flex-1 flex-col gap-1 overflow-hidden px-3 py-3 font-mono text-[0.6875rem] leading-5'>
         {previewLines.map((line) => (
-          <code key={line} className='truncate opacity-85' title={line}>
+          <code key={line} className='truncate' title={line}>
             {line}
           </code>
         ))}

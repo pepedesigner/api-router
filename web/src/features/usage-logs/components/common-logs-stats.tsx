@@ -101,7 +101,7 @@ export function CommonLogsStats() {
       <StatBadge
         label={t('TPM')}
         value={stats?.tpm || 0}
-        accent='bg-slate-400/70'
+        accent='bg-neutral/70'
       />
     </div>
   )

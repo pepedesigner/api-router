@@ -420,6 +420,16 @@ export function buildSubmitRequest(ctx) {
   if (body.input && typeof body.input === "object" && !Array.isArray(body.input)) {
     body.input = Object.assign({}, body.input);
     stripCallbackFields(body.input);
+    // Clamp billing multipliers so the upstream request never exceeds the
+    // pre-billing caps enforced in extractUsage.
+    for (const key of ["n", "num_images"]) {
+      const val = positive(body.input[key]);
+      if (val > MAX_IMAGE_COUNT) body.input[key] = MAX_IMAGE_COUNT;
+    }
+    for (const key of ["duration", "seconds", "video_length"]) {
+      const val = positive(body.input[key]);
+      if (val > MAX_VIDEO_SECONDS) body.input[key] = MAX_VIDEO_SECONDS;
+    }
   }
   return {
     url: ctx.baseUrl + CREATE_TASK_PATH,

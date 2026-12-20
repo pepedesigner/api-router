@@ -214,6 +214,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
       >
         {/* Tab strip */}
         <div
+          role='tablist'
           className={cn(
             'flex items-center gap-1 border-b px-2 sm:gap-1.5 sm:px-3',
             'border-border'
@@ -225,12 +226,15 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
             return (
               <button
                 key={item.id}
+                type='button'
+                role='tab'
+                aria-selected={isActive}
                 onClick={() => handleSelect(index)}
                 className={cn(
                   'relative -mb-px flex items-center gap-1.5 border-b-2 px-2.5 py-2.5 text-[11px] font-medium tracking-wide transition-colors sm:px-3 sm:text-xs',
                   isActive
                     ? `${tone.activeBorder} ${tone.activeText}`
-                    : 'text-foreground/40 hover:text-foreground/70 border-transparent'
+                    : 'text-muted-foreground hover:text-foreground border-transparent'
                 )}
               >
                 {item.label}
@@ -242,7 +246,7 @@ export function HeroTerminalDemo(props: HeroTerminalDemoProps) {
               aria-hidden
               className='ring-border inline-block size-2 bg-[var(--stamp)] ring-1'
             />
-            <span className='text-foreground/40 font-mono text-[10px] tracking-wider uppercase'>
+            <span className='text-muted-foreground font-mono text-[10px] tracking-wider uppercase'>
               200 ok
             </span>
           </div>

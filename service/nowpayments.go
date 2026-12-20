@@ -22,6 +22,8 @@ const (
 	nowPaymentsSandboxBaseURL    = "https://api-sandbox.nowpayments.io/v1"
 )
 
+var nowPaymentsHTTPClient = &http.Client{Timeout: 30 * time.Second}
+
 // NowPaymentsInvoiceParams is the hosted-invoice request body.
 type NowPaymentsInvoiceParams struct {
 	PriceAmount      float64
@@ -98,8 +100,7 @@ func createNowPaymentsInvoice(ctx context.Context, baseURL string, apiKey string
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("x-api-key", strings.TrimSpace(apiKey))
 
-	client := &http.Client{Timeout: 30 * time.Second}
-	resp, err := client.Do(req)
+	resp, err := nowPaymentsHTTPClient.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("send invoice request: %w", err)
 	}

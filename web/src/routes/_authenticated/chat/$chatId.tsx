@@ -77,9 +77,7 @@ function ChatRouteComponent() {
     return (
       <div className='flex h-full items-center px-4 py-10'>
         <div className='poster-plate w-full max-w-xl px-5 py-5'>
-          <p className='t-overline text-muted-foreground'>
-            {t('Chat preset not found')}
-          </p>
+          <p className='t-overline text-muted-foreground'>{t('(Chat)')}</p>
           <h2 className='t-h2 mt-2'>{t('Chat preset not found')}</h2>
           <p className='t-body text-muted-foreground mt-2'>
             {t('The requested chat preset does not exist or has been removed.')}
@@ -98,9 +96,7 @@ function ChatRouteComponent() {
     return (
       <div className='flex h-full items-center px-4 py-10'>
         <div className='poster-plate w-full max-w-xl px-5 py-5'>
-          <p className='t-overline text-muted-foreground'>
-            {t('Use sidebar shortcut')}
-          </p>
+          <p className='t-overline text-muted-foreground'>{t('(Chat)')}</p>
           <h2 className='t-h2 mt-2'>{t('Use sidebar shortcut')}</h2>
           <p className='t-body text-muted-foreground mt-2'>
             {preset.name}{' '}
@@ -133,7 +129,7 @@ function ChatRouteComponent() {
     const message =
       error instanceof Error
         ? error.message
-        : 'Unable to generate chat link. Please check your API keys.'
+        : t('Unable to generate chat link. Please check your API keys.')
     return (
       <div className='flex h-full flex-col items-center justify-center p-6'>
         <Alert variant='destructive' className='max-w-xl'>
@@ -164,8 +160,9 @@ function ChatRouteComponent() {
       src={iframeSrc}
       key={iframeSrc}
       className='h-full w-full border-0'
+      sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
       allow='camera; microphone'
-      title={`Chat preset: ${preset.name}`}
+      title={t('Chat preset: {{name}}', { name: preset.name })}
     />
   )
 }

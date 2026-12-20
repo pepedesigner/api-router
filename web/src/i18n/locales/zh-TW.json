@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "One API",
     "footer.columns.related.title": "相關項目",
     "footer.defaultCopyright": "版權所有。",
-    "footer.new\u0061pi.projectAttributionSuffix": "版權所有，由項目貢獻者設計與開發。",
+    "footer.newapi.projectAttributionSuffix": "版權所有，由項目貢獻者設計與開發。",
     "For a stronger password": "讓密碼更強",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "進階自訂渠道僅對 /v1/responses 且不做協定轉換的路由生效。",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "對於 2025 年 5 月 10 日之後新增的渠道，在部署時無需從模型名稱中移除 \".\"",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "支付完成後返回的位址。預設為錢包頁面。",
     "NOWPayments configuration is incomplete": "NOWPayments 設定不完整",
     "Payment callback address is not configured": "支付回呼位址未設定",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "在 Settings → Payments 中建立 API Key 和 IPN 金鑰，然後貼到上方。"
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "在 Settings → Payments 中建立 API Key 和 IPN 金鑰，然後貼到上方。",
+    "(Chat)": "(對話)",
+    "Primary navigation": "主導覽",
+    "Mobile navigation": "行動端導覽",
+    "Chat preset: {{name}}": "對話預設：{{name}}",
+    "Unable to generate chat link. Please check your API keys.": "無法產生對話連結，請檢查您的 API 金鑰。",
+    "Minimum top-up amount is {{min}}": "最低儲值金額為 {{min}}"
   }
 }

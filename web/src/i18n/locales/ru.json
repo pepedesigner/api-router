@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "Один API",
     "footer.columns.related.title": "Связанные проекты",
     "footer.defaultCopyright": "Все права защищены.",
-    "footer.new\u0061pi.projectAttributionSuffix": "Все права защищены. Разработано участниками проекта.",
+    "footer.newapi.projectAttributionSuffix": "Все права защищены. Разработано участниками проекта.",
     "For a stronger password": "Чтобы сделать пароль надёжнее",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "Для расширенных пользовательских каналов это действует только для маршрутов /v1/responses без преобразования протокола.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "Для каналов, добавленных после 10 мая 2025 г., не нужно удалять \".\" из имён моделей при развёртывании",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "URL возврата после оплаты. По умолчанию — страница кошелька.",
     "NOWPayments configuration is incomplete": "Конфигурация NOWPayments неполная",
     "Payment callback address is not configured": "Адрес обратного вызова платежа не настроен",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Создайте API-ключ и секрет IPN в Settings → Payments и вставьте их выше."
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Создайте API-ключ и секрет IPN в Settings → Payments и вставьте их выше.",
+    "(Chat)": "(Чат)",
+    "Primary navigation": "Основная навигация",
+    "Mobile navigation": "Мобильная навигация",
+    "Chat preset: {{name}}": "Пресет чата: {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "Не удалось создать ссылку для чата. Проверьте ваши API-ключи.",
+    "Minimum top-up amount is {{min}}": "Минимальная сумма пополнения: {{min}}"
   }
 }

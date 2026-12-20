@@ -128,13 +128,13 @@ function LegalLinks(props: { leadingSeparator?: boolean }) {
 function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
   const { t } = useTranslation()
   const content = (
-    <span className='text-muted-foreground/45'>
+    <span className='text-muted-foreground'>
       &copy; {props.currentYear}{' '}
       <a
         href='https://github.com/QuantumNous/new-api'
         target='_blank'
         rel='noopener noreferrer'
-        className='text-foreground/70 hover:text-foreground font-medium transition-colors'
+        className='text-foreground/85 hover:text-foreground font-medium transition-colors'
       >
         {t('New API')}
       </a>
@@ -145,7 +145,7 @@ function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
     return content
   }
   return (
-    <div className='text-muted-foreground/45 text-center text-xs sm:text-right'>
+    <div className='text-muted-foreground text-center text-xs sm:text-right'>
       {content}
     </div>
   )
@@ -255,10 +255,7 @@ export function Footer(props: FooterProps) {
   return (
     <footer
       data-surface='ink'
-      className={cn(
-        'border-border relative z-10 border-t-2 bg-foreground text-background',
-        props.className
-      )}
+      className={cn('rule-t-strong relative z-10', props.className)}
     >
       <div className='page-frame py-12 md:py-16'>
         <div className='flex flex-col justify-between gap-10 md:flex-row md:gap-16'>
@@ -266,7 +263,7 @@ export function Footer(props: FooterProps) {
           <div className='shrink-0'>
             <Link to='/' className='group flex items-center gap-2.5'>
               {usingHouseMark ? (
-                <ApiRouterMark size={28} title={displayName} />
+                <ApiRouterMark size={28} />
               ) : (
                 <img
                   src={displayLogo}
@@ -278,14 +275,14 @@ export function Footer(props: FooterProps) {
                 {displayName}
               </span>
             </Link>
-            <p className='text-muted-foreground/60 mt-3 max-w-[200px] text-xs leading-relaxed'>
+            <p className='text-muted-foreground mt-3 max-w-[200px] text-xs leading-relaxed'>
               {t('Powerful API Management Platform')}
             </p>
           </div>
 
           {/* Links columns */}
           {isDemoSiteMode && (
-            <div className='grid grid-cols-3 gap-8 md:gap-16'>
+            <div className='grid grid-cols-1 gap-8 sm:grid-cols-3 md:gap-16'>
               {displayColumns.map((column) => (
                 <div key={column.title}>
                   <p className='border-border mb-3 border-b pb-2 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase'>
@@ -307,7 +304,7 @@ export function Footer(props: FooterProps) {
         {/* Copyright + optional legal links inline on the left, project
             attribution on the right; wraps on narrow screens. */}
         <div className='border-border mt-12 flex flex-col items-center justify-between gap-x-3 gap-y-2 border-t pt-6 sm:flex-row'>
-          <div className='text-muted-foreground/40 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:justify-start'>
+          <div className='text-muted-foreground flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:justify-start'>
             <span>
               &copy; {currentYear} {displayName}.{' '}
               {props.copyright ?? t('footer.defaultCopyright')}

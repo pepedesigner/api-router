@@ -28,7 +28,7 @@ const buttonVariants = cva(
     // The hover signal is a hard-edged stamp that wipes in from the left
     // (see .poster-wipe in styles/index.css) rather than a colour fade.
     'group/button relative inline-flex shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors select-none',
-    'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring',
+    'focus-visible:outline-3 focus-visible:outline-offset-[3px] focus-visible:outline-ring',
     'active:not-aria-[haspopup]:translate-y-px',
     'disabled:pointer-events-none disabled:opacity-45',
     'aria-invalid:border-destructive aria-invalid:outline-3 aria-invalid:outline-offset-2 aria-invalid:outline-destructive/50',
@@ -37,9 +37,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Solid ink. On hover it becomes a stamp plate with paper type.
+        // Solid ink. On hover it becomes a stamp plate with stock-matched text.
         default:
-          'poster-wipe bg-primary text-primary-foreground hover:text-paper',
+          'poster-wipe bg-primary text-primary-foreground hover:text-[var(--stamp-foreground)]',
         // Hairline rectangle that inverts to solid ink on hover.
         outline:
           'border-foreground/60 bg-transparent text-foreground hover:bg-foreground hover:text-background',

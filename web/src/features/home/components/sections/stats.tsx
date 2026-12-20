@@ -106,11 +106,11 @@ export function Stats(_props: StatsProps) {
 
   return (
     <div className='relative z-10'>
-      <div className='border-border page-frame grid grid-cols-2 border-y-2 md:grid-cols-4'>
+      <div className='border-rule page-frame grid grid-cols-2 border-y-2 md:grid-cols-4'>
         {stats.map((s) => (
           <div
             key={s.label}
-            className='border-border flex flex-col gap-2 border-b px-6 py-8 even:border-l md:border-b-0 md:py-10 md:even:border-l-0 md:[&:nth-child(n+2)]:border-l'
+            className='border-border flex flex-col gap-2 border-b px-6 py-8 even:border-l [&:nth-child(n+3)]:border-b-0 md:border-b-0 md:py-10 md:even:border-l-0 md:[&:nth-child(n+2)]:border-l'
           >
             <span className='poster-figure'>
               <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />

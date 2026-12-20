@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "One API",
     "footer.columns.related.title": "Các Dự Án Liên Quan",
     "footer.defaultCopyright": "Bản quyền được bảo lưu.",
-    "footer.new\u0061pi.projectAttributionSuffix": "Bản quyền được bảo lưu. Được thiết kế và phát triển bởi các cộng tác viên dự án.",
+    "footer.newapi.projectAttributionSuffix": "Bản quyền được bảo lưu. Được thiết kế và phát triển bởi các cộng tác viên dự án.",
     "For a stronger password": "Để mật khẩu mạnh hơn",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "Với kênh tùy chỉnh nâng cao, thiết lập này chỉ áp dụng cho các route /v1/responses không chuyển đổi giao thức.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "Đối với các kênh được thêm sau ngày 10 tháng 5 năm 2025, không cần loại bỏ \".\" khỏi tên mô hình trong quá trình triển khai",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "URL quay lại sau khi thanh toán. Mặc định là trang ví.",
     "NOWPayments configuration is incomplete": "Cấu hình NOWPayments chưa đầy đủ",
     "Payment callback address is not configured": "Địa chỉ callback thanh toán chưa được cấu hình",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Tạo API key và mã bí mật IPN trong Settings → Payments rồi dán vào ô phía trên."
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Tạo API key và mã bí mật IPN trong Settings → Payments rồi dán vào ô phía trên.",
+    "(Chat)": "(Trò chuyện)",
+    "Primary navigation": "Điều hướng chính",
+    "Mobile navigation": "Điều hướng di động",
+    "Chat preset: {{name}}": "Mẫu trò chuyện: {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "Không thể tạo liên kết trò chuyện. Vui lòng kiểm tra khóa API của bạn.",
+    "Minimum top-up amount is {{min}}": "Số tiền nạp tối thiểu là {{min}}"
   }
 }

@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "Una API",
     "footer.columns.related.title": "Proyectos Relacionados",
     "footer.defaultCopyright": "Reservados todos los derechos.",
-    "footer.new\u0061pi.projectAttributionSuffix": "Reservados todos los derechos. Diseñado y desarrollado por los contribuyentes del proyecto.",
+    "footer.newapi.projectAttributionSuffix": "Reservados todos los derechos. Diseñado y desarrollado por los contribuyentes del proyecto.",
     "For a stronger password": "Para una contraseña más segura",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "Para canales personalizados avanzados, esto se aplica solo a las rutas /v1/responses sin conversión de protocolo.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "Para los canales agregados después del 10 de mayo de 2025, no es necesario eliminar \".\" de los nombres de los modelos durante la implementación",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "URL de retorno tras el pago. Por defecto, la página de la cartera.",
     "NOWPayments configuration is incomplete": "La configuración de NOWPayments está incompleta",
     "Payment callback address is not configured": "La dirección de callback de pago no está configurada",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Crea la API key y el secreto IPN en Settings → Payments y pégalos arriba."
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Crea la API key y el secreto IPN en Settings → Payments y pégalos arriba.",
+    "(Chat)": "(Chat)",
+    "Primary navigation": "Navegación principal",
+    "Mobile navigation": "Navegación móvil",
+    "Chat preset: {{name}}": "Preajuste de chat: {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "No se puede generar el enlace de chat. Compruebe sus claves API.",
+    "Minimum top-up amount is {{min}}": "El monto mínimo de recarga es {{min}}"
   }
 }

@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "One API",
     "footer.columns.related.title": "Projets liés",
     "footer.defaultCopyright": "Tous droits réservés.",
-    "footer.new\u0061pi.projectAttributionSuffix": "Tous droits réservés. Conçu et développé par les contributeurs du projet.",
+    "footer.newapi.projectAttributionSuffix": "Tous droits réservés. Conçu et développé par les contributeurs du projet.",
     "For a stronger password": "Pour un mot de passe plus robuste",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "Pour les canaux personnalisés avancés, ceci ne s’applique qu’aux routes /v1/responses sans conversion de protocole.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "Pour les canaux ajoutés après le 10 mai 2025, pas besoin de supprimer \".\" des noms de modèles lors du déploiement",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "URL de retour après paiement. Par défaut, la page du portefeuille.",
     "NOWPayments configuration is incomplete": "La configuration NOWPayments est incomplète",
     "Payment callback address is not configured": "L'adresse de callback de paiement n'est pas configurée",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Créez la clé API et le secret IPN dans Settings → Payments, puis collez-les ci-dessus."
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Créez la clé API et le secret IPN dans Settings → Payments, puis collez-les ci-dessus.",
+    "(Chat)": "(Chat)",
+    "Primary navigation": "Navigation principale",
+    "Mobile navigation": "Navigation mobile",
+    "Chat preset: {{name}}": "Préréglage de chat : {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "Impossible de générer le lien de chat. Veuillez vérifier vos clés API.",
+    "Minimum top-up amount is {{min}}": "Le montant minimum de recharge est de {{min}}"
   }
 }

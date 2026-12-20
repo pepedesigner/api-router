@@ -2977,7 +2977,7 @@
     "footer.columns.related.links.oneApi": "하나의 API",
     "footer.columns.related.title": "관련 프로젝트",
     "footer.defaultCopyright": "모든 권리 보유.",
-    "footer.new\u0061pi.projectAttributionSuffix": "모든 권리 보유. 프로젝트 참여자가 설계하고 개발했습니다.",
+    "footer.newapi.projectAttributionSuffix": "모든 권리 보유. 프로젝트 참여자가 설계하고 개발했습니다.",
     "For a stronger password": "더 강력한 비밀번호를 원하시면",
     "For advanced custom channels this applies only to /v1/responses routes without protocol conversion.": "고급 사용자 정의 채널의 경우 이는 프로토콜 변환이 없는 /v1/responses 경로에만 적용됩니다.",
     "For channels added after May 10, 2025, no need to remove \".\" from model names during deployment": "2025년 5월 10일 이후에 추가된 채널의 경우 '.'를 삭제할 필요가 없습니다. 배포 중 모델 이름에서",
@@ -7794,6 +7794,12 @@
     "Where buyers return after payment. Defaults to the wallet page.": "결제 후 돌아갈 URL입니다. 기본값은 지갑 페이지입니다.",
     "NOWPayments configuration is incomplete": "NOWPayments 설정이 불완전합니다",
     "Payment callback address is not configured": "결제 콜백 주소가 설정되지 않았습니다",
-    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Settings → Payments에서 API 키와 IPN 시크릿을 만든 후 위에 붙여넣으세요."
+    "Create the API key and IPN secret under Settings → Payments, then paste them above.": "Settings → Payments에서 API 키와 IPN 시크릿을 만든 후 위에 붙여넣으세요.",
+    "(Chat)": "(채팅)",
+    "Primary navigation": "주 탐색",
+    "Mobile navigation": "모바일 탐색",
+    "Chat preset: {{name}}": "채팅 프리셋: {{name}}",
+    "Unable to generate chat link. Please check your API keys.": "채팅 링크를 생성할 수 없습니다. API 키를 확인해 주세요.",
+    "Minimum top-up amount is {{min}}": "최소 충전 금액은 {{min}}입니다"
   }
 }
