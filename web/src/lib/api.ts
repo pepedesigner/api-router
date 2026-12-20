@@ -70,9 +70,16 @@ export async function getUserGroups(): Promise<{
 // System APIs
 // ============================================================================
 
-export async function getStatus() {
+export async function getStatus(): Promise<Record<string, unknown>> {
   const res = await api.get('/api/status')
-  return requireServerSuccess(res.data)?.data as Record<string, unknown>
+  const payload = requireServerSuccess(res.data) as unknown
+  const data =
+    payload && typeof payload === 'object' && 'data' in payload
+      ? (payload as { data?: unknown }).data
+      : undefined
+  return data && typeof data === 'object' && !Array.isArray(data)
+    ? (data as Record<string, unknown>)
+    : {}
 }
 
 export async function getNotice(): Promise<{

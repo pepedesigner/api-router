@@ -131,8 +131,18 @@ function writeCachedStatus(status: StatusData | null): void {
  * Owns both side effects of a successful read — syncing the system-config store
  * and writing the localStorage snapshot — so consumers never repeat either one.
  */
-async function fetchStatus(): Promise<StatusData | null> {
-  const status = (await getStatus()) as StatusData | null
+async function fetchStatus(): Promise<StatusData> {
+  let status: StatusData | null = null
+  try {
+    const result = await getStatus()
+    if (result && typeof result === 'object' && !Array.isArray(result)) {
+      status = result as StatusData
+    }
+  } catch {
+    // The public shell must still render with default branding when the API
+    // is unreachable or a static host answers /api with a non-JSON document.
+    status = null
+  }
 
   if (status) {
     try {
@@ -146,7 +156,7 @@ async function fetchStatus(): Promise<StatusData | null> {
     writeCachedStatus(status)
   }
 
-  return status
+  return status ?? {}
 }
 
 export const statusQueryOptions = queryOptions({
